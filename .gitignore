@@ -19,6 +19,9 @@ htmlcov/
 venv/
 env/
 
+# --- Working files between ml/train_export.py and ml/simulate.py (contain per-transfer receiver hashes) ---
+artifacts/work/
+
 # --- PyInstaller ---
 build/
 dist/
