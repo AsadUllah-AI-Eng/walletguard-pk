@@ -3,25 +3,10 @@ import { Boxes, Clock, ShieldCheck } from "lucide-react";
 import type { BlockOut } from "@/api/types";
 import { Card } from "@/components/ui/card";
 import { formatCount, formatTimestamp } from "@/lib/format";
+import { countRecordTypes, RECORD_LABEL } from "@/lib/records";
 import { cn } from "@/lib/utils";
 
 import { HashText } from "./HashText";
-
-const RECORD_LABEL: Record<string, string> = {
-  GENESIS: "Genesis",
-  FLAGGED_ACCOUNT: "Flagged accounts",
-  HOLD_ALERT: "Hold alerts",
-  DELISTED: "Delisted",
-};
-
-function countRecordTypes(records: BlockOut["records"]): [string, number][] {
-  const counts = new Map<string, number>();
-  for (const record of records) {
-    const type = typeof record.type === "string" ? record.type : "UNKNOWN";
-    counts.set(type, (counts.get(type) ?? 0) + 1);
-  }
-  return [...counts.entries()];
-}
 
 interface BlockCardProps {
   block: BlockOut;
