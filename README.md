@@ -48,6 +48,9 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
+`requirements.txt` also installs this repository's `walletguard` package (`backend/`) in editable
+mode, so `ml/` and the API share one implementation of the registry, contract and features.
+
 ## Reproduce the model
 
 The scripts port `notebooks/MGT16503_Project_70202130_Code_v5.ipynb` exactly and write their output to `artifacts/`.
@@ -72,7 +75,31 @@ pytest
 `ml/train_export.py` writes `rf_model.joblib`, `lr_model.joblib`, `metrics.json`, `curves.json`,
 `feature_tiers.json`, `registry_seed.json` and `versions.json`, plus a working file
 `artifacts/work/test_scores_full.parquet` (git-ignored) for the simulation.
-`ml/simulate.py` writes `simulation.json` and `test_scores.parquet`: one row per test-period
+`ml/simulate.py` writes `simulation.json`, `test_scores.parquet` and `chain_snapshot.json.gz` (the
+full 429-block registry at the end of the simulation, salted hashes only): one row per test-period
 transfer with its scores and whether its receiver was in the registry at the start of that hour.
 No receiver identity is stored. scikit-learn must stay at 1.9.1: other versions grow slightly
 different trees and the tests will fail.
+
+## Run the backend
+
+```powershell
+# 1. Activate the virtual environment (pip install -r requirements.txt once, see Setup)
+.\.venv\Scripts\Activate.ps1
+
+# 2. Start the API on 127.0.0.1; it prints the URL
+python -m walletguard
+```
+
+Open the printed URL followed by `/api/docs` (for example `http://127.0.0.1:62743/api/docs`) for the
+interactive OpenAPI docs.
+
+- **Port:** a free port is picked each run; set `WALLETGUARD_PORT` to fix it.
+- **Live chain:** stored as `%APPDATA%\WalletGuardPK\chain.json` on Windows
+  (`~/Library/Application Support/WalletGuardPK` on macOS, `$XDG_DATA_HOME/WalletGuardPK` or
+  `~/.local/share/WalletGuardPK` elsewhere). Override with `WALLETGUARD_DATA_DIR`. On first run it is
+  created from `artifacts/chain_snapshot.json.gz`; `POST /api/chain/reset` restores it.
+- **Frontend:** if `frontend/dist` exists it is served at `/`. CORS is open only to the Vite dev
+  server, `http://localhost:5173`.
+
+See [backend/README.md](backend/README.md) for the endpoint list.
