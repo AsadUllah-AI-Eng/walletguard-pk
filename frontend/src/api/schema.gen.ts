@@ -480,6 +480,7 @@ export interface components {
             flagged_accounts: number;
             /** Model Loaded */
             model_loaded: boolean;
+            model_seeds: components["schemas"]["ModelSeeds"];
             /**
              * Status
              * @enum {string}
@@ -522,6 +523,16 @@ export interface components {
             message: string;
             /** Valid */
             valid: boolean;
+        };
+        /**
+         * ModelSeeds
+         * @description `random_state` read from the loaded models; None when a model is not loaded.
+         */
+        ModelSeeds: {
+            /** Logistic Regression */
+            logistic_regression: number | null;
+            /** Random Forest */
+            random_forest: number | null;
         };
         /** ResetRequest */
         ResetRequest: {

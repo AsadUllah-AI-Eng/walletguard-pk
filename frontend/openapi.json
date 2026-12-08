@@ -389,6 +389,9 @@
             "title": "Model Loaded",
             "type": "boolean"
           },
+          "model_seeds": {
+            "$ref": "#/components/schemas/ModelSeeds"
+          },
           "status": {
             "enum": [
               "ok",
@@ -410,7 +413,8 @@
           "chain_valid",
           "chain_blocks",
           "flagged_accounts",
-          "versions"
+          "versions",
+          "model_seeds"
         ],
         "title": "HealthResponse",
         "type": "object"
@@ -506,6 +510,39 @@
           "blocks"
         ],
         "title": "LiveChainState",
+        "type": "object"
+      },
+      "ModelSeeds": {
+        "description": "`random_state` read from the loaded models; None when a model is not loaded.",
+        "properties": {
+          "logistic_regression": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Logistic Regression"
+          },
+          "random_forest": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Random Forest"
+          }
+        },
+        "required": [
+          "random_forest",
+          "logistic_regression"
+        ],
+        "title": "ModelSeeds",
         "type": "object"
       },
       "ResetRequest": {

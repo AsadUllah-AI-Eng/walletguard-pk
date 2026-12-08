@@ -204,6 +204,13 @@ class AccountTrail(BaseModel):
 
 # ---------------------------------------------------------------- system
 
+class ModelSeeds(BaseModel):
+    """`random_state` read from the loaded models; None when a model is not loaded."""
+
+    random_forest: int | None
+    logistic_regression: int | None
+
+
 class HealthResponse(BaseModel):
     status: Literal["ok", "degraded"]
     app_version: str
@@ -212,6 +219,7 @@ class HealthResponse(BaseModel):
     chain_blocks: int
     flagged_accounts: int
     versions: dict[str, Any]
+    model_seeds: ModelSeeds
 
 
 class SetupOutcome(BaseModel):
