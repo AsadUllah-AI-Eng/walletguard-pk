@@ -57,22 +57,22 @@ export function TransferForm({ values, onChange, onSubmit, serverErrors = {}, se
         />
       </FormField>
 
-      <FormField id="amount" label="Amount" hint="Scored as entered, in the dataset's amount units." error={errors.amount}>
-        <div className="relative">
-          <span className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-sm text-muted-foreground" aria-hidden="true">
-            Rs
-          </span>
-          <Input
-            id="amount"
-            inputMode="decimal"
-            autoComplete="off"
-            className="pl-10 font-mono tabular-nums"
-            value={values.amount}
-            onChange={(event) => update("amount", formatAmountInput(event.target.value))}
-            aria-invalid={errors.amount ? true : undefined}
-            aria-describedby={describedBy("amount", errors.amount)}
-          />
-        </div>
+      <FormField
+        id="amount"
+        label="Amount (PaySim units)"
+        hint="PaySim's synthetic amount units, not Pakistani rupees; scored exactly as entered."
+        error={errors.amount}
+      >
+        <Input
+          id="amount"
+          inputMode="decimal"
+          autoComplete="off"
+          className="font-mono tabular-nums"
+          value={values.amount}
+          onChange={(event) => update("amount", formatAmountInput(event.target.value))}
+          aria-invalid={errors.amount ? true : undefined}
+          aria-describedby={describedBy("amount", errors.amount)}
+        />
       </FormField>
 
       <FormField

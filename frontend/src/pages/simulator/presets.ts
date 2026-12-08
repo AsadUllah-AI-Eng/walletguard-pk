@@ -8,13 +8,14 @@ export interface FixedPreset {
 }
 
 /*
+ * Amounts are PaySim units (the model's training data), not a currency.
  * Inputs only: the outcome shown is always what the model and the live chain return. The receiver
  * IDs are demo IDs in PaySim's "C<digits>" style; whether they are in the registry is looked up live.
  */
 const GENUINE_PRESET: FixedPreset = {
   id: "genuine",
   label: "Typical genuine payment",
-  description: "Daytime cash-out of Rs 25,000 to a receiver with 40 earlier transfers.",
+  description: "Daytime cash-out of 25,000 to a receiver with 40 earlier transfers.",
   values: { type: "CASH_OUT", amount: "25,000", hour: 14, receiverId: "C1188530524", receiverHistory: "40" },
 };
 
@@ -23,7 +24,7 @@ export const FIXED_PRESETS: readonly FixedPreset[] = [
   {
     id: "night",
     label: "Large night-time transfer",
-    description: "Rs 1,500,000 transfer at 03:00 to a receiver with no earlier transfers.",
+    description: "1,500,000 transfer at 03:00 to a receiver with no earlier transfers.",
     values: { type: "TRANSFER", amount: "1,500,000", hour: 3, receiverId: "C1910355487", receiverHistory: "0" },
   },
 ];

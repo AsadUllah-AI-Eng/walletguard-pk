@@ -54,7 +54,7 @@ describe("formatAmountInput", () => {
   it.each([
     ["1500000", "1,500,000"],
     ["1,500,000.567", "1,500,000.56"],
-    ["Rs 25000", "25,000"],
+    ["25 000 units", "25,000"],
     ["007", "7"],
     [".5", "0.5"],
     ["1.2.3", "1.23"],
@@ -65,18 +65,24 @@ describe("formatAmountInput", () => {
 });
 
 describe("TransferForm", () => {
+  it("labels the amount as PaySim units, with no currency symbol", () => {
+    renderWithProviders(<Harness onSubmit={vi.fn()} />);
+    expect(screen.getByLabelText("Amount (PaySim units)")).toHaveValue("1,500,000");
+    expect(screen.queryByText(/\bRs\b|PKR|₨/)).toBeNull();
+  });
+
   it("shows errors next to the fields and does not submit invalid input", async () => {
     const user = userEvent.setup();
     const onSubmit = vi.fn();
     renderWithProviders(<Harness onSubmit={onSubmit} />);
 
-    await user.clear(screen.getByLabelText("Amount"));
-    await user.type(screen.getByLabelText("Amount"), "0");
+    await user.clear(screen.getByLabelText("Amount (PaySim units)"));
+    await user.type(screen.getByLabelText("Amount (PaySim units)"), "0");
     await user.clear(screen.getByLabelText("Receiver account ID"));
     await user.click(screen.getByRole("button", { name: "Score transfer" }));
 
     expect(onSubmit).not.toHaveBeenCalled();
-    const amount = screen.getByLabelText("Amount");
+    const amount = screen.getByLabelText("Amount (PaySim units)");
     expect(amount).toHaveAttribute("aria-invalid", "true");
     expect(amount).toHaveAccessibleDescription("The amount must be greater than 0.");
     expect(screen.getByLabelText("Receiver account ID")).toHaveAccessibleDescription("Enter the receiver's account ID.");
@@ -89,9 +95,9 @@ describe("TransferForm", () => {
     renderWithProviders(<Harness initial={{ ...VALID, amount: "" }} onSubmit={vi.fn()} />);
     await user.click(screen.getByRole("button", { name: "Score transfer" }));
     expect(screen.getByText("Enter an amount.")).toBeInTheDocument();
-    await user.type(screen.getByLabelText("Amount"), "250000");
+    await user.type(screen.getByLabelText("Amount (PaySim units)"), "250000");
     expect(screen.queryByText("Enter an amount.")).toBeNull();
-    expect(screen.getByLabelText("Amount")).toHaveValue("250,000");
+    expect(screen.getByLabelText("Amount (PaySim units)")).toHaveValue("250,000");
   });
 
   it("submits the parsed request when everything is valid", async () => {
@@ -114,7 +120,7 @@ describe("TransferForm", () => {
     expect(screen.getByLabelText("Receiver history count")).toHaveAccessibleDescription(
       "Input should be less than or equal to 1000000000",
     );
-    expect(screen.getByLabelText("Amount")).toHaveAccessibleDescription("Input should be greater than 0");
+    expect(screen.getByLabelText("Amount (PaySim units)")).toHaveAccessibleDescription("Input should be greater than 0");
   });
 });
 

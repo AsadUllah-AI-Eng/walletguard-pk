@@ -4,7 +4,7 @@ import type { ScoreRequest, TransferType } from "@/api/types";
 /** What the form holds while the user edits; strings where the user types free text. */
 export interface TransferFormValues {
   type: TransferType;
-  /** Digits with optional grouping commas and up to two decimals, e.g. "1,500,000.50". */
+  /** PaySim amount units. Digits with optional grouping commas and up to two decimals, e.g. "1,500,000.50". */
   amount: string;
   hour: number;
   receiverId: string;
@@ -18,11 +18,12 @@ export type TransferField = keyof ScoreRequest;
 export const MAX_RECEIVER_ID_LENGTH = 128;
 export const MAX_RECEIVER_HISTORY = 1_000_000_000;
 
-const GROUPING = new Intl.NumberFormat("en-PK", { maximumFractionDigits: 0 });
+// Plain number grouping (1,500,000), the same as the rest of the app; PaySim amounts have no currency.
+const GROUPING = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0, useGrouping: true });
 
 /**
- * Keep only what an amount can contain and regroup the whole part with commas (en-PK grouping,
- * e.g. 1,500,000.5). Runs on every keystroke, so it never rejects input; validation does that.
+ * Keep only what an amount can contain and regroup the whole part with commas
+ * (e.g. 1,500,000.5). Runs on every keystroke, so it never rejects input; validation does that.
  */
 export function formatAmountInput(raw: string): string {
   const cleaned = raw.replace(/[^\d.]/g, "");
