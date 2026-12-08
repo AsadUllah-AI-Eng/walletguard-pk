@@ -10,13 +10,13 @@ These rules are binding for every session. When a rule and a convenience conflic
 
 ## 0. Source of truth
 
-**`notebooks/MGT16503_Project_70202130_Code_v4.ipynb` is the source of truth; when in doubt, read the
+**`notebooks/MGT16503_Project_70202130_Code_v5.ipynb` is the source of truth; when in doubt, read the
 notebook code and port it exactly.** The research article is based on this notebook. If this file and
 the notebook ever disagree, the notebook wins. Fix this file and say so in the PR.
 
 ---
 
-## 1. The model must reproduce notebook v4 exactly
+## 1. The model must reproduce notebook v5 exactly
 
 Any change that alters the numbers in section 4 is a bug, not an improvement.
 
@@ -76,6 +76,17 @@ forest = RandomForestClassifier(
 
 Risk score = `predict_proba(X)[:, 1]`. Both models are fit on `train_fit[MAIN]` and scored on the
 full test period.
+
+### scikit-learn stays pinned at 1.9.1
+
+**Never upgrade or downgrade `scikit-learn` from `1.9.1`.** Other versions grow slightly different
+trees from the same code and seed, which changes every Random Forest number in section 4. The
+results in section 4 were produced with 1.9.1. An older Colab run of v4 with a different version gave
+RF precision 0.5197 instead of 0.5154. Treat any change to this pin as a change to the research
+results: it needs the author's approval.
+
+The reference run (notebook v5 on Colab) used Python 3.13.18, NumPy 2.4.6 and pandas 2.2.3. If the
+local pipeline with `requirements.txt` does not reproduce section 4, compare these versions first.
 
 ### Evaluation (notebook `evaluate()`)
 
@@ -226,23 +237,8 @@ Test period: **818,501** transfers, **4,557** fraud.
 | Refined rule — held / fraud caught / genuine held | 4,051 / 2,084 / 1,967 |
 | Registry after simulation — blocks / hashed accounts | 429 / 8,154 |
 
-Ratios are compared to 4 decimal places; counts must match exactly.
-
-> **OPEN: needs a decision before the tests are written.** The saved outputs in the committed
-> notebook v4 (from a Colab run) match the table above for the test period, Logistic Regression and
-> the registry. They **differ** for every number that depends on the Random Forest's scores:
->
-> | Check | Table above | Notebook saved output |
-> | --- | --- | --- |
-> | RF @ 0.8 precision / recall / F1 | 0.5154 / 0.4567 / 0.4842 | 0.5197 / 0.4549 / 0.4851 |
-> | RF ROC-AUC / PR-AUC | 0.8920 / 0.4529 | 0.8948 / 0.4521 |
-> | RF @ 0.8 genuine held | 1,957 | 1,916 |
-> | Approved rule held / caught / genuine | 10,984 / 2,098 / 8,886 | 10,935 / 2,090 / 8,845 |
-> | Refined rule held / caught / genuine | 4,051 / 2,084 / 1,967 | 4,002 / 2,076 / 1,926 |
->
-> The most likely cause is a different scikit-learn / NumPy version or platform: the code is the same,
-> but the trees differ. Before writing the tests, run the ported pipeline with the pinned
-> `requirements.txt` and decide with the author which set is authoritative.
+Ratios are compared to 4 decimal places; counts must match exactly. These are the values that
+scikit-learn 1.9.1 produces, and they match the saved outputs of notebook v5.
 
 ---
 
@@ -278,7 +274,7 @@ If a value is not available yet, show that it is unavailable.
 
 | Folder | Purpose |
 | --- | --- |
-| `ml/` | Training and export scripts (reproduce notebook v4) |
+| `ml/` | Training and export scripts (reproduce notebook v5) |
 | `backend/` | FastAPI package `walletguard` |
 | `frontend/` | React + Vite + TypeScript app |
 | `desktop/` | pywebview shell and PyInstaller build |

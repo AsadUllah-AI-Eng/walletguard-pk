@@ -21,7 +21,7 @@ WalletGuard PK scores mobile-wallet transfers with a Random Forest model trained
 
 | Folder | Purpose |
 | --- | --- |
-| `ml/` | Training and export scripts (reproduce notebook v4) |
+| `ml/` | Training and export scripts (reproduce notebook v5) |
 | `backend/` | FastAPI package `walletguard` |
 | `frontend/` | React app |
 | `desktop/` | pywebview shell and PyInstaller build |

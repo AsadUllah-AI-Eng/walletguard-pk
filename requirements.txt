@@ -5,7 +5,7 @@ uvicorn[standard]==0.56.0
 pydantic==2.14.4
 
 # Model training, export and scoring
-scikit-learn==1.9.1
+scikit-learn==1.9.1  # do not change: other versions grow different trees (see CLAUDE.md)
 pandas==3.1.2
 numpy==2.5.5
 pyarrow==26.0.1
