@@ -47,3 +47,29 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 ```
+
+## Reproduce the model
+
+The scripts port `notebooks/MGT16503_Project_70202130_Code_v5.ipynb` exactly and write their output to `artifacts/`.
+
+```powershell
+# 1. Activate the virtual environment and install the pinned packages
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+
+# 2. Put the PaySim CSV in data/ (see "Dataset" above)
+
+# 3. Train both models and export models, metrics, curves, test scores and the registry seed
+python ml/train_export.py
+
+# 4. Rebuild the fraud registry and run the hour-by-hour smart-contract simulation
+python ml/simulate.py
+
+# 5. Check every exported number against the expected research results
+pytest
+```
+
+`ml/train_export.py` writes `rf_model.joblib`, `lr_model.joblib`, `metrics.json`, `curves.json`,
+`feature_tiers.json`, `test_scores.parquet`, `registry_seed.json` and `versions.json`.
+`ml/simulate.py` writes `simulation.json`. scikit-learn must stay at 1.9.1: other versions grow
+slightly different trees and the tests will fail.
