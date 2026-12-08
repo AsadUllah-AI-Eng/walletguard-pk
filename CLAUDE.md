@@ -8,17 +8,28 @@ These rules are binding for every session. When a rule and a convenience conflic
 
 ---
 
+## 0. Source of truth
+
+**`notebooks/MGT16503_Project_70202130_Code_v4.ipynb` is the source of truth; when in doubt, read the
+notebook code and port it exactly.** The research article is based on this notebook. If this file and
+the notebook ever disagree, the notebook wins. Fix this file and say so in the PR.
+
+---
+
 ## 1. The model must reproduce notebook v4 exactly
 
 Any change that alters the numbers in section 4 is a bug, not an improvement.
 
-### Data preparation (in this order)
+### Data preparation (notebook order)
 
-1. Load PaySim from `data/PS_20174392719_1491204439457_log.csv`.
-2. Keep only `type` in `{"TRANSFER", "CASH_OUT"}`.
-3. Remove the 16 rows with `amount == 0`.
-4. Sort by `step` with a **stable** sort (`kind="stable"` / `mergesort`) so ties keep file order.
-   Feature 4 depends on this order.
+1. Load PaySim from `data/PS_20174392719_1491204439457_log.csv` with the notebook's dtypes:
+   `step` int16, `type` category, `nameOrig`/`nameDest` string, `isFraud`/`isFlaggedFraud` int8,
+   all money columns float64.
+2. Clean the full dataset: drop fully duplicated rows (there are 0), then keep `amount > 0`.
+   This removes the 16 zero-amount rows (all of them are fraud). 6,362,604 rows remain.
+3. Keep only `type` in `{"TRANSFER", "CASH_OUT"}`. 2,770,393 rows remain.
+4. Sort by `step` with a **stable** sort (`sort_values("step", kind="stable").reset_index(drop=True)`)
+   so ties keep file order. Feature 4 and the registry seed order depend on this.
 
 ### Features — `MAIN` (exactly these four, in this order)
 
@@ -63,7 +74,15 @@ forest = RandomForestClassifier(
 )
 ```
 
-Risk score = `predict_proba(X)[:, 1]`.
+Risk score = `predict_proba(X)[:, 1]`. Both models are fit on `train_fit[MAIN]` and scored on the
+full test period.
+
+### Evaluation (notebook `evaluate()`)
+
+- Model metrics flag a transfer when `proba >= threshold`. **This is `>=`**, unlike the smart contract
+  in section 2, which uses `>`.
+- Precision, recall and F1 use `zero_division=0`. ROC-AUC = `roc_auc_score`, PR-AUC =
+  `average_precision_score`, both on the raw probabilities.
 
 ---
 
@@ -78,7 +97,20 @@ REGISTRY_MIN_RISK = 0.5
 - **Refined rule:** HOLD if `risk > 0.8` OR (receiver is in the registry AND `risk > 0.5`).
 - Otherwise RELEASE.
 
-Comparisons are strict (`>`), not `>=`.
+Confirmed against the notebook (`smart_contract_decision`):
+
+- Comparisons are **strict (`>`)**, not `>=`, for both thresholds.
+- **`high_model_risk` is checked first.** If a transfer has `risk > 0.8` and its receiver is also in
+  the registry, the reason is `high_model_risk`.
+
+```python
+def smart_contract_decision(risk_score, receiver_flagged, refined=False):
+    if risk_score > RISK_THRESHOLD:
+        return "HOLD", "high_model_risk"
+    if receiver_flagged and (not refined or risk_score > REGISTRY_MIN_RISK):
+        return "HOLD", "receiver_in_registry"
+    return "RELEASE", "passed_checks"
+```
 
 Every decision **must return its reason**, one of:
 
@@ -92,17 +124,86 @@ Every decision **must return its reason**, one of:
 
 ## 3. Fraud registry (permissioned blockchain)
 
-- A **permissioned SHA-256 hash chain**: each block stores the hash of the previous block.
-- Account IDs are **never stored in plain text** — only as salted SHA-256 hashes,
-  salt = `"MGT16503-shared-secret"`. The exact way the salt is combined with the ID must match
-  notebook v4; check the notebook before implementing and record it here.
-- **Genesis block** is created by `SBP_Observer`.
-- Validators take turns **round-robin**: `Bank_A`, `Wallet_B`, `Wallet_C`, `Bank_D`.
-- Record types:
-  - `FLAGGED_ACCOUNT` — account reported as fraudulent
-  - `HOLD_ALERT` — a payment to the account was held
-  - `DELISTED` — a correction. **The latest record for an account wins.**
-- **Nothing is ever deleted** from the chain. Corrections are new blocks.
+A **permissioned SHA-256 hash chain**: each block stores the hash of the previous block.
+**Nothing is ever deleted** from the chain. Corrections are new blocks.
+
+### Account hashing (salt is a prefix)
+
+Account IDs are **never stored in plain text**. They are stored only as salted SHA-256 hashes:
+
+```python
+CONSORTIUM_SALT = "MGT16503-shared-secret"
+
+def hash_account(account_id: str) -> str:
+    return hashlib.sha256((CONSORTIUM_SALT + str(account_id)).encode()).hexdigest()
+```
+
+### Block hash
+
+```python
+content = json.dumps({"index": index, "timestamp": timestamp, "records": records,
+                      "validator": validator, "previous_hash": previous_hash}, sort_keys=True)
+block_hash = hashlib.sha256(content.encode()).hexdigest()
+```
+
+- `timestamp` = `datetime.datetime.now(datetime.timezone.utc).isoformat()` when the block is made.
+  This means block hashes differ between runs. Tests must check chain validity, block count and the
+  flagged-account count, not specific hash values.
+- `records` is a list of dicts. The block's own `hash` is not part of its hash content.
+- Validity (`is_chain_valid`): for every block `i >= 1`, `hash == compute_hash()` and
+  `previous_hash == chain[i-1].hash`.
+
+### Genesis and validators
+
+- Genesis: `index 0`, records `[{"type": "GENESIS", "note": "Shared fraud registry created"}]`,
+  `previous_hash = "0" * 64`, validator `SBP_Observer`.
+- `VALIDATORS = ["Bank_A", "Wallet_B", "Wallet_C", "Bank_D"]`. The validator of a new block is
+  `VALIDATORS[len(chain) % 4]`, which is `VALIDATORS[new_block_index % 4]`. Block 1 is therefore
+  written by **`Wallet_B`**, block 4 by `Bank_A`, and so on.
+
+### Record types and the flagged set
+
+| Type | Fields | Effect on the flagged set |
+| --- | --- | --- |
+| `FLAGGED_ACCOUNT` | `account_hash`, `source` | add `account_hash` |
+| `HOLD_ALERT` | `step`, `risk` (rounded to 4 dp), `reason`, `amount` (rounded to 2 dp) | none. It has **no** `account_hash` |
+| `DELISTED` | `account_hash`, `reason`, `approved_by` | remove `account_hash` |
+
+- Records are applied in block order, and within a block in list order. **The latest record for an
+  account wins.** `replay_flags()` must rebuild exactly the same set from the chain alone.
+- `account_history(hash)` returns `(block index, validator, record)` for every record with that
+  `account_hash`, in block order.
+
+### Seeding from the training period
+
+1. `train.loc[train.isFraud == 1, "nameDest"].drop_duplicates()`, in the stable-sorted data order.
+2. One record per receiver:
+   `{"type": "FLAGGED_ACCOUNT", "account_hash": hash_account(a), "source": "confirmed_fraud_training_period"}`.
+3. Write them **500 records per block** (`records[i:i + 500]`).
+   Result: 3,619 flagged accounts, 9 blocks including genesis.
+
+### Hour-by-hour simulation over the test period
+
+Group the test period by `step` and process the steps in ascending order. For each hour:
+
+1. Hash every receiver (`dest_hash`) and look it up in the registry **as it stands at the start of
+   the hour**. Store the result as that transfer's `in_registry`. Receivers flagged later in the same
+   hour do not count.
+2. Apply the **approved** rule (`refined=False`) to every transfer of the hour, in row order. For each
+   HOLD, create
+   `{"type": "HOLD_ALERT", "step": int(step), "risk": round(float(risk), 4), "reason": reason, "amount": round(float(amount), 2)}`.
+3. "After review": take the hour's confirmed fraud receivers
+   (`hour.loc[hour.isFraud == 1, "nameDest"].drop_duplicates()`). Make a `FLAGGED_ACCOUNT` record
+   with `source = f"confirmed_fraud_step_{step}"` for each one that is **not already flagged**.
+4. If there are any alerts or new flags, write **one** block with `alerts + new_flags`, alerts first.
+   Hours with neither add no block.
+
+The outcome tables are computed afterwards with vectorised masks over the full test period:
+- `held_model = risk > 0.8`
+- `held_approved = held_model | in_registry`
+- `held_refined = held_model | (in_registry & (risk > 0.5))`
+
+Result: **429 blocks, 8,154 hashed accounts**, and the chain is valid.
 
 ---
 
@@ -126,6 +227,22 @@ Test period: **818,501** transfers, **4,557** fraud.
 | Registry after simulation — blocks / hashed accounts | 429 / 8,154 |
 
 Ratios are compared to 4 decimal places; counts must match exactly.
+
+> **OPEN: needs a decision before the tests are written.** The saved outputs in the committed
+> notebook v4 (from a Colab run) match the table above for the test period, Logistic Regression and
+> the registry. They **differ** for every number that depends on the Random Forest's scores:
+>
+> | Check | Table above | Notebook saved output |
+> | --- | --- | --- |
+> | RF @ 0.8 precision / recall / F1 | 0.5154 / 0.4567 / 0.4842 | 0.5197 / 0.4549 / 0.4851 |
+> | RF ROC-AUC / PR-AUC | 0.8920 / 0.4529 | 0.8948 / 0.4521 |
+> | RF @ 0.8 genuine held | 1,957 | 1,916 |
+> | Approved rule held / caught / genuine | 10,984 / 2,098 / 8,886 | 10,935 / 2,090 / 8,845 |
+> | Refined rule held / caught / genuine | 4,051 / 2,084 / 1,967 | 4,002 / 2,076 / 1,926 |
+>
+> The most likely cause is a different scikit-learn / NumPy version or platform: the code is the same,
+> but the trees differ. Before writing the tests, run the ported pipeline with the pinned
+> `requirements.txt` and decide with the author which set is authoritative.
 
 ---
 
