@@ -36,7 +36,7 @@ export function BlockTable({ onSelect }: { onSelect: (block: BlockOut) => void }
 
   return (
     <div className="space-y-3">
-      <div className={cn("overflow-x-auto transition-opacity", query.isPlaceholderData && "opacity-60")}>
+      <div className={cn("relative overflow-x-auto transition-opacity", query.isPlaceholderData && "opacity-60")}>
         <table className="w-full min-w-[720px] border-separate border-spacing-0 text-sm">
           <caption className="sr-only">Blocks of the live chain, newest first. Select a row to see its records.</caption>
           <thead>

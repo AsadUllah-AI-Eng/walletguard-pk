@@ -20,7 +20,7 @@ const COLUMNS = [
 /** The four contract set-ups over the full test period, refined rule highlighted. */
 export function RuleTable({ lab }: { lab: RulesLabResponse }) {
   return (
-    <div className="overflow-x-auto">
+    <div className="relative overflow-x-auto">
       <table className="w-full min-w-[760px] border-separate border-spacing-0 text-sm">
         <caption className="sr-only">
           Hold outcomes of each rule over {formatCount(lab.test_rows)} test-period transfers ({formatCount(lab.test_fraud)} fraud)

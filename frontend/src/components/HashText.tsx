@@ -37,7 +37,9 @@ export function HashText({ value, label = "Hash", head = 8, tail = 8, copyable =
   }
 
   return (
-    <span className={cn("inline-flex min-w-0 items-center gap-1", className)}>
+    // `relative` keeps the absolutely positioned sr-only live region inside this element; without it,
+    // a hash inside a horizontal scroller anchors that region to the page and widens the page.
+    <span className={cn("relative inline-flex min-w-0 items-center gap-1", className)}>
       <Tooltip>
         <TooltipTrigger asChild>
           <span
@@ -60,9 +62,11 @@ export function HashText({ value, label = "Hash", head = 8, tail = 8, copyable =
           {copyState === "copied" ? <Check className="size-3.5 text-safe" aria-hidden="true" /> : <Copy className="size-3.5" aria-hidden="true" />}
         </button>
       )}
-      <span className="sr-only" aria-live="polite">
-        {copyState === "copied" ? `${label} copied` : copyState === "failed" ? "Copy failed" : ""}
-      </span>
+      {copyable && (
+        <span className="sr-only" aria-live="polite">
+          {copyState === "copied" ? `${label} copied` : copyState === "failed" ? "Copy failed" : ""}
+        </span>
+      )}
     </span>
   );
 }
