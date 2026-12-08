@@ -70,6 +70,9 @@ pytest
 ```
 
 `ml/train_export.py` writes `rf_model.joblib`, `lr_model.joblib`, `metrics.json`, `curves.json`,
-`feature_tiers.json`, `test_scores.parquet`, `registry_seed.json` and `versions.json`.
-`ml/simulate.py` writes `simulation.json`. scikit-learn must stay at 1.9.1: other versions grow
-slightly different trees and the tests will fail.
+`feature_tiers.json`, `registry_seed.json` and `versions.json`, plus a working file
+`artifacts/work/test_scores_full.parquet` (git-ignored) for the simulation.
+`ml/simulate.py` writes `simulation.json` and `test_scores.parquet`: one row per test-period
+transfer with its scores and whether its receiver was in the registry at the start of that hour.
+No receiver identity is stored. scikit-learn must stay at 1.9.1: other versions grow slightly
+different trees and the tests will fail.

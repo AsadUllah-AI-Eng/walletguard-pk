@@ -2,6 +2,7 @@
 
 Ported from notebooks/MGT16503_Project_70202130_Code_v5.ipynb (cells 4-28). The cleaning, features,
 time split, sampling and models must match the notebook exactly; see CLAUDE.md sections 1 and 4.
+Run ml/simulate.py next: it builds the registry and writes test_scores.parquet and simulation.json.
 
 Usage:
     python ml/train_export.py [--data data/PS_...log.csv] [--out artifacts/]
@@ -46,6 +47,7 @@ THRESHOLDS = (0.5, 0.8)
 CURVE_POINTS = 300
 DEFAULT_DATA = Path("data/PS_20174392719_1491204439457_log.csv")
 DEFAULT_OUT = Path("artifacts")
+WORKING_SCORES = "test_scores_full.parquet"  # in <out>/work/, git-ignored; read by ml/simulate.py
 
 # Compact dtypes as in the notebook (cell 4).
 DTYPES = {
@@ -274,8 +276,16 @@ def write_json(path: Path, payload: Any) -> None:
     path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
 
 
-def export_test_scores(test: pd.DataFrame, main_proba: dict[str, np.ndarray], out: Path) -> None:
-    """One row per test transfer, in notebook order. Receivers only as salted hashes, never raw IDs."""
+def export_working_scores(test: pd.DataFrame, main_proba: dict[str, np.ndarray], out: Path) -> Path:
+    """Full-precision test scores for ml/simulate.py, one row per test transfer in notebook order.
+
+    The simulation needs each receiver (as a salted hash, never the raw ID) to rebuild the registry,
+    but the app does not, so this goes to the git-ignored work/ folder. simulate.py writes the
+    compact, committed test_scores.parquet from it.
+    """
+    work = out / "work"
+    work.mkdir(parents=True, exist_ok=True)
+    path = work / WORKING_SCORES
     scores = pd.DataFrame({
         "step": test["step"].to_numpy(),
         "type": test["type"].astype(str).to_numpy(),
@@ -286,7 +296,8 @@ def export_test_scores(test: pd.DataFrame, main_proba: dict[str, np.ndarray], ou
         "risk_rf": main_proba["random_forest"],
         "risk_lr": main_proba["logistic_regression"],
     })
-    scores.to_parquet(out / "test_scores.parquet", index=False, compression="zstd")
+    scores.to_parquet(path, index=False, compression="zstd")
+    return path
 
 
 def export_registry_seed(train: pd.DataFrame, out: Path) -> int:
@@ -325,7 +336,7 @@ def print_summary(metrics: Json, sizes: dict[str, int], seconds: float) -> None:
     print(f"\nTest period: {t['rows']:,} transfers, {t['fraud']:,} fraud (steps {t['steps'][0]}-{t['steps'][1]})")
     print("\nArtifacts:")
     for name, size in sizes.items():
-        print(f"  {name:<24}{size / 1_048_576:>8.2f} MB")
+        print(f"  {name:<36}{size / 1_048_576:>8.2f} MB")
     print(f"\nTotal run time: {seconds:.0f} s")
 
 
@@ -379,12 +390,12 @@ def main() -> None:
     write_json(args.out / "metrics.json", metrics)
     write_json(args.out / "curves.json", curves(test[TARGET], main_proba))
     write_json(args.out / "feature_tiers.json", {"threshold": 0.8, "tiers": tiers})
-    export_test_scores(test, main_proba, args.out)
+    export_working_scores(test, main_proba, args.out)
     export_registry_seed(train, args.out)
     write_json(args.out / "versions.json", versions())
 
     names = ["rf_model.joblib", "lr_model.joblib", "metrics.json", "curves.json", "feature_tiers.json",
-             "test_scores.parquet", "registry_seed.json", "versions.json"]
+             "registry_seed.json", "versions.json", f"work/{WORKING_SCORES}"]
     sizes = {n: (args.out / n).stat().st_size for n in names}
     print_summary(metrics, sizes, time.time() - t_start)
 

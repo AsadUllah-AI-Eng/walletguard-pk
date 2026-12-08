@@ -1,8 +1,9 @@
 """Rebuild the shared fraud registry and run the notebook's hour-by-hour smart-contract simulation.
 
 Ported from notebooks/MGT16503_Project_70202130_Code_v5.ipynb (cells 32, 34, 37 and 39).
-Reads artifacts/test_scores.parquet and artifacts/registry_seed.json (from ml/train_export.py)
-and writes artifacts/simulation.json.
+Reads artifacts/work/test_scores_full.parquet and artifacts/registry_seed.json (from
+ml/train_export.py) and writes artifacts/simulation.json and the compact, committed
+artifacts/test_scores.parquet (no receiver identities, only each transfer's registry status).
 
 Usage:
     python ml/simulate.py [--artifacts artifacts/]
@@ -135,6 +136,37 @@ def hourly_series(
     ]
 
 
+def compact_scores(test: pd.DataFrame, in_registry: np.ndarray) -> pd.DataFrame:
+    """The per-transfer table the app needs: no receiver identity, only its registry status.
+
+    `receiver_in_registry` is the registry state at the start of the transfer's hour under the
+    approved-rule simulation, exactly what the notebook's masks use, so every set-up can be
+    recomputed from this table alone.
+    """
+    return pd.DataFrame({
+        "step": test["step"].astype("int16"),
+        "type": test["type"].astype("category"),
+        # float64: float32 would shift individual amounts by up to ~1.5 on the largest transfers.
+        "amount": test["amount"].astype("float64"),
+        "receiver_in_registry": in_registry.astype(bool),
+        "is_fraud": test["is_fraud"].astype("int8"),
+        # float32 is safe for RF: checked below that no 0.5 / 0.8 decision changes.
+        "risk_rf": test["risk_rf"].astype("float32"),
+        # float64: one LR score sits on the 0.8 boundary and would flip under >= in float32.
+        "risk_lr": test["risk_lr"].astype("float64"),
+    })
+
+
+def check_compact_decisions(full: pd.DataFrame, compact: pd.DataFrame) -> None:
+    """Refuse to write a table whose stored scores would change any threshold decision."""
+    for col in ("risk_rf", "risk_lr"):
+        exact = full[col].to_numpy()
+        stored = compact[col].to_numpy()
+        for thr in (REGISTRY_MIN_RISK, RISK_THRESHOLD):
+            if not (np.array_equal(exact > thr, stored > thr) and np.array_equal(exact >= thr, stored >= thr)):
+                sys.exit(f"Stored {col} ({stored.dtype}) changes decisions at {thr}; widen its dtype.")
+
+
 def tamper_test(registry: FraudRegistryChain) -> Json:
     """Cell 37: secretly delete one flagged account from a block, check detection, then restore."""
     before = registry.is_chain_valid()
@@ -188,7 +220,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--artifacts", type=Path, default=Path("artifacts"))
     args = parser.parse_args()
-    scores_path = args.artifacts / "test_scores.parquet"
+    scores_path = args.artifacts / "work" / "test_scores_full.parquet"
     seed_path = args.artifacts / "registry_seed.json"
     if not (scores_path.exists() and seed_path.exists()):
         sys.exit(f"Missing {scores_path} or {seed_path}. Run python ml/train_export.py first.")
@@ -228,6 +260,11 @@ def main() -> None:
     out = args.artifacts / "simulation.json"
     out.write_text(json.dumps(result, indent=2), encoding="utf-8")
 
+    compact = compact_scores(test, in_registry)
+    check_compact_decisions(test, compact)
+    scores_out = args.artifacts / "test_scores.parquet"
+    compact.to_parquet(scores_out, index=False, compression="zstd")
+
     print(f"Registry seeded: {seed_flagged:,} accounts in {seed_blocks} blocks")
     print(f"{'Set-up':<56}{'Held':>8}{'Caught':>8}{'Genuine held':>14}")
     for key, label in SETUPS.items():
@@ -238,7 +275,9 @@ def main() -> None:
           f"{r['chain_message']}")
     t = result["tamper_test"]
     print(f"Tamper test: {t['after_tampering']['message']} -> restored: {t['after_restoring']['message']}")
-    print(f"Wrote {out} ({out.stat().st_size / 1024:.0f} KB) in {time.time() - t_start:.0f} s")
+    print(f"Wrote {out} ({out.stat().st_size / 1024:.0f} KB)")
+    print(f"Wrote {scores_out} ({scores_out.stat().st_size / 1_048_576:.2f} MB)")
+    print(f"Run time: {time.time() - t_start:.0f} s")
 
 
 if __name__ == "__main__":
