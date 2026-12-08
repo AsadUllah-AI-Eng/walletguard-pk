@@ -6,11 +6,15 @@ import type {
   BlocksPage,
   BlockWriteResponse,
   ChainSummary,
+  CurvesResponse,
   DelistRequest,
+  FeatureTiersResponse,
   FlagRequest,
   HealthResponse,
   HoldAlertRequest,
+  MetricsResponse,
   OverviewResponse,
+  ReplayResponse,
   RulesLabResponse,
   ScoreRequest,
   ScoreResponse,
@@ -31,6 +35,10 @@ export const queryKeys = {
   latestBlocks: (limit: number) => ["chain", "blocks", { offset: 0, limit }] as const,
   blocksPage: (offset: number, limit: number) => ["chain", "blocks", { offset, limit }] as const,
   account: (query: string) => ["chain", "account", query] as const,
+  metrics: ["metrics"] as const,
+  curves: ["curves"] as const,
+  featureTiers: ["feature-tiers"] as const,
+  replay: ["replay"] as const,
   rulesLab: (riskThreshold: number, registryMinRisk: number) => ["rules-lab", riskThreshold, registryMinRisk] as const,
 };
 
@@ -58,6 +66,20 @@ export function useOverview() {
     queryFn: ({ signal }) => getJson<OverviewResponse>("/overview", signal),
   });
 }
+
+// Exported research artifacts: fixed while the app runs, so they never go stale.
+function useArtifact<T>(queryKey: readonly string[], path: string) {
+  return useQuery({
+    queryKey,
+    queryFn: ({ signal }) => getJson<T>(path, signal),
+    staleTime: Infinity,
+  });
+}
+
+export const useMetrics = () => useArtifact<MetricsResponse>(queryKeys.metrics, "/metrics");
+export const useCurves = () => useArtifact<CurvesResponse>(queryKeys.curves, "/curves");
+export const useFeatureTiers = () => useArtifact<FeatureTiersResponse>(queryKeys.featureTiers, "/feature-tiers");
+export const useReplay = () => useArtifact<ReplayResponse>(queryKeys.replay, "/replay");
 
 export function useLatestBlocks(limit: number) {
   return useQuery({

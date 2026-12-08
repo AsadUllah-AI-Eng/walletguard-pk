@@ -47,6 +47,12 @@
      light card surface: lightness band, chroma and colour-blind separation all pass. */
   --chart-caught: #0284c7;
   --chart-genuine: #c2410c;
+  /* The same validated pair for comparisons that are not caught/genuine:
+     1 = Random Forest or refined rule, 2 = Logistic Regression or approved rule. */
+  --chart-1: var(--chart-caught);
+  --chart-2: var(--chart-genuine);
+  /* Reference lines (random guess, cursor): recessive, never a data series. */
+  --chart-baseline: #94a3b8;
 }
 
 .dark {
@@ -87,6 +93,7 @@
   /* Validated separately against the dark card surface (#111a2e). */
   --chart-caught: #0ea5e9;
   --chart-genuine: #ea580c;
+  --chart-baseline: #64748b;
 }
 
 @theme inline {
@@ -125,6 +132,8 @@
 
   --color-chart-caught: var(--chart-caught);
   --color-chart-genuine: var(--chart-genuine);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
 
   --shadow-card: var(--shadow-card);
 }

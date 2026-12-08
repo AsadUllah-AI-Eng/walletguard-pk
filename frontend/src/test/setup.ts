@@ -29,3 +29,11 @@ if (typeof window.ResizeObserver === "undefined") {
   }
   window.ResizeObserver = ResizeObserverStub;
 }
+
+// jsdom has no layout, so Recharts' ResponsiveContainer always measures 0 x 0 and warns about it.
+// Only that warning is dropped; every other console.warn still reaches the output.
+const originalWarn = console.warn.bind(console);
+console.warn = (...args: unknown[]) => {
+  if (typeof args[0] === "string" && args[0].includes("of chart should be greater than 0")) return;
+  originalWarn(...args);
+};
