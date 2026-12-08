@@ -11,10 +11,12 @@ import json
 from pathlib import Path
 from typing import Any
 
+import numpy as np
+import pandas as pd
 import pytest
 
 ARTIFACTS = Path(__file__).resolve().parent.parent / "artifacts"
-REQUIRED = ["metrics.json", "simulation.json", "rf_model.joblib", "lr_model.joblib"]
+REQUIRED = ["metrics.json", "simulation.json", "test_scores.parquet", "rf_model.joblib", "lr_model.joblib"]
 MAX_MODEL_BYTES = 50 * 1024 * 1024
 
 _missing = [name for name in REQUIRED if not (ARTIFACTS / name).exists()]
@@ -95,6 +97,63 @@ def test_tamper_is_detected(simulation: dict[str, Any]) -> None:
     assert tamper["before"]["valid"] is True
     assert tamper["after_tampering"]["valid"] is False
     assert tamper["after_restoring"]["valid"] is True
+
+
+@pytest.fixture(scope="module")
+def scores() -> pd.DataFrame:
+    return pd.read_parquet(ARTIFACTS / "test_scores.parquet")
+
+
+def _setup_totals(held: np.ndarray, y: np.ndarray) -> tuple[int, int, int]:
+    return int(held.sum()), int((held & y).sum()), int((held & ~y).sum())
+
+
+def test_test_scores_columns_and_dtypes(scores: pd.DataFrame) -> None:
+    assert list(scores.columns) == [
+        "step", "type", "amount", "receiver_in_registry", "is_fraud", "risk_rf", "risk_lr"
+    ]
+    assert str(scores["step"].dtype) == "int16"
+    assert str(scores["is_fraud"].dtype) == "int8"
+    assert str(scores["receiver_in_registry"].dtype) == "bool"
+    assert str(scores["risk_rf"].dtype) == "float32"
+    # No receiver identity of any kind leaves the pipeline in this table.
+    assert not any("hash" in c or "name" in c.lower() for c in scores.columns)
+
+
+def test_set_ups_recomputed_from_test_scores_alone(
+    scores: pd.DataFrame, simulation: dict[str, Any]
+) -> None:
+    """The four set-ups rebuilt from the parquet alone must match section 4 and simulation.json."""
+    assert (len(scores), int(scores["is_fraud"].sum())) == (818_501, 4_557)
+    risk = scores["risk_rf"].to_numpy()
+    in_registry = scores["receiver_in_registry"].to_numpy()
+    y = scores["is_fraud"].to_numpy().astype(bool)
+    held_model = risk > 0.8
+    masks = {
+        "model_only": held_model,
+        "registry_only": in_registry,
+        "approved": held_model | in_registry,
+        "refined": held_model | (in_registry & (risk > 0.5)),
+    }
+    totals = {key: _setup_totals(held, y) for key, held in masks.items()}
+
+    assert totals["model_only"][2] == 1_957
+    assert totals["approved"] == (10_984, 2_098, 8_886)
+    assert totals["refined"] == (4_051, 2_084, 1_967)
+    for key, (held, caught, genuine) in totals.items():
+        s = simulation["setups"][key]
+        assert (held, caught, genuine) == (s["transfers_held"], s["fraud_caught"], s["genuine_held"]), key
+
+
+def test_model_metrics_recomputed_from_test_scores(scores: pd.DataFrame) -> None:
+    """Stored scores keep the notebook's >= 0.8 decisions, so section 4's model rows are reproducible."""
+    y = scores["is_fraud"].to_numpy().astype(bool)
+    rf = scores["risk_rf"].to_numpy() >= 0.8
+    lr = scores["risk_lr"].to_numpy() >= 0.8
+    assert int((rf & ~y).sum()) == 1_957
+    assert round(int((rf & y).sum()) / int(rf.sum()), 4) == 0.5154
+    assert int((lr & ~y).sum()) == 19_649
+    assert round(int((lr & y).sum()) / int(lr.sum()), 4) == 0.0930
 
 
 @pytest.mark.parametrize("name", ["rf_model.joblib", "lr_model.joblib"])
