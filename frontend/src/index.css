@@ -42,6 +42,11 @@
   --shadow-card: 0 1px 2px rgb(15 23 42 / 0.04), 0 8px 24px -12px rgb(15 23 42 / 0.12);
   --glow-a: rgb(56 189 248 / 0.16);
   --glow-b: rgb(16 185 129 / 0.1);
+
+  /* Chart series (not status colours). Checked with the dataviz palette validator against the
+     light card surface: lightness band, chroma and colour-blind separation all pass. */
+  --chart-caught: #0284c7;
+  --chart-genuine: #c2410c;
 }
 
 .dark {
@@ -78,6 +83,10 @@
   --shadow-card: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 12px 32px -16px rgb(0 0 0 / 0.6);
   --glow-a: rgb(56 189 248 / 0.1);
   --glow-b: rgb(16 185 129 / 0.07);
+
+  /* Validated separately against the dark card surface (#111a2e). */
+  --chart-caught: #0ea5e9;
+  --chart-genuine: #ea580c;
 }
 
 @theme inline {
@@ -114,6 +123,9 @@
   --color-hold-soft: var(--hold-soft);
   --color-info-soft: var(--info-soft);
 
+  --color-chart-caught: var(--chart-caught);
+  --color-chart-genuine: var(--chart-genuine);
+
   --shadow-card: var(--shadow-card);
 }
 
@@ -141,6 +153,15 @@
   ::selection {
     background: var(--info-soft);
   }
+}
+
+/*
+ * Focus rings only for keyboard navigation (src/lib/inputModality.ts sets data-input). Unlayered on
+ * purpose: it must win over the focus-visible: utilities, which live in Tailwind's utilities layer.
+ * Before any input (no data-input yet) rings stay on, so nothing is hidden if the script fails.
+ */
+html[data-input="pointer"] :focus-visible {
+  outline: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
