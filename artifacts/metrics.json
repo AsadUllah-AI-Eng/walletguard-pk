@@ -1,0 +1,305 @@
+{
+  "threshold_convention": "flagged when probability >= threshold (notebook evaluate())",
+  "features": [
+    "is_transfer",
+    "log_amount",
+    "hour_of_day",
+    "log_receiver_history"
+  ],
+  "data_profile": {
+    "raw_rows": 6362620,
+    "rows_removed_by_cleaning": 16,
+    "rows_after_cleaning": 6362604,
+    "fraud_after_cleaning": 8197,
+    "fraud_rate_after_cleaning": 0.0012883090005287143,
+    "by_type": [
+      {
+        "type": "CASH_OUT",
+        "transactions": 2237484,
+        "fraud": 4100,
+        "fraud_rate": 0.0018324153379420814
+      },
+      {
+        "type": "PAYMENT",
+        "transactions": 2151495,
+        "fraud": 0,
+        "fraud_rate": 0.0
+      },
+      {
+        "type": "CASH_IN",
+        "transactions": 1399284,
+        "fraud": 0,
+        "fraud_rate": 0.0
+      },
+      {
+        "type": "TRANSFER",
+        "transactions": 532909,
+        "fraud": 4097,
+        "fraud_rate": 0.007687991758442811
+      },
+      {
+        "type": "DEBIT",
+        "transactions": 41432,
+        "fraud": 0,
+        "fraud_rate": 0.0
+      }
+    ],
+    "transfer_cash_out_rows": 2770393,
+    "cut_step": 323,
+    "train": {
+      "steps": [
+        1,
+        323
+      ],
+      "rows": 1951892,
+      "fraud": 3640
+    },
+    "train_sample": {
+      "rows": 588116,
+      "fraud": 3640,
+      "fraud_share": 0.0061892551809506965,
+      "genuine_sample_frac": 0.3
+    },
+    "test": {
+      "steps": [
+        324,
+        743
+      ],
+      "rows": 818501,
+      "fraud": 4557,
+      "fraud_rate": 0.005567494725113347
+    },
+    "simulator_signature": {
+      "genuine": {
+        "transactions": 2762196,
+        "whole_balance_moved": 3,
+        "share": 1.0860923699838824e-06
+      },
+      "fraud": {
+        "transactions": 8197,
+        "whole_balance_moved": 8018,
+        "share": 0.9781627424667562
+      }
+    }
+  },
+  "models": {
+    "random_forest": {
+      "0.5": {
+        "threshold": 0.5,
+        "accuracy": 0.9886805269633147,
+        "precision": 0.26111223868479805,
+        "recall": 0.564625850340136,
+        "f1": 0.3570883352994241,
+        "roc_auc": 0.8920120000135621,
+        "pr_auc": 0.45288278956599737,
+        "confusion_matrix": {
+          "tn": 806663,
+          "fp": 7281,
+          "fn": 1984,
+          "tp": 2573
+        },
+        "transfers_flagged": 9854,
+        "fraud_caught": 2573,
+        "genuine_held": 7281
+      },
+      "0.8": {
+        "threshold": 0.8,
+        "accuracy": 0.9945840017299917,
+        "precision": 0.5153541357107478,
+        "recall": 0.45666008338819397,
+        "f1": 0.4842350203606748,
+        "roc_auc": 0.8920120000135621,
+        "pr_auc": 0.45288278956599737,
+        "confusion_matrix": {
+          "tn": 811987,
+          "fp": 1957,
+          "fn": 2476,
+          "tp": 2081
+        },
+        "transfers_flagged": 4038,
+        "fraud_caught": 2081,
+        "genuine_held": 1957
+      }
+    },
+    "logistic_regression": {
+      "0.5": {
+        "threshold": 0.5,
+        "accuracy": 0.7879232890369101,
+        "precision": 0.019681280334632914,
+        "recall": 0.759929778362958,
+        "f1": 0.038368852867692274,
+        "roc_auc": 0.8448255410229543,
+        "pr_auc": 0.16088793955654768,
+        "confusion_matrix": {
+          "tn": 641453,
+          "fp": 172491,
+          "fn": 1094,
+          "tp": 3463
+        },
+        "transfers_flagged": 175954,
+        "fraud_caught": 3463,
+        "genuine_held": 172491
+      },
+      "0.8": {
+        "threshold": 0.8,
+        "accuracy": 0.9728870215186054,
+        "precision": 0.09296957946729446,
+        "recall": 0.44195742813254335,
+        "f1": 0.1536231884057971,
+        "roc_auc": 0.8448255410229543,
+        "pr_auc": 0.16088793955654768,
+        "confusion_matrix": {
+          "tn": 794295,
+          "fp": 19649,
+          "fn": 2543,
+          "tp": 2014
+        },
+        "transfers_flagged": 21663,
+        "fraud_caught": 2014,
+        "genuine_held": 19649
+      }
+    }
+  },
+  "rf_feature_importance": {
+    "log_amount": 0.41503678989001863,
+    "log_receiver_history": 0.2459765088872844,
+    "hour_of_day": 0.21364475769161104,
+    "is_transfer": 0.12534194353108588
+  },
+  "fit_check": [
+    {
+      "model": "random_forest",
+      "period": "train_period",
+      "threshold": 0.8,
+      "accuracy": 0.9977468015648406,
+      "precision": 0.41997466216216217,
+      "recall": 0.5464285714285714,
+      "f1": 0.47492836676217765,
+      "roc_auc": 0.9982789197306493,
+      "pr_auc": 0.5693296298705735,
+      "confusion_matrix": {
+        "tn": 1945505,
+        "fp": 2747,
+        "fn": 1651,
+        "tp": 1989
+      },
+      "transfers_flagged": 4736,
+      "fraud_caught": 1989,
+      "genuine_held": 2747
+    },
+    {
+      "model": "random_forest",
+      "period": "test_period",
+      "threshold": 0.8,
+      "accuracy": 0.9945840017299917,
+      "precision": 0.5153541357107478,
+      "recall": 0.45666008338819397,
+      "f1": 0.4842350203606748,
+      "roc_auc": 0.8920120000135621,
+      "pr_auc": 0.45288278956599737,
+      "confusion_matrix": {
+        "tn": 811987,
+        "fp": 1957,
+        "fn": 2476,
+        "tp": 2081
+      },
+      "transfers_flagged": 4038,
+      "fraud_caught": 2081,
+      "genuine_held": 1957
+    },
+    {
+      "model": "logistic_regression",
+      "period": "train_period",
+      "threshold": 0.8,
+      "accuracy": 0.975154875372203,
+      "precision": 0.03175564231580266,
+      "recall": 0.41785714285714287,
+      "f1": 0.05902555445602189,
+      "roc_auc": 0.8352366270486976,
+      "pr_auc": 0.08864293383047543,
+      "confusion_matrix": {
+        "tn": 1901876,
+        "fp": 46376,
+        "fn": 2119,
+        "tp": 1521
+      },
+      "transfers_flagged": 47897,
+      "fraud_caught": 1521,
+      "genuine_held": 46376
+    },
+    {
+      "model": "logistic_regression",
+      "period": "test_period",
+      "threshold": 0.8,
+      "accuracy": 0.9728870215186054,
+      "precision": 0.09296957946729446,
+      "recall": 0.44195742813254335,
+      "f1": 0.1536231884057971,
+      "roc_auc": 0.8448255410229543,
+      "pr_auc": 0.16088793955654768,
+      "confusion_matrix": {
+        "tn": 794295,
+        "fp": 19649,
+        "fn": 2543,
+        "tp": 2014
+      },
+      "transfers_flagged": 21663,
+      "fraud_caught": 2014,
+      "genuine_held": 19649
+    }
+  ],
+  "stability_check": [
+    {
+      "model": "random_forest",
+      "half": "first_half",
+      "steps": [
+        324,
+        377
+      ],
+      "rows": 410437,
+      "fraud_share": 0.0013643994084353993,
+      "threshold": 0.8,
+      "accuracy": 0.996761987832481,
+      "precision": 0.18966908797417273,
+      "recall": 0.41964285714285715,
+      "f1": 0.2612562534741523,
+      "roc_auc": 0.8741560534362398,
+      "pr_auc": 0.26175600280506783,
+      "confusion_matrix": {
+        "tn": 408873,
+        "fp": 1004,
+        "fn": 325,
+        "tp": 235
+      },
+      "transfers_flagged": 1239,
+      "fraud_caught": 235,
+      "genuine_held": 1004
+    },
+    {
+      "model": "random_forest",
+      "half": "second_half",
+      "steps": [
+        378,
+        743
+      ],
+      "rows": 408064,
+      "fraud_share": 0.009795032151819323,
+      "threshold": 0.8,
+      "accuracy": 0.9923933500627352,
+      "precision": 0.6595212575919971,
+      "recall": 0.46184638478859147,
+      "f1": 0.5432607416127133,
+      "roc_auc": 0.8938772690664171,
+      "pr_auc": 0.522510895881673,
+      "confusion_matrix": {
+        "tn": 403114,
+        "fp": 953,
+        "fn": 2151,
+        "tp": 1846
+      },
+      "transfers_flagged": 2799,
+      "fraud_caught": 1846,
+      "genuine_held": 953
+    }
+  ]
+}

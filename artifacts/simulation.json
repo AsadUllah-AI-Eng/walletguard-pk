@@ -1,0 +1,6413 @@
+{
+  "risk_threshold": 0.8,
+  "registry_min_risk": 0.5,
+  "test_rows": 818501,
+  "test_fraud": 4557,
+  "setups": {
+    "model_only": {
+      "label": "Model only (risk > 0.8)",
+      "transfers_held": 4038,
+      "fraud_caught": 2081,
+      "fraud_caught_pct": 0.45666008338819397,
+      "fraud_value_stopped_pct": 0.8252679750699519,
+      "genuine_held": 1957,
+      "false_hold_rate": 0.0024043423134761112,
+      "share_of_holds_fraud": 0.5153541357107478
+    },
+    "registry_only": {
+      "label": "Registry only",
+      "transfers_held": 6952,
+      "fraud_caught": 22,
+      "fraud_caught_pct": 0.0048277375466315555,
+      "fraud_value_stopped_pct": 0.0023956710809525158,
+      "genuine_held": 6930,
+      "false_hold_rate": 0.008514099250071258,
+      "share_of_holds_fraud": 0.0031645569620253164
+    },
+    "approved": {
+      "label": "Approved rule: risk > 0.8 OR registry",
+      "transfers_held": 10984,
+      "fraud_caught": 2098,
+      "fraud_caught_pct": 0.46039060785604563,
+      "fraud_value_stopped_pct": 0.8256917693022614,
+      "genuine_held": 8886,
+      "false_hold_rate": 0.010917212977796999,
+      "share_of_holds_fraud": 0.19100509832483611
+    },
+    "refined": {
+      "label": "Refined rule: risk > 0.8 OR (registry AND risk > 0.5)",
+      "transfers_held": 4051,
+      "fraud_caught": 2084,
+      "fraud_caught_pct": 0.4573184112354619,
+      "fraud_value_stopped_pct": 0.8253422544741728,
+      "genuine_held": 1967,
+      "false_hold_rate": 0.0024166281709798215,
+      "share_of_holds_fraud": 0.5144408787953592
+    }
+  },
+  "hourly": [
+    {
+      "step": 324,
+      "approved": {
+        "holds": 105,
+        "fraud_caught": 0,
+        "genuine_held": 105
+      },
+      "refined": {
+        "holds": 8,
+        "fraud_caught": 0,
+        "genuine_held": 8
+      },
+      "blocks": 10,
+      "flagged_accounts": 3629
+    },
+    {
+      "step": 325,
+      "approved": {
+        "holds": 127,
+        "fraud_caught": 1,
+        "genuine_held": 126
+      },
+      "refined": {
+        "holds": 10,
+        "fraud_caught": 1,
+        "genuine_held": 9
+      },
+      "blocks": 11,
+      "flagged_accounts": 3639
+    },
+    {
+      "step": 326,
+      "approved": {
+        "holds": 103,
+        "fraud_caught": 2,
+        "genuine_held": 101
+      },
+      "refined": {
+        "holds": 16,
+        "fraud_caught": 2,
+        "genuine_held": 14
+      },
+      "blocks": 12,
+      "flagged_accounts": 3653
+    },
+    {
+      "step": 327,
+      "approved": {
+        "holds": 368,
+        "fraud_caught": 0,
+        "genuine_held": 368
+      },
+      "refined": {
+        "holds": 260,
+        "fraud_caught": 0,
+        "genuine_held": 260
+      },
+      "blocks": 13,
+      "flagged_accounts": 3663
+    },
+    {
+      "step": 328,
+      "approved": {
+        "holds": 264,
+        "fraud_caught": 3,
+        "genuine_held": 261
+      },
+      "refined": {
+        "holds": 169,
+        "fraud_caught": 3,
+        "genuine_held": 166
+      },
+      "blocks": 14,
+      "flagged_accounts": 3681
+    },
+    {
+      "step": 329,
+      "approved": {
+        "holds": 129,
+        "fraud_caught": 1,
+        "genuine_held": 128
+      },
+      "refined": {
+        "holds": 10,
+        "fraud_caught": 1,
+        "genuine_held": 9
+      },
+      "blocks": 15,
+      "flagged_accounts": 3687
+    },
+    {
+      "step": 330,
+      "approved": {
+        "holds": 148,
+        "fraud_caught": 3,
+        "genuine_held": 145
+      },
+      "refined": {
+        "holds": 9,
+        "fraud_caught": 3,
+        "genuine_held": 6
+      },
+      "blocks": 16,
+      "flagged_accounts": 3697
+    },
+    {
+      "step": 331,
+      "approved": {
+        "holds": 152,
+        "fraud_caught": 0,
+        "genuine_held": 152
+      },
+      "refined": {
+        "holds": 0,
+        "fraud_caught": 0,
+        "genuine_held": 0
+      },
+      "blocks": 17,
+      "flagged_accounts": 3703
+    },
+    {
+      "step": 332,
+      "approved": {
+        "holds": 148,
+        "fraud_caught": 0,
+        "genuine_held": 148
+      },
+      "refined": {
+        "holds": 10,
+        "fraud_caught": 0,
+        "genuine_held": 10
+      },
+      "blocks": 18,
+      "flagged_accounts": 3709
+    },
+    {
+      "step": 333,
+      "approved": {
+        "holds": 60,
+        "fraud_caught": 4,
+        "genuine_held": 56
+      },
+      "refined": {
+        "holds": 16,
+        "fraud_caught": 4,
+        "genuine_held": 12
+      },
+      "blocks": 19,
+      "flagged_accounts": 3717
+    },
+    {
+      "step": 334,
+      "approved": {
+        "holds": 40,
+        "fraud_caught": 1,
+        "genuine_held": 39
+      },
+      "refined": {
+        "holds": 18,
+        "fraud_caught": 1,
+        "genuine_held": 17
+      },
+      "blocks": 20,
+      "flagged_accounts": 3721
+    },
+    {
+      "step": 335,
+      "approved": {
+        "holds": 39,
+        "fraud_caught": 2,
+        "genuine_held": 37
+      },
+      "refined": {
+        "holds": 16,
+        "fraud_caught": 2,
+        "genuine_held": 14
+      },
+      "blocks": 21,
+      "flagged_accounts": 3725
+    },
+    {
+      "step": 336,
+      "approved": {
+        "holds": 21,
+        "fraud_caught": 12,
+        "genuine_held": 9
+      },
+      "refined": {
+        "holds": 16,
+        "fraud_caught": 12,
+        "genuine_held": 4
+      },
+      "blocks": 22,
+      "flagged_accounts": 3743
+    },
+    {
+      "step": 337,
+      "approved": {
+        "holds": 11,
+        "fraud_caught": 6,
+        "genuine_held": 5
+      },
+      "refined": {
+        "holds": 10,
+        "fraud_caught": 6,
+        "genuine_held": 4
+      },
+      "blocks": 23,
+      "flagged_accounts": 3753
+    },
+    {
+      "step": 338,
+      "approved": {
+        "holds": 7,
+        "fraud_caught": 2,
+        "genuine_held": 5
+      },
+      "refined": {
+        "holds": 7,
+        "fraud_caught": 2,
+        "genuine_held": 5
+      },
+      "blocks": 24,
+      "flagged_accounts": 3757
+    },
+    {
+      "step": 339,
+      "approved": {
+        "holds": 9,
+        "fraud_caught": 9,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 9,
+        "fraud_caught": 9,
+        "genuine_held": 0
+      },
+      "blocks": 25,
+      "flagged_accounts": 3767
+    },
+    {
+      "step": 340,
+      "approved": {
+        "holds": 9,
+        "fraud_caught": 9,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 9,
+        "fraud_caught": 9,
+        "genuine_held": 0
+      },
+      "blocks": 26,
+      "flagged_accounts": 3777
+    },
+    {
+      "step": 341,
+      "approved": {
+        "holds": 10,
+        "fraud_caught": 10,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 10,
+        "fraud_caught": 10,
+        "genuine_held": 0
+      },
+      "blocks": 27,
+      "flagged_accounts": 3787
+    },
+    {
+      "step": 342,
+      "approved": {
+        "holds": 14,
+        "fraud_caught": 14,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 14,
+        "fraud_caught": 14,
+        "genuine_held": 0
+      },
+      "blocks": 28,
+      "flagged_accounts": 3801
+    },
+    {
+      "step": 343,
+      "approved": {
+        "holds": 6,
+        "fraud_caught": 6,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 6,
+        "fraud_caught": 6,
+        "genuine_held": 0
+      },
+      "blocks": 29,
+      "flagged_accounts": 3813
+    },
+    {
+      "step": 344,
+      "approved": {
+        "holds": 2,
+        "fraud_caught": 2,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 2,
+        "fraud_caught": 2,
+        "genuine_held": 0
+      },
+      "blocks": 30,
+      "flagged_accounts": 3818
+    },
+    {
+      "step": 345,
+      "approved": {
+        "holds": 83,
+        "fraud_caught": 2,
+        "genuine_held": 81
+      },
+      "refined": {
+        "holds": 29,
+        "fraud_caught": 2,
+        "genuine_held": 27
+      },
+      "blocks": 31,
+      "flagged_accounts": 3830
+    },
+    {
+      "step": 346,
+      "approved": {
+        "holds": 109,
+        "fraud_caught": 1,
+        "genuine_held": 108
+      },
+      "refined": {
+        "holds": 9,
+        "fraud_caught": 1,
+        "genuine_held": 8
+      },
+      "blocks": 32,
+      "flagged_accounts": 3836
+    },
+    {
+      "step": 347,
+      "approved": {
+        "holds": 124,
+        "fraud_caught": 0,
+        "genuine_held": 124
+      },
+      "refined": {
+        "holds": 9,
+        "fraud_caught": 0,
+        "genuine_held": 9
+      },
+      "blocks": 33,
+      "flagged_accounts": 3836
+    },
+    {
+      "step": 348,
+      "approved": {
+        "holds": 203,
+        "fraud_caught": 2,
+        "genuine_held": 201
+      },
+      "refined": {
+        "holds": 100,
+        "fraud_caught": 2,
+        "genuine_held": 98
+      },
+      "blocks": 34,
+      "flagged_accounts": 3844
+    },
+    {
+      "step": 349,
+      "approved": {
+        "holds": 148,
+        "fraud_caught": 3,
+        "genuine_held": 145
+      },
+      "refined": {
+        "holds": 11,
+        "fraud_caught": 3,
+        "genuine_held": 8
+      },
+      "blocks": 35,
+      "flagged_accounts": 3862
+    },
+    {
+      "step": 350,
+      "approved": {
+        "holds": 136,
+        "fraud_caught": 3,
+        "genuine_held": 133
+      },
+      "refined": {
+        "holds": 17,
+        "fraud_caught": 3,
+        "genuine_held": 14
+      },
+      "blocks": 36,
+      "flagged_accounts": 3876
+    },
+    {
+      "step": 351,
+      "approved": {
+        "holds": 125,
+        "fraud_caught": 10,
+        "genuine_held": 115
+      },
+      "refined": {
+        "holds": 16,
+        "fraud_caught": 10,
+        "genuine_held": 6
+      },
+      "blocks": 37,
+      "flagged_accounts": 3894
+    },
+    {
+      "step": 352,
+      "approved": {
+        "holds": 116,
+        "fraud_caught": 5,
+        "genuine_held": 111
+      },
+      "refined": {
+        "holds": 14,
+        "fraud_caught": 4,
+        "genuine_held": 10
+      },
+      "blocks": 38,
+      "flagged_accounts": 3909
+    },
+    {
+      "step": 353,
+      "approved": {
+        "holds": 123,
+        "fraud_caught": 0,
+        "genuine_held": 123
+      },
+      "refined": {
+        "holds": 14,
+        "fraud_caught": 0,
+        "genuine_held": 14
+      },
+      "blocks": 39,
+      "flagged_accounts": 3917
+    },
+    {
+      "step": 354,
+      "approved": {
+        "holds": 179,
+        "fraud_caught": 4,
+        "genuine_held": 175
+      },
+      "refined": {
+        "holds": 24,
+        "fraud_caught": 4,
+        "genuine_held": 20
+      },
+      "blocks": 40,
+      "flagged_accounts": 3929
+    },
+    {
+      "step": 355,
+      "approved": {
+        "holds": 166,
+        "fraud_caught": 4,
+        "genuine_held": 162
+      },
+      "refined": {
+        "holds": 7,
+        "fraud_caught": 4,
+        "genuine_held": 3
+      },
+      "blocks": 41,
+      "flagged_accounts": 3937
+    },
+    {
+      "step": 356,
+      "approved": {
+        "holds": 125,
+        "fraud_caught": 2,
+        "genuine_held": 123
+      },
+      "refined": {
+        "holds": 11,
+        "fraud_caught": 2,
+        "genuine_held": 9
+      },
+      "blocks": 42,
+      "flagged_accounts": 3943
+    },
+    {
+      "step": 357,
+      "approved": {
+        "holds": 76,
+        "fraud_caught": 6,
+        "genuine_held": 70
+      },
+      "refined": {
+        "holds": 19,
+        "fraud_caught": 6,
+        "genuine_held": 13
+      },
+      "blocks": 43,
+      "flagged_accounts": 3961
+    },
+    {
+      "step": 358,
+      "approved": {
+        "holds": 58,
+        "fraud_caught": 3,
+        "genuine_held": 55
+      },
+      "refined": {
+        "holds": 20,
+        "fraud_caught": 3,
+        "genuine_held": 17
+      },
+      "blocks": 44,
+      "flagged_accounts": 3971
+    },
+    {
+      "step": 359,
+      "approved": {
+        "holds": 40,
+        "fraud_caught": 7,
+        "genuine_held": 33
+      },
+      "refined": {
+        "holds": 19,
+        "fraud_caught": 7,
+        "genuine_held": 12
+      },
+      "blocks": 45,
+      "flagged_accounts": 3983
+    },
+    {
+      "step": 360,
+      "approved": {
+        "holds": 18,
+        "fraud_caught": 4,
+        "genuine_held": 14
+      },
+      "refined": {
+        "holds": 12,
+        "fraud_caught": 4,
+        "genuine_held": 8
+      },
+      "blocks": 46,
+      "flagged_accounts": 3991
+    },
+    {
+      "step": 361,
+      "approved": {
+        "holds": 37,
+        "fraud_caught": 10,
+        "genuine_held": 27
+      },
+      "refined": {
+        "holds": 34,
+        "fraud_caught": 10,
+        "genuine_held": 24
+      },
+      "blocks": 47,
+      "flagged_accounts": 4005
+    },
+    {
+      "step": 362,
+      "approved": {
+        "holds": 26,
+        "fraud_caught": 19,
+        "genuine_held": 7
+      },
+      "refined": {
+        "holds": 25,
+        "fraud_caught": 19,
+        "genuine_held": 6
+      },
+      "blocks": 48,
+      "flagged_accounts": 4025
+    },
+    {
+      "step": 363,
+      "approved": {
+        "holds": 13,
+        "fraud_caught": 13,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 13,
+        "fraud_caught": 13,
+        "genuine_held": 0
+      },
+      "blocks": 49,
+      "flagged_accounts": 4039
+    },
+    {
+      "step": 364,
+      "approved": {
+        "holds": 6,
+        "fraud_caught": 6,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 6,
+        "fraud_caught": 6,
+        "genuine_held": 0
+      },
+      "blocks": 50,
+      "flagged_accounts": 4045
+    },
+    {
+      "step": 365,
+      "approved": {
+        "holds": 13,
+        "fraud_caught": 13,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 13,
+        "fraud_caught": 13,
+        "genuine_held": 0
+      },
+      "blocks": 51,
+      "flagged_accounts": 4059
+    },
+    {
+      "step": 366,
+      "approved": {
+        "holds": 10,
+        "fraud_caught": 10,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 10,
+        "fraud_caught": 10,
+        "genuine_held": 0
+      },
+      "blocks": 52,
+      "flagged_accounts": 4069
+    },
+    {
+      "step": 367,
+      "approved": {
+        "holds": 9,
+        "fraud_caught": 9,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 9,
+        "fraud_caught": 9,
+        "genuine_held": 0
+      },
+      "blocks": 53,
+      "flagged_accounts": 4083
+    },
+    {
+      "step": 368,
+      "approved": {
+        "holds": 1,
+        "fraud_caught": 1,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 1,
+        "fraud_caught": 1,
+        "genuine_held": 0
+      },
+      "blocks": 54,
+      "flagged_accounts": 4089
+    },
+    {
+      "step": 369,
+      "approved": {
+        "holds": 72,
+        "fraud_caught": 1,
+        "genuine_held": 71
+      },
+      "refined": {
+        "holds": 15,
+        "fraud_caught": 1,
+        "genuine_held": 14
+      },
+      "blocks": 55,
+      "flagged_accounts": 4095
+    },
+    {
+      "step": 370,
+      "approved": {
+        "holds": 115,
+        "fraud_caught": 5,
+        "genuine_held": 110
+      },
+      "refined": {
+        "holds": 28,
+        "fraud_caught": 5,
+        "genuine_held": 23
+      },
+      "blocks": 56,
+      "flagged_accounts": 4113
+    },
+    {
+      "step": 371,
+      "approved": {
+        "holds": 99,
+        "fraud_caught": 0,
+        "genuine_held": 99
+      },
+      "refined": {
+        "holds": 6,
+        "fraud_caught": 0,
+        "genuine_held": 6
+      },
+      "blocks": 57,
+      "flagged_accounts": 4119
+    },
+    {
+      "step": 372,
+      "approved": {
+        "holds": 120,
+        "fraud_caught": 3,
+        "genuine_held": 117
+      },
+      "refined": {
+        "holds": 7,
+        "fraud_caught": 3,
+        "genuine_held": 4
+      },
+      "blocks": 58,
+      "flagged_accounts": 4127
+    },
+    {
+      "step": 373,
+      "approved": {
+        "holds": 123,
+        "fraud_caught": 1,
+        "genuine_held": 122
+      },
+      "refined": {
+        "holds": 10,
+        "fraud_caught": 1,
+        "genuine_held": 9
+      },
+      "blocks": 59,
+      "flagged_accounts": 4139
+    },
+    {
+      "step": 374,
+      "approved": {
+        "holds": 110,
+        "fraud_caught": 1,
+        "genuine_held": 109
+      },
+      "refined": {
+        "holds": 4,
+        "fraud_caught": 1,
+        "genuine_held": 3
+      },
+      "blocks": 60,
+      "flagged_accounts": 4153
+    },
+    {
+      "step": 375,
+      "approved": {
+        "holds": 97,
+        "fraud_caught": 0,
+        "genuine_held": 97
+      },
+      "refined": {
+        "holds": 11,
+        "fraud_caught": 0,
+        "genuine_held": 11
+      },
+      "blocks": 61,
+      "flagged_accounts": 4163
+    },
+    {
+      "step": 376,
+      "approved": {
+        "holds": 175,
+        "fraud_caught": 0,
+        "genuine_held": 175
+      },
+      "refined": {
+        "holds": 92,
+        "fraud_caught": 0,
+        "genuine_held": 92
+      },
+      "blocks": 62,
+      "flagged_accounts": 4167
+    },
+    {
+      "step": 377,
+      "approved": {
+        "holds": 66,
+        "fraud_caught": 1,
+        "genuine_held": 65
+      },
+      "refined": {
+        "holds": 4,
+        "fraud_caught": 1,
+        "genuine_held": 3
+      },
+      "blocks": 63,
+      "flagged_accounts": 4177
+    },
+    {
+      "step": 378,
+      "approved": {
+        "holds": 139,
+        "fraud_caught": 0,
+        "genuine_held": 139
+      },
+      "refined": {
+        "holds": 7,
+        "fraud_caught": 0,
+        "genuine_held": 7
+      },
+      "blocks": 64,
+      "flagged_accounts": 4181
+    },
+    {
+      "step": 379,
+      "approved": {
+        "holds": 161,
+        "fraud_caught": 5,
+        "genuine_held": 156
+      },
+      "refined": {
+        "holds": 9,
+        "fraud_caught": 5,
+        "genuine_held": 4
+      },
+      "blocks": 65,
+      "flagged_accounts": 4197
+    },
+    {
+      "step": 380,
+      "approved": {
+        "holds": 118,
+        "fraud_caught": 2,
+        "genuine_held": 116
+      },
+      "refined": {
+        "holds": 5,
+        "fraud_caught": 2,
+        "genuine_held": 3
+      },
+      "blocks": 66,
+      "flagged_accounts": 4211
+    },
+    {
+      "step": 381,
+      "approved": {
+        "holds": 43,
+        "fraud_caught": 0,
+        "genuine_held": 43
+      },
+      "refined": {
+        "holds": 4,
+        "fraud_caught": 0,
+        "genuine_held": 4
+      },
+      "blocks": 67,
+      "flagged_accounts": 4215
+    },
+    {
+      "step": 382,
+      "approved": {
+        "holds": 56,
+        "fraud_caught": 4,
+        "genuine_held": 52
+      },
+      "refined": {
+        "holds": 15,
+        "fraud_caught": 4,
+        "genuine_held": 11
+      },
+      "blocks": 68,
+      "flagged_accounts": 4223
+    },
+    {
+      "step": 383,
+      "approved": {
+        "holds": 32,
+        "fraud_caught": 6,
+        "genuine_held": 26
+      },
+      "refined": {
+        "holds": 16,
+        "fraud_caught": 6,
+        "genuine_held": 10
+      },
+      "blocks": 69,
+      "flagged_accounts": 4237
+    },
+    {
+      "step": 384,
+      "approved": {
+        "holds": 19,
+        "fraud_caught": 2,
+        "genuine_held": 17
+      },
+      "refined": {
+        "holds": 9,
+        "fraud_caught": 2,
+        "genuine_held": 7
+      },
+      "blocks": 70,
+      "flagged_accounts": 4243
+    },
+    {
+      "step": 385,
+      "approved": {
+        "holds": 25,
+        "fraud_caught": 6,
+        "genuine_held": 19
+      },
+      "refined": {
+        "holds": 20,
+        "fraud_caught": 6,
+        "genuine_held": 14
+      },
+      "blocks": 71,
+      "flagged_accounts": 4251
+    },
+    {
+      "step": 386,
+      "approved": {
+        "holds": 24,
+        "fraud_caught": 16,
+        "genuine_held": 8
+      },
+      "refined": {
+        "holds": 24,
+        "fraud_caught": 16,
+        "genuine_held": 8
+      },
+      "blocks": 72,
+      "flagged_accounts": 4267
+    },
+    {
+      "step": 387,
+      "approved": {
+        "holds": 23,
+        "fraud_caught": 23,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 23,
+        "fraud_caught": 23,
+        "genuine_held": 0
+      },
+      "blocks": 73,
+      "flagged_accounts": 4294
+    },
+    {
+      "step": 388,
+      "approved": {
+        "holds": 17,
+        "fraud_caught": 17,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 17,
+        "fraud_caught": 17,
+        "genuine_held": 0
+      },
+      "blocks": 74,
+      "flagged_accounts": 4311
+    },
+    {
+      "step": 389,
+      "approved": {
+        "holds": 9,
+        "fraud_caught": 9,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 9,
+        "fraud_caught": 9,
+        "genuine_held": 0
+      },
+      "blocks": 75,
+      "flagged_accounts": 4321
+    },
+    {
+      "step": 390,
+      "approved": {
+        "holds": 12,
+        "fraud_caught": 12,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 12,
+        "fraud_caught": 12,
+        "genuine_held": 0
+      },
+      "blocks": 76,
+      "flagged_accounts": 4333
+    },
+    {
+      "step": 391,
+      "approved": {
+        "holds": 6,
+        "fraud_caught": 6,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 6,
+        "fraud_caught": 6,
+        "genuine_held": 0
+      },
+      "blocks": 77,
+      "flagged_accounts": 4345
+    },
+    {
+      "step": 392,
+      "approved": {
+        "holds": 4,
+        "fraud_caught": 4,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 4,
+        "fraud_caught": 4,
+        "genuine_held": 0
+      },
+      "blocks": 78,
+      "flagged_accounts": 4355
+    },
+    {
+      "step": 393,
+      "approved": {
+        "holds": 80,
+        "fraud_caught": 0,
+        "genuine_held": 80
+      },
+      "refined": {
+        "holds": 20,
+        "fraud_caught": 0,
+        "genuine_held": 20
+      },
+      "blocks": 79,
+      "flagged_accounts": 4359
+    },
+    {
+      "step": 394,
+      "approved": {
+        "holds": 115,
+        "fraud_caught": 3,
+        "genuine_held": 112
+      },
+      "refined": {
+        "holds": 19,
+        "fraud_caught": 3,
+        "genuine_held": 16
+      },
+      "blocks": 80,
+      "flagged_accounts": 4369
+    },
+    {
+      "step": 395,
+      "approved": {
+        "holds": 88,
+        "fraud_caught": 0,
+        "genuine_held": 88
+      },
+      "refined": {
+        "holds": 1,
+        "fraud_caught": 0,
+        "genuine_held": 1
+      },
+      "blocks": 81,
+      "flagged_accounts": 4377
+    },
+    {
+      "step": 396,
+      "approved": {
+        "holds": 163,
+        "fraud_caught": 2,
+        "genuine_held": 161
+      },
+      "refined": {
+        "holds": 10,
+        "fraud_caught": 2,
+        "genuine_held": 8
+      },
+      "blocks": 82,
+      "flagged_accounts": 4385
+    },
+    {
+      "step": 397,
+      "approved": {
+        "holds": 124,
+        "fraud_caught": 1,
+        "genuine_held": 123
+      },
+      "refined": {
+        "holds": 7,
+        "fraud_caught": 1,
+        "genuine_held": 6
+      },
+      "blocks": 83,
+      "flagged_accounts": 4395
+    },
+    {
+      "step": 398,
+      "approved": {
+        "holds": 135,
+        "fraud_caught": 13,
+        "genuine_held": 122
+      },
+      "refined": {
+        "holds": 15,
+        "fraud_caught": 13,
+        "genuine_held": 2
+      },
+      "blocks": 84,
+      "flagged_accounts": 4421
+    },
+    {
+      "step": 399,
+      "approved": {
+        "holds": 119,
+        "fraud_caught": 2,
+        "genuine_held": 117
+      },
+      "refined": {
+        "holds": 12,
+        "fraud_caught": 2,
+        "genuine_held": 10
+      },
+      "blocks": 85,
+      "flagged_accounts": 4433
+    },
+    {
+      "step": 400,
+      "approved": {
+        "holds": 107,
+        "fraud_caught": 3,
+        "genuine_held": 104
+      },
+      "refined": {
+        "holds": 8,
+        "fraud_caught": 3,
+        "genuine_held": 5
+      },
+      "blocks": 86,
+      "flagged_accounts": 4449
+    },
+    {
+      "step": 401,
+      "approved": {
+        "holds": 136,
+        "fraud_caught": 4,
+        "genuine_held": 132
+      },
+      "refined": {
+        "holds": 8,
+        "fraud_caught": 4,
+        "genuine_held": 4
+      },
+      "blocks": 87,
+      "flagged_accounts": 4464
+    },
+    {
+      "step": 402,
+      "approved": {
+        "holds": 158,
+        "fraud_caught": 4,
+        "genuine_held": 154
+      },
+      "refined": {
+        "holds": 19,
+        "fraud_caught": 4,
+        "genuine_held": 15
+      },
+      "blocks": 88,
+      "flagged_accounts": 4476
+    },
+    {
+      "step": 403,
+      "approved": {
+        "holds": 181,
+        "fraud_caught": 3,
+        "genuine_held": 178
+      },
+      "refined": {
+        "holds": 4,
+        "fraud_caught": 3,
+        "genuine_held": 1
+      },
+      "blocks": 89,
+      "flagged_accounts": 4492
+    },
+    {
+      "step": 404,
+      "approved": {
+        "holds": 153,
+        "fraud_caught": 4,
+        "genuine_held": 149
+      },
+      "refined": {
+        "holds": 7,
+        "fraud_caught": 4,
+        "genuine_held": 3
+      },
+      "blocks": 90,
+      "flagged_accounts": 4510
+    },
+    {
+      "step": 405,
+      "approved": {
+        "holds": 68,
+        "fraud_caught": 5,
+        "genuine_held": 63
+      },
+      "refined": {
+        "holds": 19,
+        "fraud_caught": 5,
+        "genuine_held": 14
+      },
+      "blocks": 91,
+      "flagged_accounts": 4520
+    },
+    {
+      "step": 406,
+      "approved": {
+        "holds": 45,
+        "fraud_caught": 8,
+        "genuine_held": 37
+      },
+      "refined": {
+        "holds": 21,
+        "fraud_caught": 8,
+        "genuine_held": 13
+      },
+      "blocks": 92,
+      "flagged_accounts": 4544
+    },
+    {
+      "step": 407,
+      "approved": {
+        "holds": 37,
+        "fraud_caught": 2,
+        "genuine_held": 35
+      },
+      "refined": {
+        "holds": 14,
+        "fraud_caught": 2,
+        "genuine_held": 12
+      },
+      "blocks": 93,
+      "flagged_accounts": 4550
+    },
+    {
+      "step": 408,
+      "approved": {
+        "holds": 67,
+        "fraud_caught": 2,
+        "genuine_held": 65
+      },
+      "refined": {
+        "holds": 48,
+        "fraud_caught": 2,
+        "genuine_held": 46
+      },
+      "blocks": 94,
+      "flagged_accounts": 4560
+    },
+    {
+      "step": 409,
+      "approved": {
+        "holds": 25,
+        "fraud_caught": 17,
+        "genuine_held": 8
+      },
+      "refined": {
+        "holds": 24,
+        "fraud_caught": 17,
+        "genuine_held": 7
+      },
+      "blocks": 95,
+      "flagged_accounts": 4580
+    },
+    {
+      "step": 410,
+      "approved": {
+        "holds": 18,
+        "fraud_caught": 18,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 18,
+        "fraud_caught": 18,
+        "genuine_held": 0
+      },
+      "blocks": 96,
+      "flagged_accounts": 4600
+    },
+    {
+      "step": 411,
+      "approved": {
+        "holds": 16,
+        "fraud_caught": 16,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 16,
+        "fraud_caught": 16,
+        "genuine_held": 0
+      },
+      "blocks": 97,
+      "flagged_accounts": 4616
+    },
+    {
+      "step": 412,
+      "approved": {
+        "holds": 8,
+        "fraud_caught": 8,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 8,
+        "fraud_caught": 8,
+        "genuine_held": 0
+      },
+      "blocks": 98,
+      "flagged_accounts": 4624
+    },
+    {
+      "step": 413,
+      "approved": {
+        "holds": 51,
+        "fraud_caught": 14,
+        "genuine_held": 37
+      },
+      "refined": {
+        "holds": 51,
+        "fraud_caught": 14,
+        "genuine_held": 37
+      },
+      "blocks": 99,
+      "flagged_accounts": 4638
+    },
+    {
+      "step": 414,
+      "approved": {
+        "holds": 15,
+        "fraud_caught": 15,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 15,
+        "fraud_caught": 15,
+        "genuine_held": 0
+      },
+      "blocks": 100,
+      "flagged_accounts": 4654
+    },
+    {
+      "step": 415,
+      "approved": {
+        "holds": 8,
+        "fraud_caught": 8,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 8,
+        "fraud_caught": 8,
+        "genuine_held": 0
+      },
+      "blocks": 101,
+      "flagged_accounts": 4670
+    },
+    {
+      "step": 416,
+      "approved": {
+        "holds": 30,
+        "fraud_caught": 6,
+        "genuine_held": 24
+      },
+      "refined": {
+        "holds": 23,
+        "fraud_caught": 6,
+        "genuine_held": 17
+      },
+      "blocks": 102,
+      "flagged_accounts": 4678
+    },
+    {
+      "step": 417,
+      "approved": {
+        "holds": 2,
+        "fraud_caught": 2,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 2,
+        "fraud_caught": 2,
+        "genuine_held": 0
+      },
+      "blocks": 103,
+      "flagged_accounts": 4684
+    },
+    {
+      "step": 418,
+      "approved": {
+        "holds": 0,
+        "fraud_caught": 0,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 0,
+        "fraud_caught": 0,
+        "genuine_held": 0
+      },
+      "blocks": 104,
+      "flagged_accounts": 4690
+    },
+    {
+      "step": 419,
+      "approved": {
+        "holds": 2,
+        "fraud_caught": 1,
+        "genuine_held": 1
+      },
+      "refined": {
+        "holds": 1,
+        "fraud_caught": 1,
+        "genuine_held": 0
+      },
+      "blocks": 105,
+      "flagged_accounts": 4700
+    },
+    {
+      "step": 420,
+      "approved": {
+        "holds": 15,
+        "fraud_caught": 1,
+        "genuine_held": 14
+      },
+      "refined": {
+        "holds": 1,
+        "fraud_caught": 1,
+        "genuine_held": 0
+      },
+      "blocks": 106,
+      "flagged_accounts": 4712
+    },
+    {
+      "step": 421,
+      "approved": {
+        "holds": 7,
+        "fraud_caught": 7,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 7,
+        "fraud_caught": 7,
+        "genuine_held": 0
+      },
+      "blocks": 107,
+      "flagged_accounts": 4726
+    },
+    {
+      "step": 422,
+      "approved": {
+        "holds": 7,
+        "fraud_caught": 2,
+        "genuine_held": 5
+      },
+      "refined": {
+        "holds": 3,
+        "fraud_caught": 2,
+        "genuine_held": 1
+      },
+      "blocks": 108,
+      "flagged_accounts": 4736
+    },
+    {
+      "step": 423,
+      "approved": {
+        "holds": 4,
+        "fraud_caught": 2,
+        "genuine_held": 2
+      },
+      "refined": {
+        "holds": 2,
+        "fraud_caught": 2,
+        "genuine_held": 0
+      },
+      "blocks": 109,
+      "flagged_accounts": 4742
+    },
+    {
+      "step": 424,
+      "approved": {
+        "holds": 4,
+        "fraud_caught": 4,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 4,
+        "fraud_caught": 4,
+        "genuine_held": 0
+      },
+      "blocks": 110,
+      "flagged_accounts": 4756
+    },
+    {
+      "step": 425,
+      "approved": {
+        "holds": 5,
+        "fraud_caught": 5,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 5,
+        "fraud_caught": 5,
+        "genuine_held": 0
+      },
+      "blocks": 111,
+      "flagged_accounts": 4782
+    },
+    {
+      "step": 426,
+      "approved": {
+        "holds": 17,
+        "fraud_caught": 0,
+        "genuine_held": 17
+      },
+      "refined": {
+        "holds": 3,
+        "fraud_caught": 0,
+        "genuine_held": 3
+      },
+      "blocks": 112,
+      "flagged_accounts": 4784
+    },
+    {
+      "step": 427,
+      "approved": {
+        "holds": 4,
+        "fraud_caught": 4,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 4,
+        "fraud_caught": 4,
+        "genuine_held": 0
+      },
+      "blocks": 113,
+      "flagged_accounts": 4798
+    },
+    {
+      "step": 428,
+      "approved": {
+        "holds": 11,
+        "fraud_caught": 3,
+        "genuine_held": 8
+      },
+      "refined": {
+        "holds": 3,
+        "fraud_caught": 2,
+        "genuine_held": 1
+      },
+      "blocks": 114,
+      "flagged_accounts": 4803
+    },
+    {
+      "step": 429,
+      "approved": {
+        "holds": 16,
+        "fraud_caught": 1,
+        "genuine_held": 15
+      },
+      "refined": {
+        "holds": 2,
+        "fraud_caught": 1,
+        "genuine_held": 1
+      },
+      "blocks": 115,
+      "flagged_accounts": 4807
+    },
+    {
+      "step": 430,
+      "approved": {
+        "holds": 4,
+        "fraud_caught": 4,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 4,
+        "fraud_caught": 4,
+        "genuine_held": 0
+      },
+      "blocks": 116,
+      "flagged_accounts": 4815
+    },
+    {
+      "step": 431,
+      "approved": {
+        "holds": 10,
+        "fraud_caught": 3,
+        "genuine_held": 7
+      },
+      "refined": {
+        "holds": 8,
+        "fraud_caught": 3,
+        "genuine_held": 5
+      },
+      "blocks": 117,
+      "flagged_accounts": 4821
+    },
+    {
+      "step": 432,
+      "approved": {
+        "holds": 3,
+        "fraud_caught": 3,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 3,
+        "fraud_caught": 3,
+        "genuine_held": 0
+      },
+      "blocks": 118,
+      "flagged_accounts": 4825
+    },
+    {
+      "step": 433,
+      "approved": {
+        "holds": 5,
+        "fraud_caught": 5,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 5,
+        "fraud_caught": 5,
+        "genuine_held": 0
+      },
+      "blocks": 119,
+      "flagged_accounts": 4831
+    },
+    {
+      "step": 434,
+      "approved": {
+        "holds": 7,
+        "fraud_caught": 7,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 7,
+        "fraud_caught": 7,
+        "genuine_held": 0
+      },
+      "blocks": 120,
+      "flagged_accounts": 4839
+    },
+    {
+      "step": 435,
+      "approved": {
+        "holds": 4,
+        "fraud_caught": 4,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 4,
+        "fraud_caught": 4,
+        "genuine_held": 0
+      },
+      "blocks": 121,
+      "flagged_accounts": 4843
+    },
+    {
+      "step": 436,
+      "approved": {
+        "holds": 28,
+        "fraud_caught": 15,
+        "genuine_held": 13
+      },
+      "refined": {
+        "holds": 27,
+        "fraud_caught": 15,
+        "genuine_held": 12
+      },
+      "blocks": 122,
+      "flagged_accounts": 4858
+    },
+    {
+      "step": 437,
+      "approved": {
+        "holds": 16,
+        "fraud_caught": 16,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 16,
+        "fraud_caught": 16,
+        "genuine_held": 0
+      },
+      "blocks": 123,
+      "flagged_accounts": 4874
+    },
+    {
+      "step": 438,
+      "approved": {
+        "holds": 11,
+        "fraud_caught": 11,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 11,
+        "fraud_caught": 11,
+        "genuine_held": 0
+      },
+      "blocks": 124,
+      "flagged_accounts": 4886
+    },
+    {
+      "step": 439,
+      "approved": {
+        "holds": 17,
+        "fraud_caught": 7,
+        "genuine_held": 10
+      },
+      "refined": {
+        "holds": 16,
+        "fraud_caught": 7,
+        "genuine_held": 9
+      },
+      "blocks": 125,
+      "flagged_accounts": 4898
+    },
+    {
+      "step": 440,
+      "approved": {
+        "holds": 17,
+        "fraud_caught": 17,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 17,
+        "fraud_caught": 17,
+        "genuine_held": 0
+      },
+      "blocks": 126,
+      "flagged_accounts": 4916
+    },
+    {
+      "step": 441,
+      "approved": {
+        "holds": 2,
+        "fraud_caught": 2,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 2,
+        "fraud_caught": 2,
+        "genuine_held": 0
+      },
+      "blocks": 127,
+      "flagged_accounts": 4926
+    },
+    {
+      "step": 442,
+      "approved": {
+        "holds": 8,
+        "fraud_caught": 4,
+        "genuine_held": 4
+      },
+      "refined": {
+        "holds": 5,
+        "fraud_caught": 4,
+        "genuine_held": 1
+      },
+      "blocks": 128,
+      "flagged_accounts": 4938
+    },
+    {
+      "step": 443,
+      "approved": {
+        "holds": 3,
+        "fraud_caught": 3,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 3,
+        "fraud_caught": 3,
+        "genuine_held": 0
+      },
+      "blocks": 129,
+      "flagged_accounts": 4948
+    },
+    {
+      "step": 444,
+      "approved": {
+        "holds": 8,
+        "fraud_caught": 8,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 8,
+        "fraud_caught": 8,
+        "genuine_held": 0
+      },
+      "blocks": 130,
+      "flagged_accounts": 4968
+    },
+    {
+      "step": 445,
+      "approved": {
+        "holds": 1,
+        "fraud_caught": 1,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 1,
+        "fraud_caught": 1,
+        "genuine_held": 0
+      },
+      "blocks": 131,
+      "flagged_accounts": 4974
+    },
+    {
+      "step": 446,
+      "approved": {
+        "holds": 3,
+        "fraud_caught": 3,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 3,
+        "fraud_caught": 3,
+        "genuine_held": 0
+      },
+      "blocks": 132,
+      "flagged_accounts": 4986
+    },
+    {
+      "step": 447,
+      "approved": {
+        "holds": 3,
+        "fraud_caught": 3,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 3,
+        "fraud_caught": 3,
+        "genuine_held": 0
+      },
+      "blocks": 133,
+      "flagged_accounts": 4996
+    },
+    {
+      "step": 448,
+      "approved": {
+        "holds": 5,
+        "fraud_caught": 0,
+        "genuine_held": 5
+      },
+      "refined": {
+        "holds": 0,
+        "fraud_caught": 0,
+        "genuine_held": 0
+      },
+      "blocks": 134,
+      "flagged_accounts": 5002
+    },
+    {
+      "step": 449,
+      "approved": {
+        "holds": 3,
+        "fraud_caught": 1,
+        "genuine_held": 2
+      },
+      "refined": {
+        "holds": 1,
+        "fraud_caught": 1,
+        "genuine_held": 0
+      },
+      "blocks": 135,
+      "flagged_accounts": 5008
+    },
+    {
+      "step": 450,
+      "approved": {
+        "holds": 5,
+        "fraud_caught": 5,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 5,
+        "fraud_caught": 5,
+        "genuine_held": 0
+      },
+      "blocks": 136,
+      "flagged_accounts": 5024
+    },
+    {
+      "step": 451,
+      "approved": {
+        "holds": 11,
+        "fraud_caught": 0,
+        "genuine_held": 11
+      },
+      "refined": {
+        "holds": 0,
+        "fraud_caught": 0,
+        "genuine_held": 0
+      },
+      "blocks": 137,
+      "flagged_accounts": 5028
+    },
+    {
+      "step": 452,
+      "approved": {
+        "holds": 3,
+        "fraud_caught": 3,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 3,
+        "fraud_caught": 3,
+        "genuine_held": 0
+      },
+      "blocks": 138,
+      "flagged_accounts": 5038
+    },
+    {
+      "step": 453,
+      "approved": {
+        "holds": 3,
+        "fraud_caught": 3,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 3,
+        "fraud_caught": 3,
+        "genuine_held": 0
+      },
+      "blocks": 139,
+      "flagged_accounts": 5046
+    },
+    {
+      "step": 454,
+      "approved": {
+        "holds": 1,
+        "fraud_caught": 1,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 1,
+        "fraud_caught": 1,
+        "genuine_held": 0
+      },
+      "blocks": 140,
+      "flagged_accounts": 5052
+    },
+    {
+      "step": 455,
+      "approved": {
+        "holds": 7,
+        "fraud_caught": 4,
+        "genuine_held": 3
+      },
+      "refined": {
+        "holds": 6,
+        "fraud_caught": 4,
+        "genuine_held": 2
+      },
+      "blocks": 141,
+      "flagged_accounts": 5062
+    },
+    {
+      "step": 456,
+      "approved": {
+        "holds": 8,
+        "fraud_caught": 8,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 8,
+        "fraud_caught": 8,
+        "genuine_held": 0
+      },
+      "blocks": 142,
+      "flagged_accounts": 5080
+    },
+    {
+      "step": 457,
+      "approved": {
+        "holds": 7,
+        "fraud_caught": 7,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 7,
+        "fraud_caught": 7,
+        "genuine_held": 0
+      },
+      "blocks": 143,
+      "flagged_accounts": 5090
+    },
+    {
+      "step": 458,
+      "approved": {
+        "holds": 19,
+        "fraud_caught": 5,
+        "genuine_held": 14
+      },
+      "refined": {
+        "holds": 19,
+        "fraud_caught": 5,
+        "genuine_held": 14
+      },
+      "blocks": 144,
+      "flagged_accounts": 5096
+    },
+    {
+      "step": 459,
+      "approved": {
+        "holds": 7,
+        "fraud_caught": 7,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 7,
+        "fraud_caught": 7,
+        "genuine_held": 0
+      },
+      "blocks": 145,
+      "flagged_accounts": 5104
+    },
+    {
+      "step": 460,
+      "approved": {
+        "holds": 19,
+        "fraud_caught": 14,
+        "genuine_held": 5
+      },
+      "refined": {
+        "holds": 19,
+        "fraud_caught": 14,
+        "genuine_held": 5
+      },
+      "blocks": 146,
+      "flagged_accounts": 5120
+    },
+    {
+      "step": 461,
+      "approved": {
+        "holds": 37,
+        "fraud_caught": 16,
+        "genuine_held": 21
+      },
+      "refined": {
+        "holds": 37,
+        "fraud_caught": 16,
+        "genuine_held": 21
+      },
+      "blocks": 147,
+      "flagged_accounts": 5136
+    },
+    {
+      "step": 462,
+      "approved": {
+        "holds": 14,
+        "fraud_caught": 14,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 14,
+        "fraud_caught": 14,
+        "genuine_held": 0
+      },
+      "blocks": 148,
+      "flagged_accounts": 5152
+    },
+    {
+      "step": 463,
+      "approved": {
+        "holds": 7,
+        "fraud_caught": 7,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 7,
+        "fraud_caught": 7,
+        "genuine_held": 0
+      },
+      "blocks": 149,
+      "flagged_accounts": 5162
+    },
+    {
+      "step": 464,
+      "approved": {
+        "holds": 8,
+        "fraud_caught": 8,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 8,
+        "fraud_caught": 8,
+        "genuine_held": 0
+      },
+      "blocks": 150,
+      "flagged_accounts": 5178
+    },
+    {
+      "step": 465,
+      "approved": {
+        "holds": 4,
+        "fraud_caught": 4,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 4,
+        "fraud_caught": 4,
+        "genuine_held": 0
+      },
+      "blocks": 151,
+      "flagged_accounts": 5190
+    },
+    {
+      "step": 466,
+      "approved": {
+        "holds": 6,
+        "fraud_caught": 2,
+        "genuine_held": 4
+      },
+      "refined": {
+        "holds": 2,
+        "fraud_caught": 2,
+        "genuine_held": 0
+      },
+      "blocks": 152,
+      "flagged_accounts": 5196
+    },
+    {
+      "step": 467,
+      "approved": {
+        "holds": 1,
+        "fraud_caught": 1,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 1,
+        "fraud_caught": 1,
+        "genuine_held": 0
+      },
+      "blocks": 153,
+      "flagged_accounts": 5208
+    },
+    {
+      "step": 468,
+      "approved": {
+        "holds": 2,
+        "fraud_caught": 2,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 2,
+        "fraud_caught": 2,
+        "genuine_held": 0
+      },
+      "blocks": 154,
+      "flagged_accounts": 5220
+    },
+    {
+      "step": 469,
+      "approved": {
+        "holds": 37,
+        "fraud_caught": 5,
+        "genuine_held": 32
+      },
+      "refined": {
+        "holds": 6,
+        "fraud_caught": 5,
+        "genuine_held": 1
+      },
+      "blocks": 155,
+      "flagged_accounts": 5228
+    },
+    {
+      "step": 470,
+      "approved": {
+        "holds": 3,
+        "fraud_caught": 3,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 3,
+        "fraud_caught": 3,
+        "genuine_held": 0
+      },
+      "blocks": 156,
+      "flagged_accounts": 5240
+    },
+    {
+      "step": 471,
+      "approved": {
+        "holds": 12,
+        "fraud_caught": 0,
+        "genuine_held": 12
+      },
+      "refined": {
+        "holds": 2,
+        "fraud_caught": 0,
+        "genuine_held": 2
+      },
+      "blocks": 157,
+      "flagged_accounts": 5242
+    },
+    {
+      "step": 472,
+      "approved": {
+        "holds": 4,
+        "fraud_caught": 2,
+        "genuine_held": 2
+      },
+      "refined": {
+        "holds": 2,
+        "fraud_caught": 2,
+        "genuine_held": 0
+      },
+      "blocks": 158,
+      "flagged_accounts": 5250
+    },
+    {
+      "step": 473,
+      "approved": {
+        "holds": 1,
+        "fraud_caught": 1,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 1,
+        "fraud_caught": 1,
+        "genuine_held": 0
+      },
+      "blocks": 159,
+      "flagged_accounts": 5260
+    },
+    {
+      "step": 474,
+      "approved": {
+        "holds": 6,
+        "fraud_caught": 0,
+        "genuine_held": 6
+      },
+      "refined": {
+        "holds": 1,
+        "fraud_caught": 0,
+        "genuine_held": 1
+      },
+      "blocks": 160,
+      "flagged_accounts": 5268
+    },
+    {
+      "step": 475,
+      "approved": {
+        "holds": 2,
+        "fraud_caught": 2,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 2,
+        "fraud_caught": 2,
+        "genuine_held": 0
+      },
+      "blocks": 161,
+      "flagged_accounts": 5282
+    },
+    {
+      "step": 476,
+      "approved": {
+        "holds": 25,
+        "fraud_caught": 1,
+        "genuine_held": 24
+      },
+      "refined": {
+        "holds": 3,
+        "fraud_caught": 1,
+        "genuine_held": 2
+      },
+      "blocks": 162,
+      "flagged_accounts": 5290
+    },
+    {
+      "step": 477,
+      "approved": {
+        "holds": 7,
+        "fraud_caught": 7,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 7,
+        "fraud_caught": 7,
+        "genuine_held": 0
+      },
+      "blocks": 163,
+      "flagged_accounts": 5300
+    },
+    {
+      "step": 478,
+      "approved": {
+        "holds": 11,
+        "fraud_caught": 3,
+        "genuine_held": 8
+      },
+      "refined": {
+        "holds": 5,
+        "fraud_caught": 3,
+        "genuine_held": 2
+      },
+      "blocks": 164,
+      "flagged_accounts": 5306
+    },
+    {
+      "step": 479,
+      "approved": {
+        "holds": 5,
+        "fraud_caught": 2,
+        "genuine_held": 3
+      },
+      "refined": {
+        "holds": 4,
+        "fraud_caught": 2,
+        "genuine_held": 2
+      },
+      "blocks": 165,
+      "flagged_accounts": 5310
+    },
+    {
+      "step": 480,
+      "approved": {
+        "holds": 2,
+        "fraud_caught": 2,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 2,
+        "fraud_caught": 2,
+        "genuine_held": 0
+      },
+      "blocks": 166,
+      "flagged_accounts": 5316
+    },
+    {
+      "step": 481,
+      "approved": {
+        "holds": 9,
+        "fraud_caught": 9,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 9,
+        "fraud_caught": 9,
+        "genuine_held": 0
+      },
+      "blocks": 167,
+      "flagged_accounts": 5330
+    },
+    {
+      "step": 482,
+      "approved": {
+        "holds": 12,
+        "fraud_caught": 12,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 12,
+        "fraud_caught": 12,
+        "genuine_held": 0
+      },
+      "blocks": 168,
+      "flagged_accounts": 5346
+    },
+    {
+      "step": 483,
+      "approved": {
+        "holds": 18,
+        "fraud_caught": 7,
+        "genuine_held": 11
+      },
+      "refined": {
+        "holds": 18,
+        "fraud_caught": 7,
+        "genuine_held": 11
+      },
+      "blocks": 169,
+      "flagged_accounts": 5354
+    },
+    {
+      "step": 484,
+      "approved": {
+        "holds": 5,
+        "fraud_caught": 5,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 5,
+        "fraud_caught": 5,
+        "genuine_held": 0
+      },
+      "blocks": 170,
+      "flagged_accounts": 5360
+    },
+    {
+      "step": 485,
+      "approved": {
+        "holds": 11,
+        "fraud_caught": 11,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 11,
+        "fraud_caught": 11,
+        "genuine_held": 0
+      },
+      "blocks": 171,
+      "flagged_accounts": 5372
+    },
+    {
+      "step": 486,
+      "approved": {
+        "holds": 7,
+        "fraud_caught": 7,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 7,
+        "fraud_caught": 7,
+        "genuine_held": 0
+      },
+      "blocks": 172,
+      "flagged_accounts": 5380
+    },
+    {
+      "step": 487,
+      "approved": {
+        "holds": 29,
+        "fraud_caught": 11,
+        "genuine_held": 18
+      },
+      "refined": {
+        "holds": 28,
+        "fraud_caught": 11,
+        "genuine_held": 17
+      },
+      "blocks": 173,
+      "flagged_accounts": 5394
+    },
+    {
+      "step": 488,
+      "approved": {
+        "holds": 5,
+        "fraud_caught": 5,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 5,
+        "fraud_caught": 5,
+        "genuine_held": 0
+      },
+      "blocks": 174,
+      "flagged_accounts": 5402
+    },
+    {
+      "step": 489,
+      "approved": {
+        "holds": 3,
+        "fraud_caught": 3,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 3,
+        "fraud_caught": 3,
+        "genuine_held": 0
+      },
+      "blocks": 175,
+      "flagged_accounts": 5416
+    },
+    {
+      "step": 490,
+      "approved": {
+        "holds": 25,
+        "fraud_caught": 4,
+        "genuine_held": 21
+      },
+      "refined": {
+        "holds": 5,
+        "fraud_caught": 4,
+        "genuine_held": 1
+      },
+      "blocks": 176,
+      "flagged_accounts": 5426
+    },
+    {
+      "step": 491,
+      "approved": {
+        "holds": 3,
+        "fraud_caught": 3,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 3,
+        "fraud_caught": 3,
+        "genuine_held": 0
+      },
+      "blocks": 177,
+      "flagged_accounts": 5438
+    },
+    {
+      "step": 492,
+      "approved": {
+        "holds": 36,
+        "fraud_caught": 1,
+        "genuine_held": 35
+      },
+      "refined": {
+        "holds": 5,
+        "fraud_caught": 1,
+        "genuine_held": 4
+      },
+      "blocks": 178,
+      "flagged_accounts": 5444
+    },
+    {
+      "step": 493,
+      "approved": {
+        "holds": 13,
+        "fraud_caught": 1,
+        "genuine_held": 12
+      },
+      "refined": {
+        "holds": 2,
+        "fraud_caught": 1,
+        "genuine_held": 1
+      },
+      "blocks": 179,
+      "flagged_accounts": 5452
+    },
+    {
+      "step": 494,
+      "approved": {
+        "holds": 4,
+        "fraud_caught": 4,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 4,
+        "fraud_caught": 4,
+        "genuine_held": 0
+      },
+      "blocks": 180,
+      "flagged_accounts": 5460
+    },
+    {
+      "step": 495,
+      "approved": {
+        "holds": 19,
+        "fraud_caught": 3,
+        "genuine_held": 16
+      },
+      "refined": {
+        "holds": 4,
+        "fraud_caught": 3,
+        "genuine_held": 1
+      },
+      "blocks": 181,
+      "flagged_accounts": 5476
+    },
+    {
+      "step": 496,
+      "approved": {
+        "holds": 1,
+        "fraud_caught": 0,
+        "genuine_held": 1
+      },
+      "refined": {
+        "holds": 0,
+        "fraud_caught": 0,
+        "genuine_held": 0
+      },
+      "blocks": 182,
+      "flagged_accounts": 5482
+    },
+    {
+      "step": 497,
+      "approved": {
+        "holds": 7,
+        "fraud_caught": 7,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 7,
+        "fraud_caught": 7,
+        "genuine_held": 0
+      },
+      "blocks": 183,
+      "flagged_accounts": 5502
+    },
+    {
+      "step": 498,
+      "approved": {
+        "holds": 5,
+        "fraud_caught": 5,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 5,
+        "fraud_caught": 5,
+        "genuine_held": 0
+      },
+      "blocks": 184,
+      "flagged_accounts": 5514
+    },
+    {
+      "step": 499,
+      "approved": {
+        "holds": 0,
+        "fraud_caught": 0,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 0,
+        "fraud_caught": 0,
+        "genuine_held": 0
+      },
+      "blocks": 185,
+      "flagged_accounts": 5524
+    },
+    {
+      "step": 500,
+      "approved": {
+        "holds": 19,
+        "fraud_caught": 0,
+        "genuine_held": 19
+      },
+      "refined": {
+        "holds": 0,
+        "fraud_caught": 0,
+        "genuine_held": 0
+      },
+      "blocks": 186,
+      "flagged_accounts": 5528
+    },
+    {
+      "step": 501,
+      "approved": {
+        "holds": 10,
+        "fraud_caught": 10,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 10,
+        "fraud_caught": 10,
+        "genuine_held": 0
+      },
+      "blocks": 187,
+      "flagged_accounts": 5556
+    },
+    {
+      "step": 502,
+      "approved": {
+        "holds": 5,
+        "fraud_caught": 5,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 5,
+        "fraud_caught": 5,
+        "genuine_held": 0
+      },
+      "blocks": 188,
+      "flagged_accounts": 5568
+    },
+    {
+      "step": 503,
+      "approved": {
+        "holds": 10,
+        "fraud_caught": 4,
+        "genuine_held": 6
+      },
+      "refined": {
+        "holds": 9,
+        "fraud_caught": 4,
+        "genuine_held": 5
+      },
+      "blocks": 189,
+      "flagged_accounts": 5578
+    },
+    {
+      "step": 504,
+      "approved": {
+        "holds": 4,
+        "fraud_caught": 4,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 4,
+        "fraud_caught": 4,
+        "genuine_held": 0
+      },
+      "blocks": 190,
+      "flagged_accounts": 5588
+    },
+    {
+      "step": 505,
+      "approved": {
+        "holds": 23,
+        "fraud_caught": 8,
+        "genuine_held": 15
+      },
+      "refined": {
+        "holds": 21,
+        "fraud_caught": 8,
+        "genuine_held": 13
+      },
+      "blocks": 191,
+      "flagged_accounts": 5596
+    },
+    {
+      "step": 506,
+      "approved": {
+        "holds": 8,
+        "fraud_caught": 8,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 8,
+        "fraud_caught": 8,
+        "genuine_held": 0
+      },
+      "blocks": 192,
+      "flagged_accounts": 5604
+    },
+    {
+      "step": 507,
+      "approved": {
+        "holds": 11,
+        "fraud_caught": 11,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 11,
+        "fraud_caught": 11,
+        "genuine_held": 0
+      },
+      "blocks": 193,
+      "flagged_accounts": 5618
+    },
+    {
+      "step": 508,
+      "approved": {
+        "holds": 5,
+        "fraud_caught": 5,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 5,
+        "fraud_caught": 5,
+        "genuine_held": 0
+      },
+      "blocks": 194,
+      "flagged_accounts": 5624
+    },
+    {
+      "step": 509,
+      "approved": {
+        "holds": 53,
+        "fraud_caught": 13,
+        "genuine_held": 40
+      },
+      "refined": {
+        "holds": 53,
+        "fraud_caught": 13,
+        "genuine_held": 40
+      },
+      "blocks": 195,
+      "flagged_accounts": 5638
+    },
+    {
+      "step": 510,
+      "approved": {
+        "holds": 10,
+        "fraud_caught": 10,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 10,
+        "fraud_caught": 10,
+        "genuine_held": 0
+      },
+      "blocks": 196,
+      "flagged_accounts": 5648
+    },
+    {
+      "step": 511,
+      "approved": {
+        "holds": 4,
+        "fraud_caught": 4,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 4,
+        "fraud_caught": 4,
+        "genuine_held": 0
+      },
+      "blocks": 197,
+      "flagged_accounts": 5654
+    },
+    {
+      "step": 512,
+      "approved": {
+        "holds": 7,
+        "fraud_caught": 7,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 7,
+        "fraud_caught": 7,
+        "genuine_held": 0
+      },
+      "blocks": 198,
+      "flagged_accounts": 5666
+    },
+    {
+      "step": 513,
+      "approved": {
+        "holds": 1,
+        "fraud_caught": 1,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 1,
+        "fraud_caught": 1,
+        "genuine_held": 0
+      },
+      "blocks": 199,
+      "flagged_accounts": 5676
+    },
+    {
+      "step": 514,
+      "approved": {
+        "holds": 51,
+        "fraud_caught": 5,
+        "genuine_held": 46
+      },
+      "refined": {
+        "holds": 10,
+        "fraud_caught": 5,
+        "genuine_held": 5
+      },
+      "blocks": 200,
+      "flagged_accounts": 5690
+    },
+    {
+      "step": 515,
+      "approved": {
+        "holds": 0,
+        "fraud_caught": 0,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 0,
+        "fraud_caught": 0,
+        "genuine_held": 0
+      },
+      "blocks": 201,
+      "flagged_accounts": 5696
+    },
+    {
+      "step": 516,
+      "approved": {
+        "holds": 5,
+        "fraud_caught": 5,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 5,
+        "fraud_caught": 5,
+        "genuine_held": 0
+      },
+      "blocks": 202,
+      "flagged_accounts": 5710
+    },
+    {
+      "step": 517,
+      "approved": {
+        "holds": 8,
+        "fraud_caught": 2,
+        "genuine_held": 6
+      },
+      "refined": {
+        "holds": 2,
+        "fraud_caught": 2,
+        "genuine_held": 0
+      },
+      "blocks": 203,
+      "flagged_accounts": 5716
+    },
+    {
+      "step": 518,
+      "approved": {
+        "holds": 16,
+        "fraud_caught": 1,
+        "genuine_held": 15
+      },
+      "refined": {
+        "holds": 2,
+        "fraud_caught": 1,
+        "genuine_held": 1
+      },
+      "blocks": 204,
+      "flagged_accounts": 5724
+    },
+    {
+      "step": 519,
+      "approved": {
+        "holds": 2,
+        "fraud_caught": 2,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 2,
+        "fraud_caught": 2,
+        "genuine_held": 0
+      },
+      "blocks": 205,
+      "flagged_accounts": 5736
+    },
+    {
+      "step": 520,
+      "approved": {
+        "holds": 20,
+        "fraud_caught": 6,
+        "genuine_held": 14
+      },
+      "refined": {
+        "holds": 6,
+        "fraud_caught": 6,
+        "genuine_held": 0
+      },
+      "blocks": 206,
+      "flagged_accounts": 5748
+    },
+    {
+      "step": 521,
+      "approved": {
+        "holds": 1,
+        "fraud_caught": 1,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 1,
+        "fraud_caught": 1,
+        "genuine_held": 0
+      },
+      "blocks": 207,
+      "flagged_accounts": 5762
+    },
+    {
+      "step": 522,
+      "approved": {
+        "holds": 179,
+        "fraud_caught": 3,
+        "genuine_held": 176
+      },
+      "refined": {
+        "holds": 101,
+        "fraud_caught": 3,
+        "genuine_held": 98
+      },
+      "blocks": 208,
+      "flagged_accounts": 5776
+    },
+    {
+      "step": 523,
+      "approved": {
+        "holds": 10,
+        "fraud_caught": 10,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 10,
+        "fraud_caught": 10,
+        "genuine_held": 0
+      },
+      "blocks": 209,
+      "flagged_accounts": 5806
+    },
+    {
+      "step": 524,
+      "approved": {
+        "holds": 18,
+        "fraud_caught": 0,
+        "genuine_held": 18
+      },
+      "refined": {
+        "holds": 1,
+        "fraud_caught": 0,
+        "genuine_held": 1
+      },
+      "blocks": 210,
+      "flagged_accounts": 5810
+    },
+    {
+      "step": 525,
+      "approved": {
+        "holds": 21,
+        "fraud_caught": 0,
+        "genuine_held": 21
+      },
+      "refined": {
+        "holds": 3,
+        "fraud_caught": 0,
+        "genuine_held": 3
+      },
+      "blocks": 211,
+      "flagged_accounts": 5812
+    },
+    {
+      "step": 526,
+      "approved": {
+        "holds": 14,
+        "fraud_caught": 1,
+        "genuine_held": 13
+      },
+      "refined": {
+        "holds": 4,
+        "fraud_caught": 1,
+        "genuine_held": 3
+      },
+      "blocks": 212,
+      "flagged_accounts": 5824
+    },
+    {
+      "step": 527,
+      "approved": {
+        "holds": 8,
+        "fraud_caught": 1,
+        "genuine_held": 7
+      },
+      "refined": {
+        "holds": 3,
+        "fraud_caught": 1,
+        "genuine_held": 2
+      },
+      "blocks": 213,
+      "flagged_accounts": 5830
+    },
+    {
+      "step": 528,
+      "approved": {
+        "holds": 10,
+        "fraud_caught": 5,
+        "genuine_held": 5
+      },
+      "refined": {
+        "holds": 7,
+        "fraud_caught": 5,
+        "genuine_held": 2
+      },
+      "blocks": 214,
+      "flagged_accounts": 5844
+    },
+    {
+      "step": 529,
+      "approved": {
+        "holds": 6,
+        "fraud_caught": 6,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 6,
+        "fraud_caught": 6,
+        "genuine_held": 0
+      },
+      "blocks": 215,
+      "flagged_accounts": 5850
+    },
+    {
+      "step": 530,
+      "approved": {
+        "holds": 21,
+        "fraud_caught": 5,
+        "genuine_held": 16
+      },
+      "refined": {
+        "holds": 19,
+        "fraud_caught": 5,
+        "genuine_held": 14
+      },
+      "blocks": 216,
+      "flagged_accounts": 5858
+    },
+    {
+      "step": 531,
+      "approved": {
+        "holds": 20,
+        "fraud_caught": 12,
+        "genuine_held": 8
+      },
+      "refined": {
+        "holds": 19,
+        "fraud_caught": 12,
+        "genuine_held": 7
+      },
+      "blocks": 217,
+      "flagged_accounts": 5872
+    },
+    {
+      "step": 532,
+      "approved": {
+        "holds": 25,
+        "fraud_caught": 6,
+        "genuine_held": 19
+      },
+      "refined": {
+        "holds": 24,
+        "fraud_caught": 6,
+        "genuine_held": 18
+      },
+      "blocks": 218,
+      "flagged_accounts": 5878
+    },
+    {
+      "step": 533,
+      "approved": {
+        "holds": 11,
+        "fraud_caught": 11,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 11,
+        "fraud_caught": 11,
+        "genuine_held": 0
+      },
+      "blocks": 219,
+      "flagged_accounts": 5890
+    },
+    {
+      "step": 534,
+      "approved": {
+        "holds": 56,
+        "fraud_caught": 11,
+        "genuine_held": 45
+      },
+      "refined": {
+        "holds": 56,
+        "fraud_caught": 11,
+        "genuine_held": 45
+      },
+      "blocks": 220,
+      "flagged_accounts": 5902
+    },
+    {
+      "step": 535,
+      "approved": {
+        "holds": 3,
+        "fraud_caught": 3,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 3,
+        "fraud_caught": 3,
+        "genuine_held": 0
+      },
+      "blocks": 221,
+      "flagged_accounts": 5908
+    },
+    {
+      "step": 536,
+      "approved": {
+        "holds": 4,
+        "fraud_caught": 4,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 4,
+        "fraud_caught": 4,
+        "genuine_held": 0
+      },
+      "blocks": 222,
+      "flagged_accounts": 5920
+    },
+    {
+      "step": 537,
+      "approved": {
+        "holds": 4,
+        "fraud_caught": 4,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 3,
+        "fraud_caught": 3,
+        "genuine_held": 0
+      },
+      "blocks": 223,
+      "flagged_accounts": 5937
+    },
+    {
+      "step": 538,
+      "approved": {
+        "holds": 22,
+        "fraud_caught": 3,
+        "genuine_held": 19
+      },
+      "refined": {
+        "holds": 7,
+        "fraud_caught": 3,
+        "genuine_held": 4
+      },
+      "blocks": 224,
+      "flagged_accounts": 5947
+    },
+    {
+      "step": 539,
+      "approved": {
+        "holds": 0,
+        "fraud_caught": 0,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 0,
+        "fraud_caught": 0,
+        "genuine_held": 0
+      },
+      "blocks": 225,
+      "flagged_accounts": 5951
+    },
+    {
+      "step": 540,
+      "approved": {
+        "holds": 24,
+        "fraud_caught": 3,
+        "genuine_held": 21
+      },
+      "refined": {
+        "holds": 5,
+        "fraud_caught": 3,
+        "genuine_held": 2
+      },
+      "blocks": 226,
+      "flagged_accounts": 5957
+    },
+    {
+      "step": 541,
+      "approved": {
+        "holds": 6,
+        "fraud_caught": 6,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 6,
+        "fraud_caught": 6,
+        "genuine_held": 0
+      },
+      "blocks": 227,
+      "flagged_accounts": 5969
+    },
+    {
+      "step": 542,
+      "approved": {
+        "holds": 20,
+        "fraud_caught": 5,
+        "genuine_held": 15
+      },
+      "refined": {
+        "holds": 5,
+        "fraud_caught": 5,
+        "genuine_held": 0
+      },
+      "blocks": 228,
+      "flagged_accounts": 5979
+    },
+    {
+      "step": 543,
+      "approved": {
+        "holds": 1,
+        "fraud_caught": 1,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 1,
+        "fraud_caught": 1,
+        "genuine_held": 0
+      },
+      "blocks": 229,
+      "flagged_accounts": 5985
+    },
+    {
+      "step": 544,
+      "approved": {
+        "holds": 51,
+        "fraud_caught": 0,
+        "genuine_held": 51
+      },
+      "refined": {
+        "holds": 9,
+        "fraud_caught": 0,
+        "genuine_held": 9
+      },
+      "blocks": 230,
+      "flagged_accounts": 5991
+    },
+    {
+      "step": 545,
+      "approved": {
+        "holds": 16,
+        "fraud_caught": 0,
+        "genuine_held": 16
+      },
+      "refined": {
+        "holds": 0,
+        "fraud_caught": 0,
+        "genuine_held": 0
+      },
+      "blocks": 231,
+      "flagged_accounts": 5991
+    },
+    {
+      "step": 546,
+      "approved": {
+        "holds": 30,
+        "fraud_caught": 1,
+        "genuine_held": 29
+      },
+      "refined": {
+        "holds": 2,
+        "fraud_caught": 1,
+        "genuine_held": 1
+      },
+      "blocks": 232,
+      "flagged_accounts": 6001
+    },
+    {
+      "step": 547,
+      "approved": {
+        "holds": 15,
+        "fraud_caught": 1,
+        "genuine_held": 14
+      },
+      "refined": {
+        "holds": 1,
+        "fraud_caught": 1,
+        "genuine_held": 0
+      },
+      "blocks": 233,
+      "flagged_accounts": 6009
+    },
+    {
+      "step": 548,
+      "approved": {
+        "holds": 24,
+        "fraud_caught": 0,
+        "genuine_held": 24
+      },
+      "refined": {
+        "holds": 1,
+        "fraud_caught": 0,
+        "genuine_held": 1
+      },
+      "blocks": 234,
+      "flagged_accounts": 6011
+    },
+    {
+      "step": 549,
+      "approved": {
+        "holds": 3,
+        "fraud_caught": 3,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 3,
+        "fraud_caught": 3,
+        "genuine_held": 0
+      },
+      "blocks": 235,
+      "flagged_accounts": 6023
+    },
+    {
+      "step": 550,
+      "approved": {
+        "holds": 12,
+        "fraud_caught": 2,
+        "genuine_held": 10
+      },
+      "refined": {
+        "holds": 2,
+        "fraud_caught": 2,
+        "genuine_held": 0
+      },
+      "blocks": 236,
+      "flagged_accounts": 6031
+    },
+    {
+      "step": 551,
+      "approved": {
+        "holds": 9,
+        "fraud_caught": 7,
+        "genuine_held": 2
+      },
+      "refined": {
+        "holds": 9,
+        "fraud_caught": 7,
+        "genuine_held": 2
+      },
+      "blocks": 237,
+      "flagged_accounts": 6049
+    },
+    {
+      "step": 552,
+      "approved": {
+        "holds": 7,
+        "fraud_caught": 3,
+        "genuine_held": 4
+      },
+      "refined": {
+        "holds": 5,
+        "fraud_caught": 3,
+        "genuine_held": 2
+      },
+      "blocks": 238,
+      "flagged_accounts": 6059
+    },
+    {
+      "step": 553,
+      "approved": {
+        "holds": 5,
+        "fraud_caught": 5,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 5,
+        "fraud_caught": 5,
+        "genuine_held": 0
+      },
+      "blocks": 239,
+      "flagged_accounts": 6067
+    },
+    {
+      "step": 554,
+      "approved": {
+        "holds": 16,
+        "fraud_caught": 16,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 16,
+        "fraud_caught": 16,
+        "genuine_held": 0
+      },
+      "blocks": 240,
+      "flagged_accounts": 6084
+    },
+    {
+      "step": 555,
+      "approved": {
+        "holds": 9,
+        "fraud_caught": 6,
+        "genuine_held": 3
+      },
+      "refined": {
+        "holds": 8,
+        "fraud_caught": 6,
+        "genuine_held": 2
+      },
+      "blocks": 241,
+      "flagged_accounts": 6090
+    },
+    {
+      "step": 556,
+      "approved": {
+        "holds": 5,
+        "fraud_caught": 5,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 5,
+        "fraud_caught": 5,
+        "genuine_held": 0
+      },
+      "blocks": 242,
+      "flagged_accounts": 6096
+    },
+    {
+      "step": 557,
+      "approved": {
+        "holds": 19,
+        "fraud_caught": 19,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 19,
+        "fraud_caught": 19,
+        "genuine_held": 0
+      },
+      "blocks": 243,
+      "flagged_accounts": 6116
+    },
+    {
+      "step": 558,
+      "approved": {
+        "holds": 13,
+        "fraud_caught": 13,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 13,
+        "fraud_caught": 13,
+        "genuine_held": 0
+      },
+      "blocks": 244,
+      "flagged_accounts": 6130
+    },
+    {
+      "step": 559,
+      "approved": {
+        "holds": 6,
+        "fraud_caught": 6,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 6,
+        "fraud_caught": 6,
+        "genuine_held": 0
+      },
+      "blocks": 245,
+      "flagged_accounts": 6140
+    },
+    {
+      "step": 560,
+      "approved": {
+        "holds": 5,
+        "fraud_caught": 5,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 4,
+        "fraud_caught": 4,
+        "genuine_held": 0
+      },
+      "blocks": 246,
+      "flagged_accounts": 6149
+    },
+    {
+      "step": 561,
+      "approved": {
+        "holds": 3,
+        "fraud_caught": 3,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 3,
+        "fraud_caught": 3,
+        "genuine_held": 0
+      },
+      "blocks": 247,
+      "flagged_accounts": 6165
+    },
+    {
+      "step": 562,
+      "approved": {
+        "holds": 4,
+        "fraud_caught": 4,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 4,
+        "fraud_caught": 4,
+        "genuine_held": 0
+      },
+      "blocks": 248,
+      "flagged_accounts": 6175
+    },
+    {
+      "step": 563,
+      "approved": {
+        "holds": 18,
+        "fraud_caught": 4,
+        "genuine_held": 14
+      },
+      "refined": {
+        "holds": 7,
+        "fraud_caught": 4,
+        "genuine_held": 3
+      },
+      "blocks": 249,
+      "flagged_accounts": 6193
+    },
+    {
+      "step": 564,
+      "approved": {
+        "holds": 14,
+        "fraud_caught": 5,
+        "genuine_held": 9
+      },
+      "refined": {
+        "holds": 6,
+        "fraud_caught": 5,
+        "genuine_held": 1
+      },
+      "blocks": 250,
+      "flagged_accounts": 6209
+    },
+    {
+      "step": 565,
+      "approved": {
+        "holds": 20,
+        "fraud_caught": 1,
+        "genuine_held": 19
+      },
+      "refined": {
+        "holds": 1,
+        "fraud_caught": 1,
+        "genuine_held": 0
+      },
+      "blocks": 251,
+      "flagged_accounts": 6221
+    },
+    {
+      "step": 566,
+      "approved": {
+        "holds": 6,
+        "fraud_caught": 1,
+        "genuine_held": 5
+      },
+      "refined": {
+        "holds": 1,
+        "fraud_caught": 1,
+        "genuine_held": 0
+      },
+      "blocks": 252,
+      "flagged_accounts": 6227
+    },
+    {
+      "step": 567,
+      "approved": {
+        "holds": 16,
+        "fraud_caught": 2,
+        "genuine_held": 14
+      },
+      "refined": {
+        "holds": 3,
+        "fraud_caught": 2,
+        "genuine_held": 1
+      },
+      "blocks": 253,
+      "flagged_accounts": 6237
+    },
+    {
+      "step": 568,
+      "approved": {
+        "holds": 6,
+        "fraud_caught": 6,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 5,
+        "fraud_caught": 5,
+        "genuine_held": 0
+      },
+      "blocks": 254,
+      "flagged_accounts": 6250
+    },
+    {
+      "step": 569,
+      "approved": {
+        "holds": 4,
+        "fraud_caught": 1,
+        "genuine_held": 3
+      },
+      "refined": {
+        "holds": 1,
+        "fraud_caught": 1,
+        "genuine_held": 0
+      },
+      "blocks": 255,
+      "flagged_accounts": 6264
+    },
+    {
+      "step": 570,
+      "approved": {
+        "holds": 13,
+        "fraud_caught": 4,
+        "genuine_held": 9
+      },
+      "refined": {
+        "holds": 4,
+        "fraud_caught": 4,
+        "genuine_held": 0
+      },
+      "blocks": 256,
+      "flagged_accounts": 6274
+    },
+    {
+      "step": 571,
+      "approved": {
+        "holds": 13,
+        "fraud_caught": 3,
+        "genuine_held": 10
+      },
+      "refined": {
+        "holds": 3,
+        "fraud_caught": 3,
+        "genuine_held": 0
+      },
+      "blocks": 257,
+      "flagged_accounts": 6283
+    },
+    {
+      "step": 572,
+      "approved": {
+        "holds": 3,
+        "fraud_caught": 3,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 3,
+        "fraud_caught": 3,
+        "genuine_held": 0
+      },
+      "blocks": 258,
+      "flagged_accounts": 6301
+    },
+    {
+      "step": 573,
+      "approved": {
+        "holds": 14,
+        "fraud_caught": 1,
+        "genuine_held": 13
+      },
+      "refined": {
+        "holds": 1,
+        "fraud_caught": 1,
+        "genuine_held": 0
+      },
+      "blocks": 259,
+      "flagged_accounts": 6309
+    },
+    {
+      "step": 574,
+      "approved": {
+        "holds": 10,
+        "fraud_caught": 0,
+        "genuine_held": 10
+      },
+      "refined": {
+        "holds": 2,
+        "fraud_caught": 0,
+        "genuine_held": 2
+      },
+      "blocks": 260,
+      "flagged_accounts": 6313
+    },
+    {
+      "step": 575,
+      "approved": {
+        "holds": 2,
+        "fraud_caught": 2,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 2,
+        "fraud_caught": 2,
+        "genuine_held": 0
+      },
+      "blocks": 261,
+      "flagged_accounts": 6321
+    },
+    {
+      "step": 576,
+      "approved": {
+        "holds": 13,
+        "fraud_caught": 6,
+        "genuine_held": 7
+      },
+      "refined": {
+        "holds": 11,
+        "fraud_caught": 6,
+        "genuine_held": 5
+      },
+      "blocks": 262,
+      "flagged_accounts": 6335
+    },
+    {
+      "step": 577,
+      "approved": {
+        "holds": 14,
+        "fraud_caught": 10,
+        "genuine_held": 4
+      },
+      "refined": {
+        "holds": 14,
+        "fraud_caught": 10,
+        "genuine_held": 4
+      },
+      "blocks": 263,
+      "flagged_accounts": 6347
+    },
+    {
+      "step": 578,
+      "approved": {
+        "holds": 17,
+        "fraud_caught": 14,
+        "genuine_held": 3
+      },
+      "refined": {
+        "holds": 17,
+        "fraud_caught": 14,
+        "genuine_held": 3
+      },
+      "blocks": 264,
+      "flagged_accounts": 6367
+    },
+    {
+      "step": 579,
+      "approved": {
+        "holds": 11,
+        "fraud_caught": 11,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 11,
+        "fraud_caught": 11,
+        "genuine_held": 0
+      },
+      "blocks": 265,
+      "flagged_accounts": 6379
+    },
+    {
+      "step": 580,
+      "approved": {
+        "holds": 19,
+        "fraud_caught": 10,
+        "genuine_held": 9
+      },
+      "refined": {
+        "holds": 19,
+        "fraud_caught": 10,
+        "genuine_held": 9
+      },
+      "blocks": 266,
+      "flagged_accounts": 6389
+    },
+    {
+      "step": 581,
+      "approved": {
+        "holds": 9,
+        "fraud_caught": 9,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 9,
+        "fraud_caught": 9,
+        "genuine_held": 0
+      },
+      "blocks": 267,
+      "flagged_accounts": 6399
+    },
+    {
+      "step": 582,
+      "approved": {
+        "holds": 70,
+        "fraud_caught": 15,
+        "genuine_held": 55
+      },
+      "refined": {
+        "holds": 70,
+        "fraud_caught": 15,
+        "genuine_held": 55
+      },
+      "blocks": 268,
+      "flagged_accounts": 6415
+    },
+    {
+      "step": 583,
+      "approved": {
+        "holds": 12,
+        "fraud_caught": 12,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 12,
+        "fraud_caught": 12,
+        "genuine_held": 0
+      },
+      "blocks": 269,
+      "flagged_accounts": 6431
+    },
+    {
+      "step": 584,
+      "approved": {
+        "holds": 8,
+        "fraud_caught": 4,
+        "genuine_held": 4
+      },
+      "refined": {
+        "holds": 7,
+        "fraud_caught": 4,
+        "genuine_held": 3
+      },
+      "blocks": 270,
+      "flagged_accounts": 6439
+    },
+    {
+      "step": 585,
+      "approved": {
+        "holds": 14,
+        "fraud_caught": 3,
+        "genuine_held": 11
+      },
+      "refined": {
+        "holds": 8,
+        "fraud_caught": 3,
+        "genuine_held": 5
+      },
+      "blocks": 271,
+      "flagged_accounts": 6445
+    },
+    {
+      "step": 586,
+      "approved": {
+        "holds": 17,
+        "fraud_caught": 7,
+        "genuine_held": 10
+      },
+      "refined": {
+        "holds": 8,
+        "fraud_caught": 7,
+        "genuine_held": 1
+      },
+      "blocks": 272,
+      "flagged_accounts": 6456
+    },
+    {
+      "step": 587,
+      "approved": {
+        "holds": 14,
+        "fraud_caught": 2,
+        "genuine_held": 12
+      },
+      "refined": {
+        "holds": 2,
+        "fraud_caught": 2,
+        "genuine_held": 0
+      },
+      "blocks": 273,
+      "flagged_accounts": 6462
+    },
+    {
+      "step": 588,
+      "approved": {
+        "holds": 22,
+        "fraud_caught": 1,
+        "genuine_held": 21
+      },
+      "refined": {
+        "holds": 2,
+        "fraud_caught": 1,
+        "genuine_held": 1
+      },
+      "blocks": 274,
+      "flagged_accounts": 6474
+    },
+    {
+      "step": 589,
+      "approved": {
+        "holds": 26,
+        "fraud_caught": 0,
+        "genuine_held": 26
+      },
+      "refined": {
+        "holds": 1,
+        "fraud_caught": 0,
+        "genuine_held": 1
+      },
+      "blocks": 275,
+      "flagged_accounts": 6476
+    },
+    {
+      "step": 590,
+      "approved": {
+        "holds": 25,
+        "fraud_caught": 2,
+        "genuine_held": 23
+      },
+      "refined": {
+        "holds": 3,
+        "fraud_caught": 2,
+        "genuine_held": 1
+      },
+      "blocks": 276,
+      "flagged_accounts": 6484
+    },
+    {
+      "step": 591,
+      "approved": {
+        "holds": 4,
+        "fraud_caught": 4,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 4,
+        "fraud_caught": 4,
+        "genuine_held": 0
+      },
+      "blocks": 277,
+      "flagged_accounts": 6496
+    },
+    {
+      "step": 592,
+      "approved": {
+        "holds": 28,
+        "fraud_caught": 2,
+        "genuine_held": 26
+      },
+      "refined": {
+        "holds": 4,
+        "fraud_caught": 2,
+        "genuine_held": 2
+      },
+      "blocks": 278,
+      "flagged_accounts": 6506
+    },
+    {
+      "step": 593,
+      "approved": {
+        "holds": 0,
+        "fraud_caught": 0,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 0,
+        "fraud_caught": 0,
+        "genuine_held": 0
+      },
+      "blocks": 279,
+      "flagged_accounts": 6510
+    },
+    {
+      "step": 594,
+      "approved": {
+        "holds": 28,
+        "fraud_caught": 1,
+        "genuine_held": 27
+      },
+      "refined": {
+        "holds": 1,
+        "fraud_caught": 1,
+        "genuine_held": 0
+      },
+      "blocks": 280,
+      "flagged_accounts": 6520
+    },
+    {
+      "step": 595,
+      "approved": {
+        "holds": 17,
+        "fraud_caught": 1,
+        "genuine_held": 16
+      },
+      "refined": {
+        "holds": 2,
+        "fraud_caught": 1,
+        "genuine_held": 1
+      },
+      "blocks": 281,
+      "flagged_accounts": 6532
+    },
+    {
+      "step": 596,
+      "approved": {
+        "holds": 41,
+        "fraud_caught": 0,
+        "genuine_held": 41
+      },
+      "refined": {
+        "holds": 3,
+        "fraud_caught": 0,
+        "genuine_held": 3
+      },
+      "blocks": 282,
+      "flagged_accounts": 6540
+    },
+    {
+      "step": 597,
+      "approved": {
+        "holds": 14,
+        "fraud_caught": 2,
+        "genuine_held": 12
+      },
+      "refined": {
+        "holds": 1,
+        "fraud_caught": 1,
+        "genuine_held": 0
+      },
+      "blocks": 283,
+      "flagged_accounts": 6545
+    },
+    {
+      "step": 598,
+      "approved": {
+        "holds": 3,
+        "fraud_caught": 2,
+        "genuine_held": 1
+      },
+      "refined": {
+        "holds": 3,
+        "fraud_caught": 2,
+        "genuine_held": 1
+      },
+      "blocks": 284,
+      "flagged_accounts": 6549
+    },
+    {
+      "step": 599,
+      "approved": {
+        "holds": 3,
+        "fraud_caught": 1,
+        "genuine_held": 2
+      },
+      "refined": {
+        "holds": 1,
+        "fraud_caught": 1,
+        "genuine_held": 0
+      },
+      "blocks": 285,
+      "flagged_accounts": 6555
+    },
+    {
+      "step": 600,
+      "approved": {
+        "holds": 14,
+        "fraud_caught": 14,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 13,
+        "fraud_caught": 13,
+        "genuine_held": 0
+      },
+      "blocks": 286,
+      "flagged_accounts": 6572
+    },
+    {
+      "step": 601,
+      "approved": {
+        "holds": 16,
+        "fraud_caught": 5,
+        "genuine_held": 11
+      },
+      "refined": {
+        "holds": 16,
+        "fraud_caught": 5,
+        "genuine_held": 11
+      },
+      "blocks": 287,
+      "flagged_accounts": 6582
+    },
+    {
+      "step": 602,
+      "approved": {
+        "holds": 6,
+        "fraud_caught": 6,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 6,
+        "fraud_caught": 6,
+        "genuine_held": 0
+      },
+      "blocks": 288,
+      "flagged_accounts": 6590
+    },
+    {
+      "step": 603,
+      "approved": {
+        "holds": 10,
+        "fraud_caught": 10,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 10,
+        "fraud_caught": 10,
+        "genuine_held": 0
+      },
+      "blocks": 289,
+      "flagged_accounts": 6602
+    },
+    {
+      "step": 604,
+      "approved": {
+        "holds": 8,
+        "fraud_caught": 8,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 8,
+        "fraud_caught": 8,
+        "genuine_held": 0
+      },
+      "blocks": 290,
+      "flagged_accounts": 6610
+    },
+    {
+      "step": 605,
+      "approved": {
+        "holds": 15,
+        "fraud_caught": 15,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 15,
+        "fraud_caught": 15,
+        "genuine_held": 0
+      },
+      "blocks": 291,
+      "flagged_accounts": 6626
+    },
+    {
+      "step": 606,
+      "approved": {
+        "holds": 13,
+        "fraud_caught": 13,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 13,
+        "fraud_caught": 13,
+        "genuine_held": 0
+      },
+      "blocks": 292,
+      "flagged_accounts": 6640
+    },
+    {
+      "step": 607,
+      "approved": {
+        "holds": 3,
+        "fraud_caught": 3,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 3,
+        "fraud_caught": 3,
+        "genuine_held": 0
+      },
+      "blocks": 293,
+      "flagged_accounts": 6648
+    },
+    {
+      "step": 608,
+      "approved": {
+        "holds": 22,
+        "fraud_caught": 9,
+        "genuine_held": 13
+      },
+      "refined": {
+        "holds": 19,
+        "fraud_caught": 8,
+        "genuine_held": 11
+      },
+      "blocks": 294,
+      "flagged_accounts": 6663
+    },
+    {
+      "step": 609,
+      "approved": {
+        "holds": 1,
+        "fraud_caught": 1,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 1,
+        "fraud_caught": 1,
+        "genuine_held": 0
+      },
+      "blocks": 295,
+      "flagged_accounts": 6671
+    },
+    {
+      "step": 610,
+      "approved": {
+        "holds": 7,
+        "fraud_caught": 0,
+        "genuine_held": 7
+      },
+      "refined": {
+        "holds": 2,
+        "fraud_caught": 0,
+        "genuine_held": 2
+      },
+      "blocks": 296,
+      "flagged_accounts": 6683
+    },
+    {
+      "step": 611,
+      "approved": {
+        "holds": 1,
+        "fraud_caught": 1,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 1,
+        "fraud_caught": 1,
+        "genuine_held": 0
+      },
+      "blocks": 297,
+      "flagged_accounts": 6697
+    },
+    {
+      "step": 612,
+      "approved": {
+        "holds": 15,
+        "fraud_caught": 2,
+        "genuine_held": 13
+      },
+      "refined": {
+        "holds": 2,
+        "fraud_caught": 2,
+        "genuine_held": 0
+      },
+      "blocks": 298,
+      "flagged_accounts": 6709
+    },
+    {
+      "step": 613,
+      "approved": {
+        "holds": 4,
+        "fraud_caught": 4,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 4,
+        "fraud_caught": 4,
+        "genuine_held": 0
+      },
+      "blocks": 299,
+      "flagged_accounts": 6729
+    },
+    {
+      "step": 614,
+      "approved": {
+        "holds": 7,
+        "fraud_caught": 4,
+        "genuine_held": 3
+      },
+      "refined": {
+        "holds": 4,
+        "fraud_caught": 4,
+        "genuine_held": 0
+      },
+      "blocks": 300,
+      "flagged_accounts": 6745
+    },
+    {
+      "step": 615,
+      "approved": {
+        "holds": 2,
+        "fraud_caught": 2,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 2,
+        "fraud_caught": 2,
+        "genuine_held": 0
+      },
+      "blocks": 301,
+      "flagged_accounts": 6753
+    },
+    {
+      "step": 616,
+      "approved": {
+        "holds": 3,
+        "fraud_caught": 3,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 3,
+        "fraud_caught": 3,
+        "genuine_held": 0
+      },
+      "blocks": 302,
+      "flagged_accounts": 6759
+    },
+    {
+      "step": 617,
+      "approved": {
+        "holds": 19,
+        "fraud_caught": 6,
+        "genuine_held": 13
+      },
+      "refined": {
+        "holds": 6,
+        "fraud_caught": 6,
+        "genuine_held": 0
+      },
+      "blocks": 303,
+      "flagged_accounts": 6774
+    },
+    {
+      "step": 618,
+      "approved": {
+        "holds": 2,
+        "fraud_caught": 2,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 2,
+        "fraud_caught": 2,
+        "genuine_held": 0
+      },
+      "blocks": 304,
+      "flagged_accounts": 6782
+    },
+    {
+      "step": 619,
+      "approved": {
+        "holds": 14,
+        "fraud_caught": 3,
+        "genuine_held": 11
+      },
+      "refined": {
+        "holds": 3,
+        "fraud_caught": 3,
+        "genuine_held": 0
+      },
+      "blocks": 305,
+      "flagged_accounts": 6796
+    },
+    {
+      "step": 620,
+      "approved": {
+        "holds": 0,
+        "fraud_caught": 0,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 0,
+        "fraud_caught": 0,
+        "genuine_held": 0
+      },
+      "blocks": 306,
+      "flagged_accounts": 6804
+    },
+    {
+      "step": 621,
+      "approved": {
+        "holds": 14,
+        "fraud_caught": 13,
+        "genuine_held": 1
+      },
+      "refined": {
+        "holds": 13,
+        "fraud_caught": 12,
+        "genuine_held": 1
+      },
+      "blocks": 307,
+      "flagged_accounts": 6821
+    },
+    {
+      "step": 622,
+      "approved": {
+        "holds": 0,
+        "fraud_caught": 0,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 0,
+        "fraud_caught": 0,
+        "genuine_held": 0
+      },
+      "blocks": 308,
+      "flagged_accounts": 6825
+    },
+    {
+      "step": 623,
+      "approved": {
+        "holds": 0,
+        "fraud_caught": 0,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 0,
+        "fraud_caught": 0,
+        "genuine_held": 0
+      },
+      "blocks": 309,
+      "flagged_accounts": 6831
+    },
+    {
+      "step": 624,
+      "approved": {
+        "holds": 6,
+        "fraud_caught": 6,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 6,
+        "fraud_caught": 6,
+        "genuine_held": 0
+      },
+      "blocks": 310,
+      "flagged_accounts": 6841
+    },
+    {
+      "step": 625,
+      "approved": {
+        "holds": 20,
+        "fraud_caught": 20,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 20,
+        "fraud_caught": 20,
+        "genuine_held": 0
+      },
+      "blocks": 311,
+      "flagged_accounts": 6865
+    },
+    {
+      "step": 626,
+      "approved": {
+        "holds": 5,
+        "fraud_caught": 5,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 5,
+        "fraud_caught": 5,
+        "genuine_held": 0
+      },
+      "blocks": 312,
+      "flagged_accounts": 6871
+    },
+    {
+      "step": 627,
+      "approved": {
+        "holds": 4,
+        "fraud_caught": 4,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 4,
+        "fraud_caught": 4,
+        "genuine_held": 0
+      },
+      "blocks": 313,
+      "flagged_accounts": 6875
+    },
+    {
+      "step": 628,
+      "approved": {
+        "holds": 6,
+        "fraud_caught": 6,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 6,
+        "fraud_caught": 6,
+        "genuine_held": 0
+      },
+      "blocks": 314,
+      "flagged_accounts": 6880
+    },
+    {
+      "step": 629,
+      "approved": {
+        "holds": 20,
+        "fraud_caught": 20,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 20,
+        "fraud_caught": 20,
+        "genuine_held": 0
+      },
+      "blocks": 315,
+      "flagged_accounts": 6900
+    },
+    {
+      "step": 630,
+      "approved": {
+        "holds": 19,
+        "fraud_caught": 4,
+        "genuine_held": 15
+      },
+      "refined": {
+        "holds": 19,
+        "fraud_caught": 4,
+        "genuine_held": 15
+      },
+      "blocks": 316,
+      "flagged_accounts": 6904
+    },
+    {
+      "step": 631,
+      "approved": {
+        "holds": 11,
+        "fraud_caught": 11,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 11,
+        "fraud_caught": 11,
+        "genuine_held": 0
+      },
+      "blocks": 317,
+      "flagged_accounts": 6916
+    },
+    {
+      "step": 632,
+      "approved": {
+        "holds": 3,
+        "fraud_caught": 3,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 3,
+        "fraud_caught": 3,
+        "genuine_held": 0
+      },
+      "blocks": 318,
+      "flagged_accounts": 6924
+    },
+    {
+      "step": 633,
+      "approved": {
+        "holds": 2,
+        "fraud_caught": 2,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 2,
+        "fraud_caught": 2,
+        "genuine_held": 0
+      },
+      "blocks": 319,
+      "flagged_accounts": 6932
+    },
+    {
+      "step": 634,
+      "approved": {
+        "holds": 4,
+        "fraud_caught": 4,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 3,
+        "fraud_caught": 3,
+        "genuine_held": 0
+      },
+      "blocks": 320,
+      "flagged_accounts": 6941
+    },
+    {
+      "step": 635,
+      "approved": {
+        "holds": 2,
+        "fraud_caught": 2,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 2,
+        "fraud_caught": 2,
+        "genuine_held": 0
+      },
+      "blocks": 321,
+      "flagged_accounts": 6957
+    },
+    {
+      "step": 636,
+      "approved": {
+        "holds": 1,
+        "fraud_caught": 1,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 1,
+        "fraud_caught": 1,
+        "genuine_held": 0
+      },
+      "blocks": 322,
+      "flagged_accounts": 6969
+    },
+    {
+      "step": 637,
+      "approved": {
+        "holds": 19,
+        "fraud_caught": 1,
+        "genuine_held": 18
+      },
+      "refined": {
+        "holds": 2,
+        "fraud_caught": 1,
+        "genuine_held": 1
+      },
+      "blocks": 323,
+      "flagged_accounts": 6981
+    },
+    {
+      "step": 638,
+      "approved": {
+        "holds": 5,
+        "fraud_caught": 5,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 5,
+        "fraud_caught": 5,
+        "genuine_held": 0
+      },
+      "blocks": 324,
+      "flagged_accounts": 6995
+    },
+    {
+      "step": 639,
+      "approved": {
+        "holds": 0,
+        "fraud_caught": 0,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 0,
+        "fraud_caught": 0,
+        "genuine_held": 0
+      },
+      "blocks": 325,
+      "flagged_accounts": 7009
+    },
+    {
+      "step": 640,
+      "approved": {
+        "holds": 11,
+        "fraud_caught": 2,
+        "genuine_held": 9
+      },
+      "refined": {
+        "holds": 2,
+        "fraud_caught": 2,
+        "genuine_held": 0
+      },
+      "blocks": 326,
+      "flagged_accounts": 7023
+    },
+    {
+      "step": 641,
+      "approved": {
+        "holds": 3,
+        "fraud_caught": 3,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 3,
+        "fraud_caught": 3,
+        "genuine_held": 0
+      },
+      "blocks": 327,
+      "flagged_accounts": 7033
+    },
+    {
+      "step": 642,
+      "approved": {
+        "holds": 8,
+        "fraud_caught": 0,
+        "genuine_held": 8
+      },
+      "refined": {
+        "holds": 1,
+        "fraud_caught": 0,
+        "genuine_held": 1
+      },
+      "blocks": 328,
+      "flagged_accounts": 7041
+    },
+    {
+      "step": 643,
+      "approved": {
+        "holds": 3,
+        "fraud_caught": 3,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 3,
+        "fraud_caught": 3,
+        "genuine_held": 0
+      },
+      "blocks": 329,
+      "flagged_accounts": 7055
+    },
+    {
+      "step": 644,
+      "approved": {
+        "holds": 10,
+        "fraud_caught": 2,
+        "genuine_held": 8
+      },
+      "refined": {
+        "holds": 2,
+        "fraud_caught": 2,
+        "genuine_held": 0
+      },
+      "blocks": 330,
+      "flagged_accounts": 7065
+    },
+    {
+      "step": 645,
+      "approved": {
+        "holds": 5,
+        "fraud_caught": 5,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 5,
+        "fraud_caught": 5,
+        "genuine_held": 0
+      },
+      "blocks": 331,
+      "flagged_accounts": 7075
+    },
+    {
+      "step": 646,
+      "approved": {
+        "holds": 13,
+        "fraud_caught": 13,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 13,
+        "fraud_caught": 13,
+        "genuine_held": 0
+      },
+      "blocks": 332,
+      "flagged_accounts": 7093
+    },
+    {
+      "step": 647,
+      "approved": {
+        "holds": 6,
+        "fraud_caught": 6,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 6,
+        "fraud_caught": 6,
+        "genuine_held": 0
+      },
+      "blocks": 333,
+      "flagged_accounts": 7103
+    },
+    {
+      "step": 648,
+      "approved": {
+        "holds": 7,
+        "fraud_caught": 7,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 7,
+        "fraud_caught": 7,
+        "genuine_held": 0
+      },
+      "blocks": 334,
+      "flagged_accounts": 7117
+    },
+    {
+      "step": 649,
+      "approved": {
+        "holds": 10,
+        "fraud_caught": 6,
+        "genuine_held": 4
+      },
+      "refined": {
+        "holds": 9,
+        "fraud_caught": 6,
+        "genuine_held": 3
+      },
+      "blocks": 335,
+      "flagged_accounts": 7127
+    },
+    {
+      "step": 650,
+      "approved": {
+        "holds": 14,
+        "fraud_caught": 14,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 14,
+        "fraud_caught": 14,
+        "genuine_held": 0
+      },
+      "blocks": 336,
+      "flagged_accounts": 7142
+    },
+    {
+      "step": 651,
+      "approved": {
+        "holds": 8,
+        "fraud_caught": 8,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 8,
+        "fraud_caught": 8,
+        "genuine_held": 0
+      },
+      "blocks": 337,
+      "flagged_accounts": 7152
+    },
+    {
+      "step": 652,
+      "approved": {
+        "holds": 12,
+        "fraud_caught": 12,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 12,
+        "fraud_caught": 12,
+        "genuine_held": 0
+      },
+      "blocks": 338,
+      "flagged_accounts": 7166
+    },
+    {
+      "step": 653,
+      "approved": {
+        "holds": 8,
+        "fraud_caught": 8,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 8,
+        "fraud_caught": 8,
+        "genuine_held": 0
+      },
+      "blocks": 339,
+      "flagged_accounts": 7174
+    },
+    {
+      "step": 654,
+      "approved": {
+        "holds": 7,
+        "fraud_caught": 7,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 7,
+        "fraud_caught": 7,
+        "genuine_held": 0
+      },
+      "blocks": 340,
+      "flagged_accounts": 7182
+    },
+    {
+      "step": 655,
+      "approved": {
+        "holds": 2,
+        "fraud_caught": 2,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 2,
+        "fraud_caught": 2,
+        "genuine_held": 0
+      },
+      "blocks": 341,
+      "flagged_accounts": 7186
+    },
+    {
+      "step": 656,
+      "approved": {
+        "holds": 37,
+        "fraud_caught": 7,
+        "genuine_held": 30
+      },
+      "refined": {
+        "holds": 31,
+        "fraud_caught": 7,
+        "genuine_held": 24
+      },
+      "blocks": 342,
+      "flagged_accounts": 7202
+    },
+    {
+      "step": 657,
+      "approved": {
+        "holds": 3,
+        "fraud_caught": 3,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 3,
+        "fraud_caught": 3,
+        "genuine_held": 0
+      },
+      "blocks": 343,
+      "flagged_accounts": 7212
+    },
+    {
+      "step": 658,
+      "approved": {
+        "holds": 5,
+        "fraud_caught": 5,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 5,
+        "fraud_caught": 5,
+        "genuine_held": 0
+      },
+      "blocks": 344,
+      "flagged_accounts": 7226
+    },
+    {
+      "step": 659,
+      "approved": {
+        "holds": 18,
+        "fraud_caught": 3,
+        "genuine_held": 15
+      },
+      "refined": {
+        "holds": 12,
+        "fraud_caught": 3,
+        "genuine_held": 9
+      },
+      "blocks": 345,
+      "flagged_accounts": 7236
+    },
+    {
+      "step": 660,
+      "approved": {
+        "holds": 0,
+        "fraud_caught": 0,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 0,
+        "fraud_caught": 0,
+        "genuine_held": 0
+      },
+      "blocks": 346,
+      "flagged_accounts": 7248
+    },
+    {
+      "step": 661,
+      "approved": {
+        "holds": 25,
+        "fraud_caught": 5,
+        "genuine_held": 20
+      },
+      "refined": {
+        "holds": 7,
+        "fraud_caught": 5,
+        "genuine_held": 2
+      },
+      "blocks": 347,
+      "flagged_accounts": 7256
+    },
+    {
+      "step": 662,
+      "approved": {
+        "holds": 1,
+        "fraud_caught": 1,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 1,
+        "fraud_caught": 1,
+        "genuine_held": 0
+      },
+      "blocks": 348,
+      "flagged_accounts": 7258
+    },
+    {
+      "step": 663,
+      "approved": {
+        "holds": 0,
+        "fraud_caught": 0,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 0,
+        "fraud_caught": 0,
+        "genuine_held": 0
+      },
+      "blocks": 349,
+      "flagged_accounts": 7268
+    },
+    {
+      "step": 664,
+      "approved": {
+        "holds": 5,
+        "fraud_caught": 3,
+        "genuine_held": 2
+      },
+      "refined": {
+        "holds": 4,
+        "fraud_caught": 3,
+        "genuine_held": 1
+      },
+      "blocks": 350,
+      "flagged_accounts": 7288
+    },
+    {
+      "step": 665,
+      "approved": {
+        "holds": 1,
+        "fraud_caught": 1,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 1,
+        "fraud_caught": 1,
+        "genuine_held": 0
+      },
+      "blocks": 351,
+      "flagged_accounts": 7298
+    },
+    {
+      "step": 666,
+      "approved": {
+        "holds": 0,
+        "fraud_caught": 0,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 0,
+        "fraud_caught": 0,
+        "genuine_held": 0
+      },
+      "blocks": 352,
+      "flagged_accounts": 7304
+    },
+    {
+      "step": 667,
+      "approved": {
+        "holds": 5,
+        "fraud_caught": 0,
+        "genuine_held": 5
+      },
+      "refined": {
+        "holds": 0,
+        "fraud_caught": 0,
+        "genuine_held": 0
+      },
+      "blocks": 353,
+      "flagged_accounts": 7310
+    },
+    {
+      "step": 668,
+      "approved": {
+        "holds": 5,
+        "fraud_caught": 5,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 5,
+        "fraud_caught": 5,
+        "genuine_held": 0
+      },
+      "blocks": 354,
+      "flagged_accounts": 7318
+    },
+    {
+      "step": 669,
+      "approved": {
+        "holds": 2,
+        "fraud_caught": 2,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 2,
+        "fraud_caught": 2,
+        "genuine_held": 0
+      },
+      "blocks": 355,
+      "flagged_accounts": 7326
+    },
+    {
+      "step": 670,
+      "approved": {
+        "holds": 19,
+        "fraud_caught": 10,
+        "genuine_held": 9
+      },
+      "refined": {
+        "holds": 11,
+        "fraud_caught": 10,
+        "genuine_held": 1
+      },
+      "blocks": 356,
+      "flagged_accounts": 7338
+    },
+    {
+      "step": 671,
+      "approved": {
+        "holds": 9,
+        "fraud_caught": 9,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 9,
+        "fraud_caught": 9,
+        "genuine_held": 0
+      },
+      "blocks": 357,
+      "flagged_accounts": 7355
+    },
+    {
+      "step": 672,
+      "approved": {
+        "holds": 4,
+        "fraud_caught": 2,
+        "genuine_held": 2
+      },
+      "refined": {
+        "holds": 4,
+        "fraud_caught": 2,
+        "genuine_held": 2
+      },
+      "blocks": 358,
+      "flagged_accounts": 7363
+    },
+    {
+      "step": 673,
+      "approved": {
+        "holds": 13,
+        "fraud_caught": 8,
+        "genuine_held": 5
+      },
+      "refined": {
+        "holds": 13,
+        "fraud_caught": 8,
+        "genuine_held": 5
+      },
+      "blocks": 359,
+      "flagged_accounts": 7375
+    },
+    {
+      "step": 674,
+      "approved": {
+        "holds": 13,
+        "fraud_caught": 13,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 13,
+        "fraud_caught": 13,
+        "genuine_held": 0
+      },
+      "blocks": 360,
+      "flagged_accounts": 7389
+    },
+    {
+      "step": 675,
+      "approved": {
+        "holds": 13,
+        "fraud_caught": 10,
+        "genuine_held": 3
+      },
+      "refined": {
+        "holds": 13,
+        "fraud_caught": 10,
+        "genuine_held": 3
+      },
+      "blocks": 361,
+      "flagged_accounts": 7399
+    },
+    {
+      "step": 676,
+      "approved": {
+        "holds": 8,
+        "fraud_caught": 8,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 8,
+        "fraud_caught": 8,
+        "genuine_held": 0
+      },
+      "blocks": 362,
+      "flagged_accounts": 7407
+    },
+    {
+      "step": 677,
+      "approved": {
+        "holds": 8,
+        "fraud_caught": 8,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 8,
+        "fraud_caught": 8,
+        "genuine_held": 0
+      },
+      "blocks": 363,
+      "flagged_accounts": 7415
+    },
+    {
+      "step": 678,
+      "approved": {
+        "holds": 6,
+        "fraud_caught": 6,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 6,
+        "fraud_caught": 6,
+        "genuine_held": 0
+      },
+      "blocks": 364,
+      "flagged_accounts": 7421
+    },
+    {
+      "step": 679,
+      "approved": {
+        "holds": 5,
+        "fraud_caught": 3,
+        "genuine_held": 2
+      },
+      "refined": {
+        "holds": 5,
+        "fraud_caught": 3,
+        "genuine_held": 2
+      },
+      "blocks": 365,
+      "flagged_accounts": 7427
+    },
+    {
+      "step": 680,
+      "approved": {
+        "holds": 10,
+        "fraud_caught": 10,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 10,
+        "fraud_caught": 10,
+        "genuine_held": 0
+      },
+      "blocks": 366,
+      "flagged_accounts": 7449
+    },
+    {
+      "step": 681,
+      "approved": {
+        "holds": 24,
+        "fraud_caught": 2,
+        "genuine_held": 22
+      },
+      "refined": {
+        "holds": 6,
+        "fraud_caught": 2,
+        "genuine_held": 4
+      },
+      "blocks": 367,
+      "flagged_accounts": 7453
+    },
+    {
+      "step": 682,
+      "approved": {
+        "holds": 1,
+        "fraud_caught": 1,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 1,
+        "fraud_caught": 1,
+        "genuine_held": 0
+      },
+      "blocks": 368,
+      "flagged_accounts": 7459
+    },
+    {
+      "step": 683,
+      "approved": {
+        "holds": 18,
+        "fraud_caught": 2,
+        "genuine_held": 16
+      },
+      "refined": {
+        "holds": 2,
+        "fraud_caught": 2,
+        "genuine_held": 0
+      },
+      "blocks": 369,
+      "flagged_accounts": 7467
+    },
+    {
+      "step": 684,
+      "approved": {
+        "holds": 61,
+        "fraud_caught": 2,
+        "genuine_held": 59
+      },
+      "refined": {
+        "holds": 41,
+        "fraud_caught": 2,
+        "genuine_held": 39
+      },
+      "blocks": 370,
+      "flagged_accounts": 7475
+    },
+    {
+      "step": 685,
+      "approved": {
+        "holds": 7,
+        "fraud_caught": 7,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 7,
+        "fraud_caught": 7,
+        "genuine_held": 0
+      },
+      "blocks": 371,
+      "flagged_accounts": 7489
+    },
+    {
+      "step": 686,
+      "approved": {
+        "holds": 44,
+        "fraud_caught": 4,
+        "genuine_held": 40
+      },
+      "refined": {
+        "holds": 3,
+        "fraud_caught": 3,
+        "genuine_held": 0
+      },
+      "blocks": 372,
+      "flagged_accounts": 7504
+    },
+    {
+      "step": 687,
+      "approved": {
+        "holds": 44,
+        "fraud_caught": 1,
+        "genuine_held": 43
+      },
+      "refined": {
+        "holds": 1,
+        "fraud_caught": 1,
+        "genuine_held": 0
+      },
+      "blocks": 373,
+      "flagged_accounts": 7512
+    },
+    {
+      "step": 688,
+      "approved": {
+        "holds": 29,
+        "fraud_caught": 3,
+        "genuine_held": 26
+      },
+      "refined": {
+        "holds": 3,
+        "fraud_caught": 3,
+        "genuine_held": 0
+      },
+      "blocks": 374,
+      "flagged_accounts": 7520
+    },
+    {
+      "step": 689,
+      "approved": {
+        "holds": 3,
+        "fraud_caught": 3,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 3,
+        "fraud_caught": 3,
+        "genuine_held": 0
+      },
+      "blocks": 375,
+      "flagged_accounts": 7534
+    },
+    {
+      "step": 690,
+      "approved": {
+        "holds": 27,
+        "fraud_caught": 4,
+        "genuine_held": 23
+      },
+      "refined": {
+        "holds": 4,
+        "fraud_caught": 4,
+        "genuine_held": 0
+      },
+      "blocks": 376,
+      "flagged_accounts": 7546
+    },
+    {
+      "step": 691,
+      "approved": {
+        "holds": 17,
+        "fraud_caught": 1,
+        "genuine_held": 16
+      },
+      "refined": {
+        "holds": 1,
+        "fraud_caught": 1,
+        "genuine_held": 0
+      },
+      "blocks": 377,
+      "flagged_accounts": 7558
+    },
+    {
+      "step": 692,
+      "approved": {
+        "holds": 38,
+        "fraud_caught": 7,
+        "genuine_held": 31
+      },
+      "refined": {
+        "holds": 8,
+        "fraud_caught": 7,
+        "genuine_held": 1
+      },
+      "blocks": 378,
+      "flagged_accounts": 7578
+    },
+    {
+      "step": 693,
+      "approved": {
+        "holds": 1,
+        "fraud_caught": 1,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 1,
+        "fraud_caught": 1,
+        "genuine_held": 0
+      },
+      "blocks": 379,
+      "flagged_accounts": 7582
+    },
+    {
+      "step": 694,
+      "approved": {
+        "holds": 24,
+        "fraud_caught": 7,
+        "genuine_held": 17
+      },
+      "refined": {
+        "holds": 10,
+        "fraud_caught": 7,
+        "genuine_held": 3
+      },
+      "blocks": 380,
+      "flagged_accounts": 7606
+    },
+    {
+      "step": 695,
+      "approved": {
+        "holds": 15,
+        "fraud_caught": 3,
+        "genuine_held": 12
+      },
+      "refined": {
+        "holds": 5,
+        "fraud_caught": 3,
+        "genuine_held": 2
+      },
+      "blocks": 381,
+      "flagged_accounts": 7616
+    },
+    {
+      "step": 696,
+      "approved": {
+        "holds": 2,
+        "fraud_caught": 2,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 2,
+        "fraud_caught": 2,
+        "genuine_held": 0
+      },
+      "blocks": 382,
+      "flagged_accounts": 7622
+    },
+    {
+      "step": 697,
+      "approved": {
+        "holds": 9,
+        "fraud_caught": 9,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 9,
+        "fraud_caught": 9,
+        "genuine_held": 0
+      },
+      "blocks": 383,
+      "flagged_accounts": 7634
+    },
+    {
+      "step": 698,
+      "approved": {
+        "holds": 17,
+        "fraud_caught": 15,
+        "genuine_held": 2
+      },
+      "refined": {
+        "holds": 16,
+        "fraud_caught": 15,
+        "genuine_held": 1
+      },
+      "blocks": 384,
+      "flagged_accounts": 7650
+    },
+    {
+      "step": 699,
+      "approved": {
+        "holds": 13,
+        "fraud_caught": 11,
+        "genuine_held": 2
+      },
+      "refined": {
+        "holds": 13,
+        "fraud_caught": 11,
+        "genuine_held": 2
+      },
+      "blocks": 385,
+      "flagged_accounts": 7666
+    },
+    {
+      "step": 700,
+      "approved": {
+        "holds": 5,
+        "fraud_caught": 5,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 5,
+        "fraud_caught": 5,
+        "genuine_held": 0
+      },
+      "blocks": 386,
+      "flagged_accounts": 7672
+    },
+    {
+      "step": 701,
+      "approved": {
+        "holds": 17,
+        "fraud_caught": 17,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 17,
+        "fraud_caught": 17,
+        "genuine_held": 0
+      },
+      "blocks": 387,
+      "flagged_accounts": 7690
+    },
+    {
+      "step": 702,
+      "approved": {
+        "holds": 12,
+        "fraud_caught": 12,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 12,
+        "fraud_caught": 12,
+        "genuine_held": 0
+      },
+      "blocks": 388,
+      "flagged_accounts": 7703
+    },
+    {
+      "step": 703,
+      "approved": {
+        "holds": 5,
+        "fraud_caught": 5,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 5,
+        "fraud_caught": 5,
+        "genuine_held": 0
+      },
+      "blocks": 389,
+      "flagged_accounts": 7711
+    },
+    {
+      "step": 704,
+      "approved": {
+        "holds": 8,
+        "fraud_caught": 8,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 8,
+        "fraud_caught": 8,
+        "genuine_held": 0
+      },
+      "blocks": 390,
+      "flagged_accounts": 7727
+    },
+    {
+      "step": 705,
+      "approved": {
+        "holds": 12,
+        "fraud_caught": 3,
+        "genuine_held": 9
+      },
+      "refined": {
+        "holds": 3,
+        "fraud_caught": 3,
+        "genuine_held": 0
+      },
+      "blocks": 391,
+      "flagged_accounts": 7737
+    },
+    {
+      "step": 706,
+      "approved": {
+        "holds": 0,
+        "fraud_caught": 0,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 0,
+        "fraud_caught": 0,
+        "genuine_held": 0
+      },
+      "blocks": 392,
+      "flagged_accounts": 7741
+    },
+    {
+      "step": 707,
+      "approved": {
+        "holds": 3,
+        "fraud_caught": 2,
+        "genuine_held": 1
+      },
+      "refined": {
+        "holds": 2,
+        "fraud_caught": 2,
+        "genuine_held": 0
+      },
+      "blocks": 393,
+      "flagged_accounts": 7751
+    },
+    {
+      "step": 708,
+      "approved": {
+        "holds": 2,
+        "fraud_caught": 2,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 2,
+        "fraud_caught": 2,
+        "genuine_held": 0
+      },
+      "blocks": 394,
+      "flagged_accounts": 7755
+    },
+    {
+      "step": 709,
+      "approved": {
+        "holds": 10,
+        "fraud_caught": 0,
+        "genuine_held": 10
+      },
+      "refined": {
+        "holds": 0,
+        "fraud_caught": 0,
+        "genuine_held": 0
+      },
+      "blocks": 395,
+      "flagged_accounts": 7763
+    },
+    {
+      "step": 710,
+      "approved": {
+        "holds": 21,
+        "fraud_caught": 9,
+        "genuine_held": 12
+      },
+      "refined": {
+        "holds": 10,
+        "fraud_caught": 9,
+        "genuine_held": 1
+      },
+      "blocks": 396,
+      "flagged_accounts": 7777
+    },
+    {
+      "step": 711,
+      "approved": {
+        "holds": 2,
+        "fraud_caught": 2,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 2,
+        "fraud_caught": 2,
+        "genuine_held": 0
+      },
+      "blocks": 397,
+      "flagged_accounts": 7785
+    },
+    {
+      "step": 712,
+      "approved": {
+        "holds": 0,
+        "fraud_caught": 0,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 0,
+        "fraud_caught": 0,
+        "genuine_held": 0
+      },
+      "blocks": 398,
+      "flagged_accounts": 7797
+    },
+    {
+      "step": 713,
+      "approved": {
+        "holds": 2,
+        "fraud_caught": 2,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 2,
+        "fraud_caught": 2,
+        "genuine_held": 0
+      },
+      "blocks": 399,
+      "flagged_accounts": 7805
+    },
+    {
+      "step": 714,
+      "approved": {
+        "holds": 7,
+        "fraud_caught": 2,
+        "genuine_held": 5
+      },
+      "refined": {
+        "holds": 2,
+        "fraud_caught": 2,
+        "genuine_held": 0
+      },
+      "blocks": 400,
+      "flagged_accounts": 7819
+    },
+    {
+      "step": 715,
+      "approved": {
+        "holds": 9,
+        "fraud_caught": 3,
+        "genuine_held": 6
+      },
+      "refined": {
+        "holds": 3,
+        "fraud_caught": 3,
+        "genuine_held": 0
+      },
+      "blocks": 401,
+      "flagged_accounts": 7829
+    },
+    {
+      "step": 716,
+      "approved": {
+        "holds": 6,
+        "fraud_caught": 5,
+        "genuine_held": 1
+      },
+      "refined": {
+        "holds": 5,
+        "fraud_caught": 5,
+        "genuine_held": 0
+      },
+      "blocks": 402,
+      "flagged_accounts": 7837
+    },
+    {
+      "step": 717,
+      "approved": {
+        "holds": 9,
+        "fraud_caught": 5,
+        "genuine_held": 4
+      },
+      "refined": {
+        "holds": 6,
+        "fraud_caught": 5,
+        "genuine_held": 1
+      },
+      "blocks": 403,
+      "flagged_accounts": 7849
+    },
+    {
+      "step": 718,
+      "approved": {
+        "holds": 11,
+        "fraud_caught": 6,
+        "genuine_held": 5
+      },
+      "refined": {
+        "holds": 9,
+        "fraud_caught": 6,
+        "genuine_held": 3
+      },
+      "blocks": 404,
+      "flagged_accounts": 7865
+    },
+    {
+      "step": 719,
+      "approved": {
+        "holds": 4,
+        "fraud_caught": 4,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 4,
+        "fraud_caught": 4,
+        "genuine_held": 0
+      },
+      "blocks": 405,
+      "flagged_accounts": 7879
+    },
+    {
+      "step": 720,
+      "approved": {
+        "holds": 2,
+        "fraud_caught": 2,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 1,
+        "fraud_caught": 1,
+        "genuine_held": 0
+      },
+      "blocks": 406,
+      "flagged_accounts": 7888
+    },
+    {
+      "step": 721,
+      "approved": {
+        "holds": 1,
+        "fraud_caught": 1,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 1,
+        "fraud_caught": 1,
+        "genuine_held": 0
+      },
+      "blocks": 407,
+      "flagged_accounts": 7892
+    },
+    {
+      "step": 722,
+      "approved": {
+        "holds": 9,
+        "fraud_caught": 9,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 9,
+        "fraud_caught": 9,
+        "genuine_held": 0
+      },
+      "blocks": 408,
+      "flagged_accounts": 7902
+    },
+    {
+      "step": 723,
+      "approved": {
+        "holds": 13,
+        "fraud_caught": 13,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 13,
+        "fraud_caught": 13,
+        "genuine_held": 0
+      },
+      "blocks": 409,
+      "flagged_accounts": 7916
+    },
+    {
+      "step": 724,
+      "approved": {
+        "holds": 11,
+        "fraud_caught": 11,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 11,
+        "fraud_caught": 11,
+        "genuine_held": 0
+      },
+      "blocks": 410,
+      "flagged_accounts": 7929
+    },
+    {
+      "step": 725,
+      "approved": {
+        "holds": 4,
+        "fraud_caught": 4,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 4,
+        "fraud_caught": 4,
+        "genuine_held": 0
+      },
+      "blocks": 411,
+      "flagged_accounts": 7933
+    },
+    {
+      "step": 726,
+      "approved": {
+        "holds": 20,
+        "fraud_caught": 20,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 20,
+        "fraud_caught": 20,
+        "genuine_held": 0
+      },
+      "blocks": 412,
+      "flagged_accounts": 7955
+    },
+    {
+      "step": 727,
+      "approved": {
+        "holds": 9,
+        "fraud_caught": 9,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 9,
+        "fraud_caught": 9,
+        "genuine_held": 0
+      },
+      "blocks": 413,
+      "flagged_accounts": 7967
+    },
+    {
+      "step": 728,
+      "approved": {
+        "holds": 6,
+        "fraud_caught": 6,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 6,
+        "fraud_caught": 6,
+        "genuine_held": 0
+      },
+      "blocks": 414,
+      "flagged_accounts": 7977
+    },
+    {
+      "step": 729,
+      "approved": {
+        "holds": 1,
+        "fraud_caught": 1,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 1,
+        "fraud_caught": 1,
+        "genuine_held": 0
+      },
+      "blocks": 415,
+      "flagged_accounts": 7981
+    },
+    {
+      "step": 730,
+      "approved": {
+        "holds": 16,
+        "fraud_caught": 16,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 15,
+        "fraud_caught": 15,
+        "genuine_held": 0
+      },
+      "blocks": 416,
+      "flagged_accounts": 8006
+    },
+    {
+      "step": 731,
+      "approved": {
+        "holds": 0,
+        "fraud_caught": 0,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 0,
+        "fraud_caught": 0,
+        "genuine_held": 0
+      },
+      "blocks": 417,
+      "flagged_accounts": 8022
+    },
+    {
+      "step": 732,
+      "approved": {
+        "holds": 0,
+        "fraud_caught": 0,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 0,
+        "fraud_caught": 0,
+        "genuine_held": 0
+      },
+      "blocks": 418,
+      "flagged_accounts": 8032
+    },
+    {
+      "step": 733,
+      "approved": {
+        "holds": 2,
+        "fraud_caught": 2,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 2,
+        "fraud_caught": 2,
+        "genuine_held": 0
+      },
+      "blocks": 419,
+      "flagged_accounts": 8042
+    },
+    {
+      "step": 734,
+      "approved": {
+        "holds": 4,
+        "fraud_caught": 4,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 4,
+        "fraud_caught": 4,
+        "genuine_held": 0
+      },
+      "blocks": 420,
+      "flagged_accounts": 8050
+    },
+    {
+      "step": 735,
+      "approved": {
+        "holds": 0,
+        "fraud_caught": 0,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 0,
+        "fraud_caught": 0,
+        "genuine_held": 0
+      },
+      "blocks": 421,
+      "flagged_accounts": 8062
+    },
+    {
+      "step": 736,
+      "approved": {
+        "holds": 6,
+        "fraud_caught": 6,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 5,
+        "fraud_caught": 5,
+        "genuine_held": 0
+      },
+      "blocks": 422,
+      "flagged_accounts": 8075
+    },
+    {
+      "step": 737,
+      "approved": {
+        "holds": 3,
+        "fraud_caught": 3,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 3,
+        "fraud_caught": 3,
+        "genuine_held": 0
+      },
+      "blocks": 423,
+      "flagged_accounts": 8085
+    },
+    {
+      "step": 738,
+      "approved": {
+        "holds": 1,
+        "fraud_caught": 1,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 1,
+        "fraud_caught": 1,
+        "genuine_held": 0
+      },
+      "blocks": 424,
+      "flagged_accounts": 8095
+    },
+    {
+      "step": 739,
+      "approved": {
+        "holds": 2,
+        "fraud_caught": 2,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 2,
+        "fraud_caught": 2,
+        "genuine_held": 0
+      },
+      "blocks": 425,
+      "flagged_accounts": 8105
+    },
+    {
+      "step": 740,
+      "approved": {
+        "holds": 2,
+        "fraud_caught": 2,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 2,
+        "fraud_caught": 2,
+        "genuine_held": 0
+      },
+      "blocks": 426,
+      "flagged_accounts": 8111
+    },
+    {
+      "step": 741,
+      "approved": {
+        "holds": 9,
+        "fraud_caught": 9,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 9,
+        "fraud_caught": 9,
+        "genuine_held": 0
+      },
+      "blocks": 427,
+      "flagged_accounts": 8132
+    },
+    {
+      "step": 742,
+      "approved": {
+        "holds": 4,
+        "fraud_caught": 4,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 4,
+        "fraud_caught": 4,
+        "genuine_held": 0
+      },
+      "blocks": 428,
+      "flagged_accounts": 8146
+    },
+    {
+      "step": 743,
+      "approved": {
+        "holds": 3,
+        "fraud_caught": 3,
+        "genuine_held": 0
+      },
+      "refined": {
+        "holds": 3,
+        "fraud_caught": 3,
+        "genuine_held": 0
+      },
+      "blocks": 429,
+      "flagged_accounts": 8154
+    }
+  ],
+  "registry": {
+    "seed_blocks": 9,
+    "seed_flagged_accounts": 3619,
+    "final_blocks": 429,
+    "final_flagged_accounts": 8154,
+    "chain_valid": true,
+    "chain_message": "Chain is valid",
+    "replay_matches": true
+  },
+  "tamper_test": {
+    "tampered_block": 1,
+    "removed_account_hash_prefix": "e65dfc9652a36e7f",
+    "before": {
+      "valid": true,
+      "message": "Chain is valid"
+    },
+    "after_tampering": {
+      "valid": false,
+      "message": "Block 1: contents were changed (hash mismatch)"
+    },
+    "after_restoring": {
+      "valid": true,
+      "message": "Chain is valid"
+    }
+  },
+  "correction_demo": {
+    "account_hash_prefix": "e65dfc9652a36e7f",
+    "risk_score": 0.1,
+    "before": {
+      "in_registry": true,
+      "decision": [
+        "HOLD",
+        "receiver_in_registry"
+      ]
+    },
+    "after": {
+      "in_registry": false,
+      "decision": [
+        "RELEASE",
+        "passed_checks"
+      ],
+      "chain_valid": true,
+      "replay_matches": true
+    },
+    "audit_trail": [
+      {
+        "block": 1,
+        "validator": "Wallet_B",
+        "type": "FLAGGED_ACCOUNT",
+        "detail": "confirmed_fraud_training_period"
+      },
+      {
+        "block": 429,
+        "validator": "Wallet_B",
+        "type": "DELISTED",
+        "detail": "review_cleared_customer"
+      }
+    ],
+    "edit_delisted_record": {
+      "valid": false,
+      "message": "Block 429: contents were changed (hash mismatch)"
+    }
+  }
+}

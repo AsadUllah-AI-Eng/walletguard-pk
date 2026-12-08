@@ -1,0 +1,233 @@
+{
+  "threshold": 0.8,
+  "tiers": [
+    {
+      "feature_set": "main_without_receiver_history",
+      "features": [
+        "is_transfer",
+        "log_amount",
+        "hour_of_day"
+      ],
+      "model": "logistic_regression",
+      "threshold": 0.8,
+      "accuracy": 0.9515296865855998,
+      "precision": 0.03330498112806337,
+      "recall": 0.2749615975422427,
+      "f1": 0.05941345219184902,
+      "roc_auc": 0.7915244162796333,
+      "pr_auc": 0.044820815965218544,
+      "confusion_matrix": {
+        "tn": 777575,
+        "fp": 36369,
+        "fn": 3304,
+        "tp": 1253
+      },
+      "transfers_flagged": 37622,
+      "fraud_caught": 1253,
+      "genuine_held": 36369
+    },
+    {
+      "feature_set": "main_without_receiver_history",
+      "features": [
+        "is_transfer",
+        "log_amount",
+        "hour_of_day"
+      ],
+      "model": "random_forest",
+      "threshold": 0.8,
+      "accuracy": 0.9942858958022043,
+      "precision": 0.48337950138504154,
+      "recall": 0.3829273644941848,
+      "f1": 0.42732949675523446,
+      "roc_auc": 0.8008359508545512,
+      "pr_auc": 0.34296760700219403,
+      "confusion_matrix": {
+        "tn": 812079,
+        "fp": 1865,
+        "fn": 2812,
+        "tp": 1745
+      },
+      "transfers_flagged": 3610,
+      "fraud_caught": 1745,
+      "genuine_held": 1865
+    },
+    {
+      "feature_set": "main",
+      "features": [
+        "is_transfer",
+        "log_amount",
+        "hour_of_day",
+        "log_receiver_history"
+      ],
+      "model": "logistic_regression",
+      "threshold": 0.8,
+      "accuracy": 0.9728870215186054,
+      "precision": 0.09296957946729446,
+      "recall": 0.44195742813254335,
+      "f1": 0.1536231884057971,
+      "roc_auc": 0.8448255410229543,
+      "pr_auc": 0.16088793955654768,
+      "confusion_matrix": {
+        "tn": 794295,
+        "fp": 19649,
+        "fn": 2543,
+        "tp": 2014
+      },
+      "transfers_flagged": 21663,
+      "fraud_caught": 2014,
+      "genuine_held": 19649
+    },
+    {
+      "feature_set": "main",
+      "features": [
+        "is_transfer",
+        "log_amount",
+        "hour_of_day",
+        "log_receiver_history"
+      ],
+      "model": "random_forest",
+      "threshold": 0.8,
+      "accuracy": 0.9945840017299917,
+      "precision": 0.5153541357107478,
+      "recall": 0.45666008338819397,
+      "f1": 0.4842350203606748,
+      "roc_auc": 0.8920120000135621,
+      "pr_auc": 0.45288278956599737,
+      "confusion_matrix": {
+        "tn": 811987,
+        "fp": 1957,
+        "fn": 2476,
+        "tp": 2081
+      },
+      "transfers_flagged": 4038,
+      "fraud_caught": 2081,
+      "genuine_held": 1957
+    },
+    {
+      "feature_set": "sender_balance",
+      "features": [
+        "is_transfer",
+        "log_amount",
+        "hour_of_day",
+        "log_receiver_history",
+        "log_old_balance",
+        "amount_to_balance",
+        "drains_account",
+        "zero_old_balance"
+      ],
+      "model": "logistic_regression",
+      "threshold": 0.8,
+      "accuracy": 0.9800537812415623,
+      "precision": 0.20383512003623735,
+      "recall": 0.8887425938117183,
+      "f1": 0.3316138540899042,
+      "roc_auc": 0.9915047080602996,
+      "pr_auc": 0.48130919933956035,
+      "confusion_matrix": {
+        "tn": 798125,
+        "fp": 15819,
+        "fn": 507,
+        "tp": 4050
+      },
+      "transfers_flagged": 19869,
+      "fraud_caught": 4050,
+      "genuine_held": 15819
+    },
+    {
+      "feature_set": "sender_balance",
+      "features": [
+        "is_transfer",
+        "log_amount",
+        "hour_of_day",
+        "log_receiver_history",
+        "log_old_balance",
+        "amount_to_balance",
+        "drains_account",
+        "zero_old_balance"
+      ],
+      "model": "random_forest",
+      "threshold": 0.8,
+      "accuracy": 0.9999828955615204,
+      "precision": 1.0,
+      "recall": 0.9969278033794163,
+      "f1": 0.9984615384615385,
+      "roc_auc": 0.9999999751964255,
+      "pr_auc": 0.9999956555286661,
+      "confusion_matrix": {
+        "tn": 813944,
+        "fp": 0,
+        "fn": 14,
+        "tp": 4543
+      },
+      "transfers_flagged": 4543,
+      "fraud_caught": 4543,
+      "genuine_held": 0
+    },
+    {
+      "feature_set": "leaky",
+      "features": [
+        "is_transfer",
+        "log_amount",
+        "hour_of_day",
+        "log_receiver_history",
+        "log_old_balance",
+        "amount_to_balance",
+        "drains_account",
+        "zero_old_balance",
+        "newbalanceOrig",
+        "oldbalanceDest",
+        "newbalanceDest"
+      ],
+      "model": "logistic_regression",
+      "threshold": 0.8,
+      "accuracy": 0.9828283655120763,
+      "precision": 0.23391976692066338,
+      "recall": 0.9161729207812157,
+      "f1": 0.3726846686007588,
+      "roc_auc": 0.9941201043936726,
+      "pr_auc": 0.5056267743932391,
+      "confusion_matrix": {
+        "tn": 800271,
+        "fp": 13673,
+        "fn": 382,
+        "tp": 4175
+      },
+      "transfers_flagged": 17848,
+      "fraud_caught": 4175,
+      "genuine_held": 13673
+    },
+    {
+      "feature_set": "leaky",
+      "features": [
+        "is_transfer",
+        "log_amount",
+        "hour_of_day",
+        "log_receiver_history",
+        "log_old_balance",
+        "amount_to_balance",
+        "drains_account",
+        "zero_old_balance",
+        "newbalanceOrig",
+        "oldbalanceDest",
+        "newbalanceDest"
+      ],
+      "model": "random_forest",
+      "threshold": 0.8,
+      "accuracy": 0.9999975565087886,
+      "precision": 1.0,
+      "recall": 0.9995611147684881,
+      "f1": 0.9997805092186128,
+      "roc_auc": 1.0000000000000002,
+      "pr_auc": 1.0,
+      "confusion_matrix": {
+        "tn": 813944,
+        "fp": 0,
+        "fn": 2,
+        "tp": 4555
+      },
+      "transfers_flagged": 4555,
+      "fraud_caught": 4555,
+      "genuine_held": 0
+    }
+  ]
+}
