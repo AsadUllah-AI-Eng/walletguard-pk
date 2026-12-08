@@ -1,0 +1,1600 @@
+{
+  "components": {
+    "schemas": {
+      "AccountEvent": {
+        "properties": {
+          "block_index": {
+            "title": "Block Index",
+            "type": "integer"
+          },
+          "record": {
+            "additionalProperties": true,
+            "title": "Record",
+            "type": "object"
+          },
+          "timestamp": {
+            "title": "Timestamp",
+            "type": "string"
+          },
+          "validator": {
+            "title": "Validator",
+            "type": "string"
+          }
+        },
+        "required": [
+          "block_index",
+          "validator",
+          "timestamp",
+          "record"
+        ],
+        "title": "AccountEvent",
+        "type": "object"
+      },
+      "AccountTrail": {
+        "properties": {
+          "account_hash": {
+            "title": "Account Hash",
+            "type": "string"
+          },
+          "history": {
+            "items": {
+              "$ref": "#/components/schemas/AccountEvent"
+            },
+            "title": "History",
+            "type": "array"
+          },
+          "in_registry": {
+            "title": "In Registry",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "account_hash",
+          "in_registry",
+          "history"
+        ],
+        "title": "AccountTrail",
+        "type": "object"
+      },
+      "BlockOut": {
+        "properties": {
+          "hash": {
+            "title": "Hash",
+            "type": "string"
+          },
+          "index": {
+            "title": "Index",
+            "type": "integer"
+          },
+          "previous_hash": {
+            "title": "Previous Hash",
+            "type": "string"
+          },
+          "record_count": {
+            "title": "Record Count",
+            "type": "integer"
+          },
+          "records": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Records",
+            "type": "array"
+          },
+          "timestamp": {
+            "title": "Timestamp",
+            "type": "string"
+          },
+          "validator": {
+            "title": "Validator",
+            "type": "string"
+          }
+        },
+        "required": [
+          "index",
+          "timestamp",
+          "validator",
+          "previous_hash",
+          "hash",
+          "records",
+          "record_count"
+        ],
+        "title": "BlockOut",
+        "type": "object"
+      },
+      "BlockWriteResponse": {
+        "properties": {
+          "account_hash": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Account Hash"
+          },
+          "block": {
+            "$ref": "#/components/schemas/BlockOut"
+          },
+          "in_registry": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "In Registry"
+          }
+        },
+        "required": [
+          "block"
+        ],
+        "title": "BlockWriteResponse",
+        "type": "object"
+      },
+      "BlocksPage": {
+        "properties": {
+          "blocks": {
+            "items": {
+              "$ref": "#/components/schemas/BlockOut"
+            },
+            "title": "Blocks",
+            "type": "array"
+          },
+          "limit": {
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "title": "Offset",
+            "type": "integer"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "total",
+          "offset",
+          "limit",
+          "blocks"
+        ],
+        "title": "BlocksPage",
+        "type": "object"
+      },
+      "ChainSummary": {
+        "properties": {
+          "blocks": {
+            "title": "Blocks",
+            "type": "integer"
+          },
+          "broken_block_index": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Broken Block Index"
+          },
+          "flagged_accounts": {
+            "title": "Flagged Accounts",
+            "type": "integer"
+          },
+          "last_block_index": {
+            "title": "Last Block Index",
+            "type": "integer"
+          },
+          "last_hash": {
+            "title": "Last Hash",
+            "type": "string"
+          },
+          "last_timestamp": {
+            "title": "Last Timestamp",
+            "type": "string"
+          },
+          "last_validator": {
+            "title": "Last Validator",
+            "type": "string"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "valid": {
+            "title": "Valid",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "valid",
+          "message",
+          "broken_block_index",
+          "blocks",
+          "flagged_accounts",
+          "last_block_index",
+          "last_hash",
+          "last_validator",
+          "last_timestamp"
+        ],
+        "title": "ChainSummary",
+        "type": "object"
+      },
+      "DecisionOut": {
+        "properties": {
+          "decision": {
+            "enum": [
+              "HOLD",
+              "RELEASE"
+            ],
+            "title": "Decision",
+            "type": "string"
+          },
+          "reason": {
+            "enum": [
+              "high_model_risk",
+              "receiver_in_registry",
+              "passed_checks"
+            ],
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "decision",
+          "reason"
+        ],
+        "title": "DecisionOut",
+        "type": "object"
+      },
+      "DelistRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "approved_by": {
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Approved By",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          },
+          "receiver_hash": {
+            "anyOf": [
+              {
+                "pattern": "^[0-9a-f]{64}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Receiver Hash"
+          },
+          "receiver_id": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Receiver Id"
+          }
+        },
+        "required": [
+          "reason",
+          "approved_by"
+        ],
+        "title": "DelistRequest",
+        "type": "object"
+      },
+      "FeaturesOut": {
+        "properties": {
+          "hour_of_day": {
+            "title": "Hour Of Day",
+            "type": "integer"
+          },
+          "is_transfer": {
+            "title": "Is Transfer",
+            "type": "integer"
+          },
+          "log_amount": {
+            "title": "Log Amount",
+            "type": "number"
+          },
+          "log_receiver_history": {
+            "title": "Log Receiver History",
+            "type": "number"
+          }
+        },
+        "required": [
+          "is_transfer",
+          "log_amount",
+          "hour_of_day",
+          "log_receiver_history"
+        ],
+        "title": "FeaturesOut",
+        "type": "object"
+      },
+      "FlagRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "receiver_id": {
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Receiver Id",
+            "type": "string"
+          },
+          "source": {
+            "default": "manual_review",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "receiver_id"
+        ],
+        "title": "FlagRequest",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "HealthResponse": {
+        "properties": {
+          "app_version": {
+            "title": "App Version",
+            "type": "string"
+          },
+          "chain_blocks": {
+            "title": "Chain Blocks",
+            "type": "integer"
+          },
+          "chain_valid": {
+            "title": "Chain Valid",
+            "type": "boolean"
+          },
+          "flagged_accounts": {
+            "title": "Flagged Accounts",
+            "type": "integer"
+          },
+          "model_loaded": {
+            "title": "Model Loaded",
+            "type": "boolean"
+          },
+          "status": {
+            "enum": [
+              "ok",
+              "degraded"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "versions": {
+            "additionalProperties": true,
+            "title": "Versions",
+            "type": "object"
+          }
+        },
+        "required": [
+          "status",
+          "app_version",
+          "model_loaded",
+          "chain_valid",
+          "chain_blocks",
+          "flagged_accounts",
+          "versions"
+        ],
+        "title": "HealthResponse",
+        "type": "object"
+      },
+      "HoldAlertRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "amount": {
+            "exclusiveMinimum": 0.0,
+            "title": "Amount",
+            "type": "number"
+          },
+          "hour": {
+            "anyOf": [
+              {
+                "maximum": 23.0,
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Hour of day; stored in the record's `step` field",
+            "title": "Hour"
+          },
+          "reason": {
+            "enum": [
+              "high_model_risk",
+              "receiver_in_registry"
+            ],
+            "title": "Reason",
+            "type": "string"
+          },
+          "risk": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Risk",
+            "type": "number"
+          },
+          "step": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "PaySim step (hour since start)",
+            "title": "Step"
+          }
+        },
+        "required": [
+          "risk",
+          "reason",
+          "amount"
+        ],
+        "title": "HoldAlertRequest",
+        "type": "object"
+      },
+      "LiveChainState": {
+        "properties": {
+          "blocks": {
+            "title": "Blocks",
+            "type": "integer"
+          },
+          "broken_block_index": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Broken Block Index"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "valid": {
+            "title": "Valid",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "valid",
+          "message",
+          "broken_block_index",
+          "blocks"
+        ],
+        "title": "LiveChainState",
+        "type": "object"
+      },
+      "ResetRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "confirm": {
+            "const": true,
+            "description": "Must be true: every block added in the app is discarded",
+            "title": "Confirm",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "confirm"
+        ],
+        "title": "ResetRequest",
+        "type": "object"
+      },
+      "RulesLabResponse": {
+        "properties": {
+          "note": {
+            "title": "Note",
+            "type": "string"
+          },
+          "registry_min_risk": {
+            "title": "Registry Min Risk",
+            "type": "number"
+          },
+          "risk_threshold": {
+            "title": "Risk Threshold",
+            "type": "number"
+          },
+          "setups": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/SetupOutcome"
+            },
+            "title": "Setups",
+            "type": "object"
+          },
+          "test_fraud": {
+            "title": "Test Fraud",
+            "type": "integer"
+          },
+          "test_rows": {
+            "title": "Test Rows",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "risk_threshold",
+          "registry_min_risk",
+          "test_rows",
+          "test_fraud",
+          "setups",
+          "note"
+        ],
+        "title": "RulesLabResponse",
+        "type": "object"
+      },
+      "ScoreRequest": {
+        "additionalProperties": false,
+        "examples": [
+          {
+            "amount": 181.0,
+            "hour": 1,
+            "receiver_history": 0,
+            "receiver_id": "C553264065",
+            "type": "TRANSFER"
+          }
+        ],
+        "properties": {
+          "amount": {
+            "description": "Transfer amount; must be > 0 (as after notebook cleaning)",
+            "exclusiveMinimum": 0.0,
+            "title": "Amount",
+            "type": "number"
+          },
+          "hour": {
+            "description": "Hour of day, 0-23 (PaySim step % 24)",
+            "maximum": 23.0,
+            "minimum": 0.0,
+            "title": "Hour",
+            "type": "integer"
+          },
+          "receiver_history": {
+            "description": "How many transfers this receiver got before this one",
+            "maximum": 1000000000.0,
+            "minimum": 0.0,
+            "title": "Receiver History",
+            "type": "integer"
+          },
+          "receiver_id": {
+            "description": "Receiver account ID; hashed with the consortium salt, never stored",
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Receiver Id",
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "TRANSFER",
+              "CASH_OUT"
+            ],
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "amount",
+          "hour",
+          "receiver_id",
+          "receiver_history"
+        ],
+        "title": "ScoreRequest",
+        "type": "object"
+      },
+      "ScoreResponse": {
+        "properties": {
+          "approved": {
+            "$ref": "#/components/schemas/DecisionOut"
+          },
+          "explanation": {
+            "title": "Explanation",
+            "type": "string"
+          },
+          "features": {
+            "$ref": "#/components/schemas/FeaturesOut"
+          },
+          "in_registry": {
+            "title": "In Registry",
+            "type": "boolean"
+          },
+          "receiver_hash": {
+            "title": "Receiver Hash",
+            "type": "string"
+          },
+          "refined": {
+            "$ref": "#/components/schemas/DecisionOut"
+          },
+          "risk_lr": {
+            "title": "Risk Lr",
+            "type": "number"
+          },
+          "risk_rf": {
+            "title": "Risk Rf",
+            "type": "number"
+          },
+          "thresholds": {
+            "$ref": "#/components/schemas/ThresholdsOut"
+          }
+        },
+        "required": [
+          "features",
+          "risk_rf",
+          "risk_lr",
+          "receiver_hash",
+          "in_registry",
+          "thresholds",
+          "approved",
+          "refined",
+          "explanation"
+        ],
+        "title": "ScoreResponse",
+        "type": "object"
+      },
+      "SetupOutcome": {
+        "properties": {
+          "false_hold_rate": {
+            "title": "False Hold Rate",
+            "type": "number"
+          },
+          "fraud_caught": {
+            "title": "Fraud Caught",
+            "type": "integer"
+          },
+          "fraud_caught_pct": {
+            "title": "Fraud Caught Pct",
+            "type": "number"
+          },
+          "fraud_value_stopped_pct": {
+            "title": "Fraud Value Stopped Pct",
+            "type": "number"
+          },
+          "genuine_held": {
+            "title": "Genuine Held",
+            "type": "integer"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "share_of_holds_fraud": {
+            "title": "Share Of Holds Fraud",
+            "type": "number"
+          },
+          "transfers_held": {
+            "title": "Transfers Held",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "label",
+          "transfers_held",
+          "fraud_caught",
+          "fraud_caught_pct",
+          "fraud_value_stopped_pct",
+          "genuine_held",
+          "false_hold_rate",
+          "share_of_holds_fraud"
+        ],
+        "title": "SetupOutcome",
+        "type": "object"
+      },
+      "TamperDemoRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "default": "delete",
+            "enum": [
+              "delete",
+              "change"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "block_index": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Block to tamper with (copy only). Default: first block with a flagged account.",
+            "title": "Block Index"
+          }
+        },
+        "title": "TamperDemoRequest",
+        "type": "object"
+      },
+      "TamperDemoResponse": {
+        "properties": {
+          "action": {
+            "enum": [
+              "delete",
+              "change"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "after": {
+            "$ref": "#/components/schemas/ValidityOut"
+          },
+          "before": {
+            "$ref": "#/components/schemas/ValidityOut"
+          },
+          "block_index": {
+            "title": "Block Index",
+            "type": "integer"
+          },
+          "broken_block_index": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Broken Block Index"
+          },
+          "live_chain": {
+            "$ref": "#/components/schemas/LiveChainState"
+          },
+          "record_after": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Record After"
+          },
+          "record_before": {
+            "additionalProperties": true,
+            "title": "Record Before",
+            "type": "object"
+          },
+          "record_index": {
+            "title": "Record Index",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "block_index",
+          "action",
+          "record_index",
+          "record_before",
+          "record_after",
+          "before",
+          "after",
+          "broken_block_index",
+          "live_chain"
+        ],
+        "title": "TamperDemoResponse",
+        "type": "object"
+      },
+      "ThresholdsOut": {
+        "properties": {
+          "registry_min_risk": {
+            "title": "Registry Min Risk",
+            "type": "number"
+          },
+          "risk_threshold": {
+            "title": "Risk Threshold",
+            "type": "number"
+          }
+        },
+        "required": [
+          "risk_threshold",
+          "registry_min_risk"
+        ],
+        "title": "ThresholdsOut",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      },
+      "ValidationResponse": {
+        "properties": {
+          "blocks": {
+            "title": "Blocks",
+            "type": "integer"
+          },
+          "broken_block_index": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Broken Block Index"
+          },
+          "flagged_accounts": {
+            "title": "Flagged Accounts",
+            "type": "integer"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "replay_matches": {
+            "title": "Replay Matches",
+            "type": "boolean"
+          },
+          "valid": {
+            "title": "Valid",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "valid",
+          "message",
+          "broken_block_index",
+          "blocks",
+          "flagged_accounts",
+          "replay_matches"
+        ],
+        "title": "ValidationResponse",
+        "type": "object"
+      },
+      "ValidityOut": {
+        "properties": {
+          "broken_block_index": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Broken Block Index"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "valid": {
+            "title": "Valid",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "valid",
+          "message",
+          "broken_block_index"
+        ],
+        "title": "ValidityOut",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "description": "Random Forest fraud scoring, smart-contract payment holds and a shared, hash-chained fraud registry for mobile-wallet transfers (MGT16503, notebook v5). Every number comes from the trained models or the exported artifacts.",
+    "title": "WalletGuard PK API",
+    "version": "0.1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/chain/account/{receiver_id_or_hash}": {
+      "get": {
+        "description": "Audit trail of one account: every record about it, in block order.",
+        "operationId": "account_api_chain_account__receiver_id_or_hash__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "receiver_id_or_hash",
+            "required": true,
+            "schema": {
+              "title": "Receiver Id Or Hash",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountTrail"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Account",
+        "tags": [
+          "chain"
+        ]
+      }
+    },
+    "/api/chain/blocks": {
+      "get": {
+        "description": "Newest block first.",
+        "operationId": "blocks_api_chain_blocks_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BlocksPage"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Blocks",
+        "tags": [
+          "chain"
+        ]
+      }
+    },
+    "/api/chain/blocks/{index}": {
+      "get": {
+        "operationId": "block_api_chain_blocks__index__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "index",
+            "required": true,
+            "schema": {
+              "title": "Index",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BlockOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Block",
+        "tags": [
+          "chain"
+        ]
+      }
+    },
+    "/api/chain/delist": {
+      "post": {
+        "operationId": "delist_api_chain_delist_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DelistRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BlockWriteResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Delist",
+        "tags": [
+          "chain"
+        ]
+      }
+    },
+    "/api/chain/flag": {
+      "post": {
+        "operationId": "flag_api_chain_flag_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FlagRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BlockWriteResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Flag",
+        "tags": [
+          "chain"
+        ]
+      }
+    },
+    "/api/chain/hold-alert": {
+      "post": {
+        "operationId": "hold_alert_api_chain_hold_alert_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HoldAlertRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BlockWriteResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Hold Alert",
+        "tags": [
+          "chain"
+        ]
+      }
+    },
+    "/api/chain/reset": {
+      "post": {
+        "description": "Restore the notebook's end-of-simulation chain (artifacts/chain_snapshot.json.gz).",
+        "operationId": "reset_api_chain_reset_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResetRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChainSummary"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Reset",
+        "tags": [
+          "chain"
+        ]
+      }
+    },
+    "/api/chain/summary": {
+      "get": {
+        "operationId": "summary_api_chain_summary_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChainSummary"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Summary",
+        "tags": [
+          "chain"
+        ]
+      }
+    },
+    "/api/chain/tamper-demo": {
+      "post": {
+        "description": "Edit a deep copy of the chain and show the validation catch it. The live chain never changes.",
+        "operationId": "tamper_demo_api_chain_tamper_demo_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/TamperDemoRequest"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TamperDemoResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Tamper Demo",
+        "tags": [
+          "chain"
+        ]
+      }
+    },
+    "/api/chain/validate": {
+      "get": {
+        "operationId": "validate_api_chain_validate_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Validate",
+        "tags": [
+          "chain"
+        ]
+      }
+    },
+    "/api/curves": {
+      "get": {
+        "operationId": "curves_api_curves_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Curves Api Curves Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Curves",
+        "tags": [
+          "system"
+        ]
+      }
+    },
+    "/api/feature-tiers": {
+      "get": {
+        "operationId": "feature_tiers_api_feature_tiers_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Feature Tiers Api Feature Tiers Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Feature Tiers",
+        "tags": [
+          "system"
+        ]
+      }
+    },
+    "/api/health": {
+      "get": {
+        "operationId": "health_api_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Health",
+        "tags": [
+          "system"
+        ]
+      }
+    },
+    "/api/metrics": {
+      "get": {
+        "operationId": "metrics_api_metrics_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Metrics Api Metrics Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Metrics",
+        "tags": [
+          "system"
+        ]
+      }
+    },
+    "/api/overview": {
+      "get": {
+        "description": "Headline KPIs from metrics.json and simulation.json, plus the live chain's state.",
+        "operationId": "overview_api_overview_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Overview Api Overview Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Overview",
+        "tags": [
+          "system"
+        ]
+      }
+    },
+    "/api/replay": {
+      "get": {
+        "description": "The notebook's hour-by-hour simulation: holds per rule and chain growth per test hour.",
+        "operationId": "replay_api_replay_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Replay Api Replay Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Replay",
+        "tags": [
+          "system"
+        ]
+      }
+    },
+    "/api/rules/lab": {
+      "get": {
+        "operationId": "rules_lab_api_rules_lab_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "risk_threshold",
+            "required": false,
+            "schema": {
+              "default": 0.8,
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "title": "Risk Threshold",
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "registry_min_risk",
+            "required": false,
+            "schema": {
+              "default": 0.5,
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "title": "Registry Min Risk",
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RulesLabResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Rules Lab",
+        "tags": [
+          "rules"
+        ]
+      }
+    },
+    "/api/score": {
+      "post": {
+        "description": "Random Forest and Logistic Regression risk, registry lookup and the approved/refined decisions.\n\nRead-only: scoring never writes to the chain. Record a hold with POST /api/chain/hold-alert.",
+        "operationId": "score_api_score_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ScoreRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScoreResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Score",
+        "tags": [
+          "scoring"
+        ]
+      }
+    }
+  }
+}
