@@ -12,6 +12,8 @@ const buttonVariants = cva(
         default: "bg-primary text-primary-foreground shadow-sm hover:bg-primary/90",
         outline: "border border-border bg-card/60 hover:bg-accent hover:text-accent-foreground",
         ghost: "hover:bg-accent hover:text-accent-foreground",
+        destructive: "bg-hold text-white shadow-sm hover:bg-hold/90",
+        "destructive-outline": "border border-hold/40 bg-hold-soft text-hold hover:bg-hold/15",
         link: "text-info underline-offset-4 hover:underline",
       },
       size: {

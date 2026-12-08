@@ -780,6 +780,9 @@
             ],
             "title": "Broken Block Index"
           },
+          "evidence": {
+            "$ref": "#/components/schemas/TamperEvidence"
+          },
           "live_chain": {
             "$ref": "#/components/schemas/LiveChainState"
           },
@@ -814,9 +817,55 @@
           "before",
           "after",
           "broken_block_index",
+          "evidence",
           "live_chain"
         ],
         "title": "TamperDemoResponse",
+        "type": "object"
+      },
+      "TamperEvidence": {
+        "properties": {
+          "next_block_index": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Block Index"
+          },
+          "next_block_previous_hash": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The next block's link; still the stored hash",
+            "title": "Next Block Previous Hash"
+          },
+          "recomputed_hash": {
+            "description": "SHA-256 of the block's contents after the edit",
+            "title": "Recomputed Hash",
+            "type": "string"
+          },
+          "stored_hash": {
+            "description": "Hash stored in the tampered block (unchanged by the edit)",
+            "title": "Stored Hash",
+            "type": "string"
+          }
+        },
+        "required": [
+          "stored_hash",
+          "recomputed_hash",
+          "next_block_index",
+          "next_block_previous_hash"
+        ],
+        "title": "TamperEvidence",
         "type": "object"
       },
       "ThresholdsOut": {

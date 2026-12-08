@@ -11,6 +11,21 @@ export type DecisionOut = Schemas["DecisionOut"];
 export type Decision = DecisionOut["decision"];
 export type Reason = DecisionOut["reason"];
 export type SetupOutcome = Schemas["SetupOutcome"];
+export type ScoreRequest = Schemas["ScoreRequest"];
+export type ScoreResponse = Schemas["ScoreResponse"];
+export type TransferType = ScoreRequest["type"];
+export type HoldAlertRequest = Schemas["HoldAlertRequest"];
+export type FlagRequest = Schemas["FlagRequest"];
+export type DelistRequest = Schemas["DelistRequest"];
+export type BlockWriteResponse = Schemas["BlockWriteResponse"];
+export type RulesLabResponse = Schemas["RulesLabResponse"];
+export type ValidationResponse = Schemas["ValidationResponse"];
+export type TamperDemoRequest = Schemas["TamperDemoRequest"];
+export type TamperDemoResponse = Schemas["TamperDemoResponse"];
+export type ValidityOut = Schemas["ValidityOut"];
+export type TamperAction = TamperDemoResponse["action"];
+export type AccountTrail = Schemas["AccountTrail"];
+export type AccountEvent = Schemas["AccountEvent"];
 
 /*
  * GET /api/overview has no response_model in the backend, so OpenAPI only says "object".
