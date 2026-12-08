@@ -23,7 +23,7 @@ WalletGuard PK scores mobile-wallet transfers with a Random Forest model trained
 | --- | --- |
 | `ml/` | Training and export scripts (reproduce notebook v5) |
 | `backend/` | FastAPI package `walletguard` |
-| `frontend/` | React app |
+| `frontend/` | React + Vite + TypeScript app |
 | `desktop/` | pywebview shell and PyInstaller build |
 | `artifacts/` | Exported model files (small, committed) |
 | `docs/` | Project documentation |
@@ -103,3 +103,55 @@ interactive OpenAPI docs.
   server, `http://localhost:5173`.
 
 See [backend/README.md](backend/README.md) for the endpoint list.
+
+## Run the frontend
+
+The React app lives in `frontend/` (Vite + React + TypeScript strict, Tailwind CSS, shadcn/ui,
+TanStack Query, React Router, Framer Motion). Requires Node 24. Every number it shows comes from
+the backend API.
+
+```powershell
+cd frontend
+npm install          # once
+```
+
+### Development (hot reload)
+
+Run the backend on a fixed port in one terminal, and the Vite dev server in a second one. Vite
+proxies `/api` to `http://127.0.0.1:8000` (set `WALLETGUARD_API` to use another backend URL).
+
+```powershell
+# Terminal 1 (repository root)
+.\.venv\Scripts\Activate.ps1
+$env:WALLETGUARD_PORT = "8000"
+python -m walletguard
+
+# Terminal 2
+cd frontend
+npm run dev
+```
+
+Open <http://localhost:5173>.
+
+### Production (one process)
+
+```powershell
+cd frontend
+npm run build        # writes frontend/dist
+cd ..
+python -m walletguard
+```
+
+Open the URL the backend prints: it serves the built app at `/` and the API at `/api`. Fonts
+(Inter, JetBrains Mono) are bundled into `dist/`, so the app works offline.
+
+### Other scripts
+
+| Command | Purpose |
+| --- | --- |
+| `npm run lint` | ESLint (typescript-eslint strict), zero warnings allowed |
+| `npm run test` | Vitest + Testing Library |
+| `npm run gen:api` | Re-export `frontend/openapi.json` from the backend (venv active) and regenerate `src/api/schema.gen.ts` |
+
+`/api/overview` has no response model in the backend, so its type in `src/api/types.ts` is written
+by hand to match `walletguard/services/overview.py`.
