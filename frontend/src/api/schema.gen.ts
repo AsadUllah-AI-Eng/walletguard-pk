@@ -649,6 +649,7 @@ export interface components {
             block_index: number;
             /** Broken Block Index */
             broken_block_index: number | null;
+            evidence: components["schemas"]["TamperEvidence"];
             live_chain: components["schemas"]["LiveChainState"];
             /** Record After */
             record_after: {
@@ -660,6 +661,26 @@ export interface components {
             };
             /** Record Index */
             record_index: number;
+        };
+        /** TamperEvidence */
+        TamperEvidence: {
+            /** Next Block Index */
+            next_block_index: number | null;
+            /**
+             * Next Block Previous Hash
+             * @description The next block's link; still the stored hash
+             */
+            next_block_previous_hash: string | null;
+            /**
+             * Recomputed Hash
+             * @description SHA-256 of the block's contents after the edit
+             */
+            recomputed_hash: string;
+            /**
+             * Stored Hash
+             * @description Hash stored in the tampered block (unchanged by the edit)
+             */
+            stored_hash: string;
         };
         /** ThresholdsOut */
         ThresholdsOut: {

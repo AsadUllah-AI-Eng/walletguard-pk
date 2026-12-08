@@ -237,6 +237,7 @@ class ChainStore:
             target.records[k][field] = value
             changed = target.records[k]
         after = Validity.of(replica)
+        evidence = self._tamper_evidence(replica, target)
         with self._lock:
             live = {**Validity.of(self._registry).to_dict(), "blocks": len(self._registry.chain)}
         return {
@@ -248,7 +249,23 @@ class ChainStore:
             "before": before.to_dict(),
             "after": after.to_dict(),
             "broken_block_index": after.broken_block_index,
+            "evidence": evidence,
             "live_chain": live,
+        }
+
+    @staticmethod
+    def _tamper_evidence(replica: FraudRegistryChain, target: Block) -> dict[str, Any]:
+        """Why validation fails: the stored hash no longer matches the hash of the edited contents.
+
+        The next block still points at the stored hash, so hiding the edit would mean re-hashing
+        every later block, which the other consortium members would not accept.
+        """
+        following = replica.chain[target.index + 1] if target.index + 1 < len(replica.chain) else None
+        return {
+            "stored_hash": target.hash,
+            "recomputed_hash": target.compute_hash(),
+            "next_block_index": following.index if following else None,
+            "next_block_previous_hash": following.previous_hash if following else None,
         }
 
     @staticmethod

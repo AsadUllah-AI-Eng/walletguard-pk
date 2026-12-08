@@ -117,6 +117,17 @@ def test_tamper_demo_never_touches_the_live_chain(client: TestClient, settings: 
         "blocks": SNAPSHOT_BLOCKS, "flagged_accounts": SNAPSHOT_FLAGGED, "replay_matches": True}
 
 
+def test_tamper_demo_reports_stored_and_recomputed_hash(client: TestClient) -> None:
+    live_block = client.get("/api/chain/blocks/5").json()
+    demo = client.post("/api/chain/tamper-demo", json={"block_index": 5, "action": "change"}).json()
+    evidence = demo["evidence"]
+    assert evidence["stored_hash"] == live_block["hash"]
+    assert evidence["recomputed_hash"] != evidence["stored_hash"]
+    assert (evidence["next_block_index"], evidence["next_block_previous_hash"]) == (6, live_block["hash"])
+    last = client.post("/api/chain/tamper-demo", json={"block_index": SNAPSHOT_BLOCKS - 1}).json()
+    assert last["evidence"]["next_block_index"] is None and last["evidence"]["next_block_previous_hash"] is None
+
+
 def test_tamper_demo_rejects_genesis_and_unknown_blocks(client: TestClient) -> None:
     assert client.post("/api/chain/tamper-demo", json={"block_index": 0}).status_code == 422
     assert client.post("/api/chain/tamper-demo", json={"block_index": 5000}).status_code == 404

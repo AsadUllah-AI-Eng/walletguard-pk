@@ -169,6 +169,13 @@ class LiveChainState(ValidityOut):
     blocks: int
 
 
+class TamperEvidence(BaseModel):
+    stored_hash: str = Field(description="Hash stored in the tampered block (unchanged by the edit)")
+    recomputed_hash: str = Field(description="SHA-256 of the block's contents after the edit")
+    next_block_index: int | None
+    next_block_previous_hash: str | None = Field(description="The next block's link; still the stored hash")
+
+
 class TamperDemoResponse(BaseModel):
     block_index: int
     action: Literal["delete", "change"]
@@ -178,6 +185,7 @@ class TamperDemoResponse(BaseModel):
     before: ValidityOut
     after: ValidityOut
     broken_block_index: int | None
+    evidence: TamperEvidence
     live_chain: LiveChainState
 
 
