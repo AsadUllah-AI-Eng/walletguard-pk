@@ -8,18 +8,24 @@ import { AppLayout } from "@/layout/AppLayout";
 import { NAV_ITEMS } from "@/layout/nav";
 import { ThemeProvider } from "@/lib/theme";
 import { Toaster } from "@/components/Toaster";
+import { AboutPage } from "@/pages/AboutPage";
 import { ContractLabPage } from "@/pages/ContractLabPage";
 import { ExplorerPage } from "@/pages/ExplorerPage";
 import { NotFoundPage } from "@/pages/NotFoundPage";
 import { OverviewPage } from "@/pages/OverviewPage";
+import { PerformancePage } from "@/pages/PerformancePage";
 import { PlaceholderPage } from "@/pages/PlaceholderPage";
+import { ReplayPage } from "@/pages/ReplayPage";
 import { SimulatorPage } from "@/pages/SimulatorPage";
 
-// Pages that are built; the other nav items still show the placeholder.
+// Every nav item has a page; an item added to nav.ts without one falls back to the placeholder.
 const PAGES: Record<string, ReactElement> = {
   "/simulator": <SimulatorPage />,
   "/contract-lab": <ContractLabPage />,
   "/explorer": <ExplorerPage />,
+  "/replay": <ReplayPage />,
+  "/performance": <PerformancePage />,
+  "/about": <AboutPage />,
 };
 
 const queryClient = new QueryClient({

@@ -53,6 +53,7 @@ def test_health(client: TestClient, artifacts: Artifacts) -> None:
     assert health["model_loaded"] is True and health["chain_valid"] is True
     assert health["chain_blocks"] == 429 and health["flagged_accounts"] == 8_154
     assert health["versions"] == artifacts.versions and health["versions"]["scikit_learn"] == "1.9.1"
+    assert health["model_seeds"] == {"random_forest": 42, "logistic_regression": 42}
 
 
 def test_overview_reads_the_artifacts(client: TestClient, artifacts: Artifacts) -> None:
@@ -78,6 +79,13 @@ def test_replay(client: TestClient, artifacts: Artifacts) -> None:
     replay = client.get("/api/replay").json()
     assert replay["hours"] == len(replay["hourly"]) == len(artifacts.simulation["hourly"])
     assert replay["hourly"][-1]["blocks"] == 429 and replay["hourly"][-1]["flagged_accounts"] == 8_154
+    # The replay page sums the hourly counts; they must give the article's totals (CLAUDE.md section 4).
+    for rule, expected in {"approved": (10_984, 2_098, 8_886), "refined": (4_051, 2_084, 1_967)}.items():
+        sums = tuple(sum(hour[rule][key] for hour in replay["hourly"]) for key in ("holds", "fraud_caught", "genuine_held"))
+        setup = replay["setups"][rule]
+        assert sums == expected == (setup["transfers_held"], setup["fraud_caught"], setup["genuine_held"])
+    steps = [hour["step"] for hour in replay["hourly"]]
+    assert replay["hours"] == 420 and steps == list(range(324, 744))
 
 
 def test_openapi_docs(client: TestClient) -> None:
