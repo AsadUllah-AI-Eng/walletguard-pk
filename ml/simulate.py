@@ -2,8 +2,10 @@
 
 Ported from notebooks/MGT16503_Project_70202130_Code_v5.ipynb (cells 32, 34, 37 and 39).
 Reads artifacts/work/test_scores_full.parquet and artifacts/registry_seed.json (from
-ml/train_export.py) and writes artifacts/simulation.json and the compact, committed
-artifacts/test_scores.parquet (no receiver identities, only each transfer's registry status).
+ml/train_export.py) and writes artifacts/simulation.json, the compact, committed
+artifacts/test_scores.parquet (no receiver identities, only each transfer's registry status) and
+artifacts/chain_snapshot.json.gz (the full chain at the end of the simulation; the app's starting
+registry). The registry and contract code comes from the shared walletguard package.
 
 Usage:
     python ml/simulate.py [--artifacts artifacts/]
@@ -13,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import copy
+import gzip
 import json
 import sys
 import time
@@ -22,7 +25,8 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-from registry import (
+from walletguard.core.outcomes import held_masks, setup_labels, summarise
+from walletguard.core.registry import (
     REGISTRY_MIN_RISK,
     RISK_THRESHOLD,
     FraudRegistryChain,
@@ -32,12 +36,8 @@ from registry import (
 
 Json = dict[str, Any]
 
-SETUPS = {
-    "model_only": "Model only (risk > 0.8)",
-    "registry_only": "Registry only",
-    "approved": "Approved rule: risk > 0.8 OR registry",
-    "refined": "Refined rule: risk > 0.8 OR (registry AND risk > 0.5)",
-}
+SETUPS = setup_labels()
+CHAIN_SNAPSHOT = "chain_snapshot.json.gz"
 
 
 def seed_registry(seed: Json) -> FraudRegistryChain:
@@ -85,29 +85,6 @@ def run_hourly(registry: FraudRegistryChain, test: pd.DataFrame) -> tuple[np.nda
         chain_by_hour.append({"step": int(step), "blocks": len(registry.chain),
                               "flagged_accounts": len(registry.flagged)})
     return in_registry, chain_by_hour
-
-
-def held_masks(risk: np.ndarray, in_registry: np.ndarray) -> dict[str, np.ndarray]:
-    held_model = risk > RISK_THRESHOLD
-    return {
-        "model_only": held_model,
-        "registry_only": in_registry,
-        "approved": held_model | in_registry,
-        "refined": held_model | (in_registry & (risk > REGISTRY_MIN_RISK)),
-    }
-
-
-def summarise(held: np.ndarray, y: np.ndarray, amt: np.ndarray) -> Json:
-    """Cell 34 summarise(): benefit (fraud stopped) vs customer cost (genuine held)."""
-    return {
-        "transfers_held": int(held.sum()),
-        "fraud_caught": int((held & y).sum()),
-        "fraud_caught_pct": float((held & y).sum() / y.sum()),
-        "fraud_value_stopped_pct": float(amt[held & y].sum() / amt[y].sum()),
-        "genuine_held": int((held & ~y).sum()),
-        "false_hold_rate": float((held & ~y).sum() / (~y).sum()),
-        "share_of_holds_fraud": float((held & y).sum() / max(held.sum(), 1)),
-    }
 
 
 def hourly_series(
@@ -165,6 +142,16 @@ def check_compact_decisions(full: pd.DataFrame, compact: pd.DataFrame) -> None:
         for thr in (REGISTRY_MIN_RISK, RISK_THRESHOLD):
             if not (np.array_equal(exact > thr, stored > thr) and np.array_equal(exact >= thr, stored >= thr)):
                 sys.exit(f"Stored {col} ({stored.dtype}) changes decisions at {thr}; widen its dtype.")
+
+
+def write_chain_snapshot(registry: FraudRegistryChain, path: Path) -> None:
+    """The whole chain, every field included; it holds only salted account hashes, never raw IDs.
+
+    mtime=0 keeps the gzip header free of the write time, so the only run-to-run difference is the
+    block timestamps themselves.
+    """
+    payload = json.dumps(registry.to_dict(), separators=(",", ":")).encode("utf-8")
+    path.write_bytes(gzip.compress(payload, compresslevel=9, mtime=0))
 
 
 def tamper_test(registry: FraudRegistryChain) -> Json:
@@ -232,6 +219,9 @@ def main() -> None:
     seed_blocks, seed_flagged = len(registry.chain), len(registry.flagged)
 
     in_registry, chain_by_hour = run_hourly(registry, test)
+    # Snapshot straight after the simulation, before the tamper and correction demos touch anything.
+    snapshot_out = args.artifacts / CHAIN_SNAPSHOT
+    write_chain_snapshot(registry, snapshot_out)
     risk = test["risk_rf"].to_numpy()
     y = test["is_fraud"].to_numpy().astype(bool)
     amt = test["amount"].to_numpy()
@@ -277,6 +267,7 @@ def main() -> None:
     print(f"Tamper test: {t['after_tampering']['message']} -> restored: {t['after_restoring']['message']}")
     print(f"Wrote {out} ({out.stat().st_size / 1024:.0f} KB)")
     print(f"Wrote {scores_out} ({scores_out.stat().st_size / 1_048_576:.2f} MB)")
+    print(f"Wrote {snapshot_out} ({snapshot_out.stat().st_size / 1_048_576:.2f} MB)")
     print(f"Run time: {time.time() - t_start:.0f} s")
 
 

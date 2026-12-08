@@ -39,7 +39,8 @@ from sklearn.metrics import (
 from sklearn.pipeline import Pipeline, make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-from registry import hash_account
+from walletguard.core.features import MAIN
+from walletguard.core.registry import hash_account
 
 SEED = 42
 GENUINE_SAMPLE_FRAC = 0.30
@@ -57,7 +58,6 @@ DTYPES = {
     "isFraud": "int8", "isFlaggedFraud": "int8",
 }
 
-MAIN = ["is_transfer", "log_amount", "hour_of_day", "log_receiver_history"]
 SENDER = MAIN + ["log_old_balance", "amount_to_balance", "drains_account", "zero_old_balance"]
 LEAKY = SENDER + ["newbalanceOrig", "oldbalanceDest", "newbalanceDest"]
 TARGET = "isFraud"

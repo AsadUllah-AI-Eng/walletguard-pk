@@ -270,6 +270,19 @@ If a value is not available yet, show that it is unavailable.
 
 ---
 
+## 8. Backend (`backend/walletguard`)
+
+- **Scores must be fully deterministic: the same input always gives exactly the same risk score.**
+  After loading `rf_model.joblib`, the backend sets the forest's `n_jobs` to `1` for prediction
+  (`services/artifacts.py`, `load_forest_for_scoring`). With `n_jobs=-1`, `predict_proba` adds the
+  trees' probabilities in thread-finish order, so repeated calls can differ in the last bit.
+  This changes prediction only: the training settings in section 1 (`n_jobs=-1` when fitting)
+  stay as they are, and the fitted trees are untouched. Tests compare scores with exact equality.
+- The registry, contract, `MAIN` feature list and outcome summaries have one implementation in
+  `walletguard.core`, shared with `ml/`. Never copy them.
+
+---
+
 ## Repository layout
 
 | Folder | Purpose |
