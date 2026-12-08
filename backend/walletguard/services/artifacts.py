@@ -22,6 +22,19 @@ class ArtifactsMissingError(RuntimeError):
     pass
 
 
+def load_forest_for_scoring(path: Path) -> Any:
+    """Load the Random Forest and make its predictions bit-for-bit repeatable.
+
+    Training used n_jobs=-1 (CLAUDE.md section 1, unchanged). With several threads, predict_proba
+    adds the trees' probabilities in whatever order the threads finish, so the same transfer can
+    score differently in the last bit. n_jobs=1 adds them in a fixed order. This only affects
+    prediction; the fitted trees are untouched.
+    """
+    forest = joblib.load(path)
+    forest.set_params(n_jobs=1)
+    return forest
+
+
 @dataclass(frozen=True)
 class ScoreTable:
     """The columns the rules lab needs, as numpy arrays (test period, notebook row order)."""
@@ -66,7 +79,7 @@ class Artifacts:
             )
         docs = {name: json.loads((artifacts_dir / name).read_text(encoding="utf-8")) for name in JSON_ARTIFACTS}
         return cls(
-            rf_model=joblib.load(artifacts_dir / "rf_model.joblib"),
+            rf_model=load_forest_for_scoring(artifacts_dir / "rf_model.joblib"),
             lr_model=joblib.load(artifacts_dir / "lr_model.joblib"),
             metrics=docs["metrics.json"],
             curves=docs["curves.json"],

@@ -39,11 +39,22 @@ def test_score_matches_models_and_contract(
     assert_consistent(body)
     features = build_main_features(transfer["type"], transfer["amount"], transfer["hour"],
                                    transfer["receiver_history"])
-    # The forest predicts with n_jobs=-1, so tree averages can differ in the last bit between calls.
-    assert body["risk_rf"] == pytest.approx(artifacts.rf_model.predict_proba(features.to_frame())[0, 1], rel=1e-12)
-    assert body["risk_lr"] == pytest.approx(artifacts.lr_model.predict_proba(features.to_frame())[0, 1], rel=1e-12)
+    assert body["risk_rf"] == float(artifacts.rf_model.predict_proba(features.to_frame())[0, 1])
+    assert body["risk_lr"] == float(artifacts.lr_model.predict_proba(features.to_frame())[0, 1])
     assert body["receiver_hash"] == hash_account(transfer["receiver_id"])
     assert body["in_registry"] is False
+
+
+def test_forest_predicts_single_threaded(artifacts: Artifacts) -> None:
+    # Multi-threaded prediction sums trees in thread order and can change the last bit.
+    assert artifacts.rf_model.n_jobs == 1
+
+
+@pytest.mark.parametrize("transfer", TRANSFERS)
+def test_same_transfer_always_scores_identically(client: TestClient, transfer: dict[str, Any]) -> None:
+    responses = [client.post("/api/score", json=transfer).json() for _ in range(20)]
+    assert len({(r["risk_rf"], r["risk_lr"]) for r in responses}) == 1
+    assert all(r == responses[0] for r in responses)
 
 
 def test_flagged_receiver_is_seen_by_score(client: TestClient) -> None:
