@@ -1,0 +1,25 @@
+# Packaging for the `walletguard` package in backend/, so ml/ scripts and the API import ONE copy of
+# the registry and contract code. Install with `pip install -r requirements.txt` (it contains `-e .`).
+# Runtime dependencies are pinned in requirements.txt, not here, to keep a single source of versions.
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "walletguard-pk"
+version = "0.1.0"
+description = "WalletGuard PK: Random Forest fraud scoring, smart-contract holds and a shared fraud registry"
+requires-python = ">=3.12"
+
+[tool.setuptools.packages.find]
+where = ["backend"]
+include = ["walletguard*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Lets the tests import walletguard and the ml/ scripts even before `pip install -e .`.
+pythonpath = ["backend", "ml"]
+filterwarnings = [
+    # Starlette's TestClient prefers httpx2; httpx is pinned in requirements.txt and works.
+    "ignore:Using `httpx` with `starlette.testclient` is deprecated:starlette.exceptions.StarletteDeprecationWarning",
+]
