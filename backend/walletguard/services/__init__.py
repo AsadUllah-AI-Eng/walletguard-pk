@@ -5,9 +5,12 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from walletguard.config import Settings
+from walletguard.core.contract import DEFAULT_CONTRACT
+from walletguard.core.features import build_main_features
 from walletguard.services.artifacts import Artifacts
 from walletguard.services.chain_store import ChainStore
 from walletguard.services.rules_lab import RulesLab
+from walletguard.services.scoring import model_risk
 
 
 @dataclass(frozen=True)
@@ -27,3 +30,15 @@ class Services:
             chain=ChainStore(settings.chain_path, settings.snapshot_path),
             rules_lab=RulesLab(loaded.test_scores),
         )
+
+    def warm_up(self) -> None:
+        """Do the slow first-time work at start-up instead of on the user's first click.
+
+        The first predict_proba of each model and the first rules-lab scan (~820k rows) are several
+        times slower than later calls. The scores computed here are thrown away; the rules-lab
+        result at the research thresholds stays in its cache, which is what the Lab opens with.
+        """
+        features = build_main_features("TRANSFER", 1.0, 0, 0)
+        model_risk(self.artifacts.rf_model, features)
+        model_risk(self.artifacts.lr_model, features)
+        self.rules_lab.run(DEFAULT_CONTRACT)
