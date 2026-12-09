@@ -7,9 +7,12 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "walletguard-pk"
-version = "0.1.0"
+dynamic = ["version"]
 description = "WalletGuard PK: Random Forest fraud scoring, smart-contract holds and a shared fraud registry"
 requires-python = ">=3.12"
+
+[tool.setuptools.dynamic]
+version = { attr = "walletguard.__version__" }
 
 [tool.setuptools.packages.find]
 where = ["backend"]

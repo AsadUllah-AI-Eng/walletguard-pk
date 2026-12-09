@@ -7,6 +7,27 @@ WalletGuard PK scores mobile-wallet transfers with a Random Forest model trained
 
 **Status: work in progress**
 
+## Download for Windows
+
+1. Open the [Releases page](https://github.com/AsadUllah-AI-Eng/walletguard-pk/releases) and download
+   `WalletGuardPK-windows-<version>.zip` from the latest release.
+2. Unzip it anywhere (for example to `Documents`). Keep the files together in the `WalletGuardPK` folder.
+3. Run `WalletGuardPK\WalletGuardPK.exe`. The app opens in its own window: no browser, no terminal,
+   no installer, no admin rights.
+
+Windows 10 or 11, 64-bit. The first start takes a few seconds while the models load.
+
+- **"Windows protected your PC" (SmartScreen).** The app is not code-signed, so Windows warns about
+  it the first time. Click **More info**, then **Run anyway**. Each release's notes list the zip's
+  SHA-256 checksum, which you can compare with `Get-FileHash .\WalletGuardPK-windows-<version>.zip`.
+- **Microsoft Edge WebView2 Runtime.** The window uses WebView2, which Windows 11 and up-to-date
+  Windows 10 already include. If it is missing, the app says so and opens the
+  [download page](https://developer.microsoft.com/microsoft-edge/webview2/): install the
+  *Evergreen* runtime and start the app again.
+- **Your data.** The live registry chain is kept in `%APPDATA%\WalletGuardPK\chain.json` and
+  survives updates. Logs are in `%APPDATA%\WalletGuardPK\logs\app.log`. Only one copy of the app
+  runs at a time; starting it again brings the open window to the front.
+
 ## Tech stack
 
 - **Python 3.14** — model training, export and backend
@@ -155,3 +176,38 @@ Open the URL the backend prints: it serves the built app at `/` and the API at `
 
 `/api/overview` has no response model in the backend, so its type in `src/api/types.ts` is written
 by hand to match `walletguard/services/overview.py`.
+
+## Build it yourself (Windows desktop app)
+
+Requires Windows 10/11 (64-bit), **Python 3.14** and **Node 24**. The PaySim CSV is **not** needed:
+the build packages the exported files already committed in `artifacts/` and never retrains the model.
+
+```powershell
+git clone https://github.com/AsadUllah-AI-Eng/walletguard-pk.git
+cd walletguard-pk
+powershell -ExecutionPolicy Bypass -File scripts\build_windows.ps1
+```
+
+The script builds the frontend (`npm ci`, `npm run build`), installs `requirements.txt` and
+`desktop\requirements-desktop.txt` (pinned pywebview and PyInstaller) into `.venv`, runs `pytest`,
+packages the app with PyInstaller (`desktop\walletguard.spec`) and zips it. It stops at the first
+error. Output:
+
+- `dist\WalletGuardPK\WalletGuardPK.exe`: the app (one-folder build; keep `_internal\` next to it)
+- `dist\WalletGuardPK-windows-<version>.zip`: the same folder, zipped for release
+
+If `.venv` does not exist yet, pass the interpreter to create it with, e.g. `-Python py` or
+`-Python C:\Path\To\python.exe` (it must be 3.14).
+
+To run the desktop shell from source instead, after `npm run build` in `frontend/`:
+
+```powershell
+pip install -r requirements.txt -r desktop\requirements-desktop.txt
+python desktop\main.py
+```
+
+The version comes from `backend/walletguard/__init__.py`. To publish a release, bump it, merge to
+`main` and push a matching tag (`git tag v1.0.0; git push origin v1.0.0`). The
+[Release workflow](.github/workflows/release.yml) builds on `windows-latest` and attaches the zip
+to a new GitHub Release. [CI](.github/workflows/ci.yml) runs pytest and the frontend's lint,
+tests and build on every pull request and push to `main`.
