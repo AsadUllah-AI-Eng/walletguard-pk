@@ -26,7 +26,7 @@ export function AccuracyCallout({ metrics }: { metrics: MetricsResponse }) {
         {rf && lr && (
           <p>
             At {MAIN_THRESHOLD} the two models&apos; accuracies are close ({formatPercent(rf.accuracy, 2)} and{" "}
-            {formatPercent(lr.accuracy, 2)}), yet the Logistic Regression holds {formatCount(lr.genuine_held)} genuine customers
+            {formatPercent(lr.accuracy, 2)}), yet the Logistic Regression holds {formatCount(lr.genuine_held)} genuine transfers
             against the forest&apos;s {formatCount(rf.genuine_held)}. Precision, recall, F1 and PR-AUC show that difference;
             accuracy hides it.
           </p>

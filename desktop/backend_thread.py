@@ -72,6 +72,7 @@ class BackendServer:
 
         started = time.perf_counter()
         app = create_app(self._settings)
+        app.state.services.warm_up()
         log.info("Models and artifacts loaded in %.1f s", time.perf_counter() - started)
         if self._stop_requested.is_set():
             return

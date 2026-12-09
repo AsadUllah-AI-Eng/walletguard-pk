@@ -32,7 +32,7 @@ import { RULE_COLOR, RULE_NAME, RULES, type ReplayTimeline, type RuleTotals } fr
 const METRICS: readonly { key: keyof RuleTotals; title: string }[] = [
   { key: "held", title: "Transfers held" },
   { key: "fraudCaught", title: "Fraud caught" },
-  { key: "genuineHeld", title: "Genuine customers held" },
+  { key: "genuineHeld", title: "Genuine transfers held" },
 ];
 
 type Point = { step: number } & Record<ReplayRuleKey, number>;

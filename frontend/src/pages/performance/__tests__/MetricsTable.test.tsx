@@ -71,7 +71,7 @@ describe("AccuracyCallout", () => {
     // Releasing everything: 1 - 4,557 / 818,501.
     expect(within(note).getByText("99.44%")).toBeInTheDocument();
     expect(note).toHaveTextContent("catch none of the 4,557 fraud transfers");
-    expect(note).toHaveTextContent("holds 19,649 genuine customers against the forest's 1,957");
+    expect(note).toHaveTextContent("holds 19,649 genuine transfers against the forest's 1,957");
   });
 });
 

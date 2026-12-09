@@ -31,6 +31,7 @@ def main() -> None:
         app = create_app(settings)
     except ArtifactsMissingError as exc:
         sys.exit(str(exc))
+    app.state.services.warm_up()
     port = pick_port()
     url = f"http://{HOST}:{port}"
     print(f"WalletGuard PK API: {url}  (docs: {url}/api/docs)", flush=True)

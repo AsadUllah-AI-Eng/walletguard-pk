@@ -77,10 +77,10 @@ export function ReplaySummary({ final, replay }: { final: ReplayFrame; replay: R
         <p>
           Holding every registry match (approved rule) catches{" "}
           <strong>{plural(extraFraudCaught, "extra fraud transfer")}</strong> compared with the refined rule, but holds{" "}
-          <strong>{plural(extraGenuineHeld, "extra genuine customer")}</strong>
+          <strong>{plural(extraGenuineHeld, "extra genuine transfer")}</strong>
           {extraFraudCaught > 0 && (
             <>
-              : about <strong>{formatCount(extraGenuineHeld / extraFraudCaught)}</strong> genuine customers held for each extra
+              : about <strong>{formatCount(extraGenuineHeld / extraFraudCaught)}</strong> genuine transfers held for each extra
               fraud caught
             </>
           )}

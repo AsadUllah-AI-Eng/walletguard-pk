@@ -180,3 +180,12 @@ def test_unreadable_chain_file_is_moved_aside(settings: Settings, artifacts) -> 
     with TestClient(create_app(settings, artifacts)) as client:
         assert client.get("/api/chain/summary").json()["blocks"] == SNAPSHOT_BLOCKS
     assert len(list(settings.data_dir.glob("chain.unreadable-*.json"))) == 1
+
+
+def test_tamper_demo_edits_only_a_copy_of_the_block(client: TestClient) -> None:
+    for action in ("delete", "change"):
+        before = client.get("/api/chain/blocks/1").json()
+        demo = client.post("/api/chain/tamper-demo", json={"block_index": 1, "action": action}).json()
+        assert demo["after"]["valid"] is False
+        # The live block keeps every record and its exact contents.
+        assert client.get("/api/chain/blocks/1").json() == before

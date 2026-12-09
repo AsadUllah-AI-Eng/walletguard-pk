@@ -129,3 +129,16 @@ def test_data_dir_override(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> N
     if sys.platform == "win32":
         assert default_data_dir() == tmp_path / "roaming" / "WalletGuardPK"
     assert Settings.from_env().data_dir == default_data_dir()
+
+
+def test_warm_up_caches_research_lab_and_leaves_chain_alone(settings: Settings, artifacts: Artifacts) -> None:
+    app = create_app(settings, artifacts)
+    services = app.state.services
+    chain_before = settings.chain_path.read_bytes()
+    services.warm_up()
+    assert settings.chain_path.read_bytes() == chain_before
+    # The Lab's first request at the research thresholds is now a cache hit.
+    assert services.rules_lab._cached.cache_info().currsize == 1
+    with TestClient(app) as client:
+        client.get("/api/rules/lab")
+    assert services.rules_lab._cached.cache_info().hits == 1

@@ -11,8 +11,8 @@ import { RULE_COLOR, RULE_NAME, RULES, type ReplayFrame } from "./replayData";
 
 function ruleDefinition(rule: ReplayRuleKey, replay: ReplayResponse): string {
   return rule === "approved"
-    ? `HOLD if risk > ${replay.risk_threshold} or the receiver is in the registry`
-    : `HOLD if risk > ${replay.risk_threshold} or (registry and risk > ${replay.registry_min_risk})`;
+    ? `HOLD if risk > ${replay.risk_threshold} OR receiver in registry`
+    : `HOLD if risk > ${replay.risk_threshold} OR (registry AND risk > ${replay.registry_min_risk})`;
 }
 
 interface CounterProps {
@@ -58,7 +58,7 @@ export function RuleColumns({ frame, replay }: { frame: ReplayFrame; replay: Rep
               <div>
                 <Counter label="Transfers held" value={totals.held} icon={ShieldAlert} iconClass="bg-info-soft text-info" />
                 <Counter label="Fraud caught" value={totals.fraudCaught} icon={ShieldCheck} iconClass="bg-safe-soft text-safe" />
-                <Counter label="Genuine customers held" value={totals.genuineHeld} icon={UserX} iconClass="bg-hold-soft text-hold" />
+                <Counter label="Genuine transfers held" value={totals.genuineHeld} icon={UserX} iconClass="bg-hold-soft text-hold" />
               </div>
             </Card>
           );

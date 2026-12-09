@@ -221,8 +221,10 @@ class ChainStore:
         The live chain is never touched; its validity is re-checked afterwards to prove it.
         """
         with self._lock:
-            replica = copy.deepcopy(self._registry)
-        before = Validity.of(replica)
+            replica = self._replica()
+            # The replica starts identical to the live chain, so it has the live chain's validity;
+            # re-hashing all ~430 blocks here would only repeat that check.
+            before = self._validity
         target = self._tamper_target(replica, block_index)
         if not target.records:
             raise TamperTargetError(f"Block {target.index} has no records to tamper with")
@@ -253,6 +255,18 @@ class ChainStore:
             "live_chain": live,
         }
 
+    def _replica(self) -> FraudRegistryChain:
+        """A copy of the live chain that the tamper demo may edit (caller holds the lock).
+
+        Only one block is ever edited, and _tamper_target swaps in a deep copy of that block before
+        the edit, so the other blocks can be shared with the live chain. Deep-copying all of them
+        took about as long as validating the chain twice.
+        """
+        replica = FraudRegistryChain.__new__(FraudRegistryChain)
+        replica.chain = list(self._registry.chain)
+        replica.flagged = set(self._registry.flagged)
+        return replica
+
     @staticmethod
     def _tamper_evidence(replica: FraudRegistryChain, target: Block) -> dict[str, Any]:
         """Why validation fails: the stored hash no longer matches the hash of the edited contents.
@@ -275,10 +289,16 @@ class ChainStore:
                           if any(r["type"] == "FLAGGED_ACCOUNT" for r in b.records)), None)
             if found is None:
                 raise TamperTargetError("No block with a flagged account to tamper with")
-            return found
+            return ChainStore._detach(replica, found.index)
         if block_index == 0:
             # The notebook's check starts at block 1: genesis is the agreed anchor, not re-hashed.
             raise TamperTargetError("Block 0 is the genesis block; pick a block from 1 upwards")
         if not 0 < block_index < len(replica.chain):
             raise BlockNotFoundError(f"No block {block_index}; the chain has {len(replica.chain)} blocks")
-        return replica.chain[block_index]
+        return ChainStore._detach(replica, block_index)
+
+    @staticmethod
+    def _detach(replica: FraudRegistryChain, index: int) -> Block:
+        """Replace block `index` of the replica with a deep copy, so editing it never reaches the live chain."""
+        replica.chain[index] = copy.deepcopy(replica.chain[index])
+        return replica.chain[index]

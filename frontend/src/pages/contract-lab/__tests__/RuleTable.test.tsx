@@ -5,7 +5,7 @@ import type { RulesLabResponse, SetupKey, SetupOutcome } from "@/api/types";
 
 import { RuleCallout } from "../RuleCallout";
 import { RuleTable } from "../RuleTable";
-import { compareWithModelOnly, isResearchSetting, matchesResearch, roundToStep } from "../setups";
+import { compareWithModelOnly, isResearchSetting, matchesResearch, roundToStep, ruleCondition } from "../setups";
 
 // Shaped like GET /api/rules/lab at 0.8 / 0.5; the counts are the research results (CLAUDE.md section 4).
 function outcome(label: string, held: number, caught: number, genuine: number, extra: Partial<SetupOutcome> = {}): SetupOutcome {
@@ -69,11 +69,21 @@ describe("RuleTable", () => {
 
   it("shows the backend's rule labels with the thresholds used", () => {
     render(<RuleTable lab={LAB} />);
-    expect(within(row("refined")).getByText("Refined rule: risk > 0.8 OR (registry AND risk > 0.5)")).toBeInTheDocument();
+    expect(within(row("refined")).getByText("risk > 0.8 OR (registry AND risk > 0.5)")).toBeInTheDocument();
+    expect(within(row("model_only")).getByText("risk > 0.8")).toBeInTheDocument();
+    // "Registry only" has no condition beyond its name, so the name is not repeated.
+    expect(within(row("registry_only")).getAllByText("Registry only")).toHaveLength(1);
   });
 });
 
 describe("rules-lab helpers", () => {
+  it("strips the rule name from a backend label", () => {
+    expect(ruleCondition("Approved rule: risk > 0.8 OR registry", "Approved rule")).toBe("risk > 0.8 OR registry");
+    expect(ruleCondition("Model only (risk > 0.8)", "Model only")).toBe("risk > 0.8");
+    expect(ruleCondition("Registry only", "Registry only")).toBe("");
+    expect(ruleCondition("Something else", "Model only")).toBe("Something else");
+  });
+
   it("compares each rule with the model alone", () => {
     expect(compareWithModelOnly(LAB, "approved")).toEqual({ extraFraudCaught: 17, extraGenuineHeld: 6929 });
     expect(compareWithModelOnly(LAB, "refined")).toEqual({ extraFraudCaught: 3, extraGenuineHeld: 10 });
@@ -82,9 +92,9 @@ describe("rules-lab helpers", () => {
   it("builds the callout from those differences", () => {
     render(<RuleCallout lab={LAB} />);
     expect(screen.getByText("17 more fraud transfers")).toBeInTheDocument();
-    expect(screen.getByText("6,929 more genuine customers")).toBeInTheDocument();
+    expect(screen.getByText("6,929 more genuine transfers")).toBeInTheDocument();
     expect(screen.getByText("3 more fraud transfers")).toBeInTheDocument();
-    expect(screen.getByText("10 more genuine customers")).toBeInTheDocument();
+    expect(screen.getByText("10 more genuine transfers")).toBeInTheDocument();
   });
 
   it("claims a match with the article only when every count agrees", () => {
