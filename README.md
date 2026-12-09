@@ -1,213 +1,266 @@
 # WalletGuard PK
 
-Interactive demo of the MSc research project (MGT16503, University of Lahore):
-**"Random Forest Fraud Detection with a Shared Blockchain Fraud Registry and Smart-Contract Payment Holds for Mobile-Wallet Transfers in Pakistan."**
+**Random Forest fraud scoring, a shared blockchain fraud registry and smart-contract payment holds
+for mobile-wallet transfers in Pakistan.**
 
-WalletGuard PK scores mobile-wallet transfers with a Random Forest model trained on the PaySim dataset, compares it against a Logistic Regression baseline, and feeds the risk score into a smart-contract rule that decides whether a payment is held or released. Banks and wallets share a permissioned, SHA-256 hash-chained fraud registry in which account IDs are stored only as salted hashes, so institutions can warn each other about fraudulent receivers without exposing customer identities. The app shows only numbers computed from the trained model or its exported artifacts.
+WalletGuard PK is the interactive demo of the MSc research article *"Random Forest Fraud Detection
+with a Shared Blockchain Fraud Registry and Smart-Contract Payment Holds for Mobile-Wallet Transfers
+in Pakistan"* (MGT16503, University of Lahore). It runs as a Windows desktop app, and every number
+it shows is computed by the trained models or read from the results the research pipeline exported.
 
-**Status: work in progress**
+![WalletGuard PK overview](docs/screenshots/01-overview.png)
 
-## Download for Windows
+## Features
 
-1. Open the [Releases page](https://github.com/AsadUllah-AI-Eng/walletguard-pk/releases) and download
-   `WalletGuardPK-windows-<version>.zip` from the latest release.
-2. Unzip it anywhere (for example to `Documents`). Keep the files together in the `WalletGuardPK` folder.
-3. Run `WalletGuardPK\WalletGuardPK.exe`. The app opens in its own window: no browser, no terminal,
-   no installer, no admin rights.
+- **Transfer Simulator:** score a transfer with the Random Forest (and the Logistic Regression
+  baseline), look its receiver up in the shared registry by salted hash, and see the approved and
+  refined contract rules decide HOLD or RELEASE, each with its reason and a plain-language
+  explanation.
+- **Shared fraud registry:** a permissioned SHA-256 hash chain with rotating validators. Flag a
+  receiver, record a hold alert or delist an account; every action is a new block, and nothing is
+  ever deleted.
+- **Blockchain Explorer:** browse every block, validate the whole chain, see an account's audit
+  trail, and run a tamper test on a copy of the chain to watch the hash mismatch being caught.
+- **Smart-Contract Lab:** move the hold thresholds and compare four set-ups (model only, registry
+  only, approved rule, refined rule) over all 818,501 test-period transfers.
+- **Test-Period Replay:** replay the research simulation hour by hour as holds add up and the
+  registry grows from 9 to 429 blocks.
+- **Model Performance:** metrics at two thresholds, confusion matrices, ROC and precision–recall
+  curves, feature importance, feature tiers and a fit check.
+- **About / Responsible use:** stakeholders, limitations, responsible-use notes and the exact
+  library versions and seeds behind the results.
+- Dark and light themes, keyboard accessible, works offline, one-folder Windows app with no
+  installer.
+
+| | |
+| --- | --- |
+| ![Large night-time transfer held](docs/screenshots/08-simulator-hold.png) | ![Approved rule holds, refined rule releases](docs/screenshots/10-refined-rule.png) |
+| ![Tamper test](docs/screenshots/11-tamper-test.png) | ![Smart-Contract Lab](docs/screenshots/03-contract-lab.png) |
+
+See the [user guide](docs/USER_GUIDE.md) for every page, and the
+[3-minute demo script](docs/DEMO_SCRIPT.md) for a live presentation.
+
+## Architecture
+
+### How a transfer is decided
+
+```mermaid
+flowchart LR
+    T["Transfer<br/>type, amount, hour,<br/>receiver history"] --> RF["Random Forest<br/>risk score 0-1"]
+    T --> H["Receiver ID<br/>salted SHA-256 hash"]
+    H --> REG[("Shared fraud registry<br/>permissioned hash chain")]
+    RF --> SC{"Smart contract"}
+    REG -- "receiver flagged?" --> SC
+    SC -- "risk > 0.8, or flagged<br/>(refined: flagged and risk > 0.5)" --> HOLD["HOLD for review<br/>+ reason"]
+    SC -- "otherwise" --> REL["RELEASE<br/>passed_checks"]
+    HOLD -. "confirmed fraud:<br/>FLAGGED_ACCOUNT block" .-> REG
+    HOLD -. "cleared:<br/>DELISTED block" .-> REG
+```
+
+The contract holds a payment when the Random Forest risk is above 0.8 (`high_model_risk`, checked
+first) or when the receiver is in the registry (`receiver_in_registry`). The **refined rule**, the
+article's recommendation, holds a registry match only if the risk is also above 0.5. Account IDs
+are never stored, only hashes of a consortium salt plus the ID.
+
+### How the repository fits together
+
+```mermaid
+flowchart LR
+    NB["notebooks/<br/>notebook v5<br/>(source of truth)"] -. "ported exactly" .-> ML
+    DATA[("data/<br/>PaySim CSV<br/>local only")] --> ML["ml/<br/>train_export.py<br/>simulate.py"]
+    ML --> ART[("artifacts/<br/>models, metrics,<br/>test scores,<br/>chain snapshot")]
+    CORE["backend/walletguard/core<br/>features, registry,<br/>contract, outcomes"] --> ML
+    CORE --> API["backend/<br/>FastAPI app"]
+    ART --> API
+    API -- "/api" --> FE["frontend/<br/>React + Vite + TS"]
+    FE -- "built dist/" --> API
+    API --> DESK["desktop/<br/>pywebview window<br/>+ PyInstaller exe"]
+    API --> CHAIN[("%APPDATA%<br/>live chain.json")]
+```
+
+- `ml/` reproduces the notebook and writes `artifacts/`. It shares one implementation of the
+  features, registry, contract and outcome summaries with the backend (`walletguard.core`).
+- `backend/` loads the artifacts once, scores transfers, runs the rules lab and keeps the live
+  chain in the user's app-data folder.
+- `frontend/` is the React app; it shows only what the API returns.
+- `desktop/` runs the backend in a background thread and shows the built frontend in a WebView2
+  window; PyInstaller packages it with the artifacts.
+
+## How the numbers match the research article
+
+The research article is based on `notebooks/MGT16503_Project_70202130_Code_v5.ipynb`, which is the
+source of truth for this repository.
+
+1. **Ported, not re-designed.** `ml/train_export.py` and `ml/simulate.py` follow the notebook step
+   by step: the same cleaning, the same four features (no balance columns), the same time split
+   at step 323, the same training sample and seeds (`random_state=42`), the same models and the
+   same hour-by-hour registry simulation.
+2. **scikit-learn is pinned at 1.9.1.** Other versions grow slightly different trees from the same
+   code and seed, which changes the Random Forest's numbers. `requirements.txt` pins it, and the
+   About page shows the versions recorded at export time.
+3. **Tests check the published results.** `pytest` asserts the exported artifacts and the live API
+   against the article: on 818,501 test transfers (4,557 fraud), Random Forest precision 0.5154,
+   recall 0.4567, F1 0.4842, ROC-AUC 0.8920 and PR-AUC 0.4529 at 0.8; Logistic Regression
+   precision 0.0930; approved rule 10,984 held / 2,098 fraud caught / 8,886 genuine held; refined
+   rule 4,051 / 2,084 / 1,967; registry 429 blocks and 8,154 hashed accounts. Counts must match
+   exactly and ratios to four decimal places.
+4. **No invented numbers.** The app computes or reads every figure it shows; if a value is not
+   available, it says so. Scoring is deterministic: the same input always gives exactly the same
+   risk score.
+
+CI runs the tests and the frontend checks on every pull request.
+
+## Quick start
+
+### Download the Windows app
+
+1. Download `WalletGuardPK-windows-<version>.zip` from the latest
+   [release](https://github.com/AsadUllah-AI-Eng/walletguard-pk/releases).
+2. Unzip it anywhere and run `WalletGuardPK\WalletGuardPK.exe`. No installer or admin rights.
 
 Windows 10 or 11, 64-bit. The first start takes a few seconds while the models load.
 
-- **"Windows protected your PC" (SmartScreen).** The app is not code-signed, so Windows warns about
-  it the first time. Click **More info**, then **Run anyway**. Each release's notes list the zip's
-  SHA-256 checksum, which you can compare with `Get-FileHash .\WalletGuardPK-windows-<version>.zip`.
-- **Microsoft Edge WebView2 Runtime.** The window uses WebView2, which Windows 11 and up-to-date
-  Windows 10 already include. If it is missing, the app says so and opens the
-  [download page](https://developer.microsoft.com/microsoft-edge/webview2/): install the
-  *Evergreen* runtime and start the app again.
-- **Your data.** The live registry chain is kept in `%APPDATA%\WalletGuardPK\chain.json` and
-  survives updates. Logs are in `%APPDATA%\WalletGuardPK\logs\app.log`. Only one copy of the app
-  runs at a time; starting it again brings the open window to the front.
+- **"Windows protected your PC":** the app is not code-signed. Click **More info → Run anyway**.
+  Each release lists the zip's SHA-256, which you can check with
+  `Get-FileHash .\WalletGuardPK-windows-<version>.zip`.
+- **WebView2:** Windows 11 and up-to-date Windows 10 already include the Microsoft Edge WebView2
+  Runtime. If it is missing, the app says so and opens the download page.
+- **Your data:** the live registry chain is `%APPDATA%\WalletGuardPK\chain.json` and logs are in
+  `%APPDATA%\WalletGuardPK\logs\`. Only one copy of the app runs at a time.
 
-## Tech stack
+### Run from source
 
-- **Python 3.14** — model training, export and backend
-- **scikit-learn**, pandas, NumPy, PyArrow, joblib — Random Forest and Logistic Regression
-- **FastAPI** (+ Uvicorn, Pydantic) — scoring, smart-contract and registry API
-- **React + Vite + TypeScript** — frontend
-- **Tailwind CSS**, **shadcn/ui**, **Recharts**, **Framer Motion** — UI, charts and animation
-- **pywebview** + **PyInstaller** — Windows desktop build
-- pytest + httpx — tests
-
-## Repository layout
-
-| Folder | Purpose |
-| --- | --- |
-| `ml/` | Training and export scripts (reproduce notebook v5) |
-| `backend/` | FastAPI package `walletguard` |
-| `frontend/` | React + Vite + TypeScript app |
-| `desktop/` | pywebview shell and PyInstaller build |
-| `artifacts/` | Exported model files (small, committed) |
-| `docs/` | Project documentation |
-| `data/` | PaySim CSV — local only, never committed |
-
-## Dataset
-
-The PaySim dataset is **not included** in this repository. Download it from Kaggle
-([ealaxi/paysim1](https://www.kaggle.com/datasets/ealaxi/paysim1)) and place the CSV in `data/`:
-
-```
-data/PS_20174392719_1491204439457_log.csv
-```
-
-`data/` is listed in `.gitignore` and must never be committed.
-
-## Setup
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-```
-
-`requirements.txt` also installs this repository's `walletguard` package (`backend/`) in editable
-mode, so `ml/` and the API share one implementation of the registry, contract and features.
-
-## Reproduce the model
-
-The scripts port `notebooks/MGT16503_Project_70202130_Code_v5.ipynb` exactly and write their output to `artifacts/`.
-
-```powershell
-# 1. Activate the virtual environment and install the pinned packages
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-
-# 2. Put the PaySim CSV in data/ (see "Dataset" above)
-
-# 3. Train both models and export models, metrics, curves, test scores and the registry seed
-python ml/train_export.py
-
-# 4. Rebuild the fraud registry and run the hour-by-hour smart-contract simulation
-python ml/simulate.py
-
-# 5. Check every exported number against the expected research results
-pytest
-```
-
-`ml/train_export.py` writes `rf_model.joblib`, `lr_model.joblib`, `metrics.json`, `curves.json`,
-`feature_tiers.json`, `registry_seed.json` and `versions.json`, plus a working file
-`artifacts/work/test_scores_full.parquet` (git-ignored) for the simulation.
-`ml/simulate.py` writes `simulation.json`, `test_scores.parquet` and `chain_snapshot.json.gz` (the
-full 429-block registry at the end of the simulation, salted hashes only): one row per test-period
-transfer with its scores and whether its receiver was in the registry at the start of that hour.
-No receiver identity is stored. scikit-learn must stay at 1.9.1: other versions grow slightly
-different trees and the tests will fail.
-
-## Run the backend
-
-```powershell
-# 1. Activate the virtual environment (pip install -r requirements.txt once, see Setup)
-.\.venv\Scripts\Activate.ps1
-
-# 2. Start the API on 127.0.0.1; it prints the URL
-python -m walletguard
-```
-
-Open the printed URL followed by `/api/docs` (for example `http://127.0.0.1:62743/api/docs`) for the
-interactive OpenAPI docs.
-
-- **Port:** a free port is picked each run; set `WALLETGUARD_PORT` to fix it.
-- **Live chain:** stored as `%APPDATA%\WalletGuardPK\chain.json` on Windows
-  (`~/Library/Application Support/WalletGuardPK` on macOS, `$XDG_DATA_HOME/WalletGuardPK` or
-  `~/.local/share/WalletGuardPK` elsewhere). Override with `WALLETGUARD_DATA_DIR`. On first run it is
-  created from `artifacts/chain_snapshot.json.gz`; `POST /api/chain/reset` restores it.
-- **Frontend:** if `frontend/dist` exists it is served at `/`. CORS is open only to the Vite dev
-  server, `http://localhost:5173`.
-
-See [backend/README.md](backend/README.md) for the endpoint list.
-
-## Run the frontend
-
-The React app lives in `frontend/` (Vite + React + TypeScript strict, Tailwind CSS, shadcn/ui,
-TanStack Query, React Router, Framer Motion). Requires Node 24. Every number it shows comes from
-the backend API.
-
-```powershell
-cd frontend
-npm install          # once
-```
-
-### Development (hot reload)
-
-Run the backend on a fixed port in one terminal, and the Vite dev server in a second one. Vite
-proxies `/api` to `http://127.0.0.1:8000` (set `WALLETGUARD_API` to use another backend URL).
-
-```powershell
-# Terminal 1 (repository root)
-.\.venv\Scripts\Activate.ps1
-$env:WALLETGUARD_PORT = "8000"
-python -m walletguard
-
-# Terminal 2
-cd frontend
-npm run dev
-```
-
-Open <http://localhost:5173>.
-
-### Production (one process)
-
-```powershell
-cd frontend
-npm run build        # writes frontend/dist
-cd ..
-python -m walletguard
-```
-
-Open the URL the backend prints: it serves the built app at `/` and the API at `/api`. Fonts
-(Inter, JetBrains Mono) are bundled into `dist/`, so the app works offline.
-
-### Other scripts
-
-| Command | Purpose |
-| --- | --- |
-| `npm run lint` | ESLint (typescript-eslint strict), zero warnings allowed |
-| `npm run test` | Vitest + Testing Library |
-| `npm run gen:api` | Re-export `frontend/openapi.json` from the backend (venv active) and regenerate `src/api/schema.gen.ts` |
-
-`/api/overview` has no response model in the backend, so its type in `src/api/types.ts` is written
-by hand to match `walletguard/services/overview.py`.
-
-## Build it yourself (Windows desktop app)
-
-Requires Windows 10/11 (64-bit), **Python 3.14** and **Node 24**. The PaySim CSV is **not** needed:
-the build packages the exported files already committed in `artifacts/` and never retrains the model.
+Requires Python 3.14 and Node 24. The PaySim CSV is **not** needed to run the app: the committed
+`artifacts/` are enough.
 
 ```powershell
 git clone https://github.com/AsadUllah-AI-Eng/walletguard-pk.git
 cd walletguard-pk
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt     # also installs the walletguard package (backend/) in editable mode
+
+cd frontend
+npm ci
+npm run build                       # writes frontend/dist
+cd ..
+
+python -m walletguard               # prints the URL; open it in a browser
+```
+
+The backend serves the app at `/` and the API at `/api` (interactive docs at `/api/docs`). It picks
+a free port; set `WALLETGUARD_PORT` to fix it and `WALLETGUARD_DATA_DIR` to keep the live chain
+somewhere other than `%APPDATA%\WalletGuardPK`. See [backend/README.md](backend/README.md) for the
+endpoints.
+
+To run the desktop window from source instead:
+`pip install -r desktop\requirements-desktop.txt`, then `python desktop\main.py`.
+
+**Frontend development (hot reload):** start the backend on a fixed port, then the Vite dev server,
+which proxies `/api` to it.
+
+```powershell
+$env:WALLETGUARD_PORT = "8000"; python -m walletguard   # terminal 1, repository root
+cd frontend; npm run dev                                 # terminal 2, then open http://localhost:5173
+```
+
+| Command | Purpose |
+| --- | --- |
+| `pytest` | Backend, artifact and research-result tests |
+| `npm run lint` | ESLint (typescript-eslint strict), zero warnings allowed |
+| `npm run test` | Vitest + Testing Library |
+| `npm run build` | Type-check and build `frontend/dist` |
+| `npm run gen:api` | Regenerate `src/api/schema.gen.ts` from the backend's OpenAPI schema (venv active) |
+
+### Build the Windows app
+
+```powershell
 powershell -ExecutionPolicy Bypass -File scripts\build_windows.ps1
 ```
 
-The script builds the frontend (`npm ci`, `npm run build`), installs `requirements.txt` and
-`desktop\requirements-desktop.txt` (pinned pywebview and PyInstaller) into `.venv`, runs `pytest`,
-packages the app with PyInstaller (`desktop\walletguard.spec`) and zips it. It stops at the first
-error. Output:
+The script builds the frontend, installs `requirements.txt` and the pinned desktop tools into
+`.venv`, runs `pytest`, packages the app with PyInstaller (`desktop\walletguard.spec`) and zips it.
+It stops at the first error and never retrains the model. Output:
 
-- `dist\WalletGuardPK\WalletGuardPK.exe`: the app (one-folder build; keep `_internal\` next to it)
-- `dist\WalletGuardPK-windows-<version>.zip`: the same folder, zipped for release
+- `dist\WalletGuardPK\WalletGuardPK.exe` (one-folder build; keep `_internal\` next to it)
+- `dist\WalletGuardPK-windows-<version>.zip`
 
-If `.venv` does not exist yet, pass the interpreter to create it with, e.g. `-Python py` or
-`-Python C:\Path\To\python.exe` (it must be 3.14).
+If `.venv` does not exist yet, pass the interpreter to create it with, e.g. `-Python py`.
 
-To run the desktop shell from source instead, after `npm run build` in `frontend/`:
+**Releases:** the version lives in `backend/walletguard/__init__.py`. Pushing a matching tag
+(`v1.0.0`) runs the [Release workflow](.github/workflows/release.yml), which builds on
+`windows-latest` and attaches the zip to a GitHub Release.
+
+### Reproduce the model from the data
+
+Only needed to regenerate `artifacts/`. Download PaySim from Kaggle
+([ealaxi/paysim1](https://www.kaggle.com/datasets/ealaxi/paysim1)) and save it as
+`data/PS_20174392719_1491204439457_log.csv` (`data/` is git-ignored; never commit it). Then:
 
 ```powershell
-pip install -r requirements.txt -r desktop\requirements-desktop.txt
-python desktop\main.py
+python ml/train_export.py   # trains both models; writes models, metrics, curves, registry seed
+python ml/simulate.py       # rebuilds the registry hour by hour; writes simulation, scores, chain snapshot
+pytest                      # checks every exported number against the research results
 ```
 
-The version comes from `backend/walletguard/__init__.py`. To publish a release, bump it, merge to
-`main` and push a matching tag (`git tag v1.0.0; git push origin v1.0.0`). The
-[Release workflow](.github/workflows/release.yml) builds on `windows-latest` and attaches the zip
-to a new GitHub Release. [CI](.github/workflows/ci.yml) runs pytest and the frontend's lint,
-tests and build on every pull request and push to `main`.
+Block hashes include a timestamp, so they change on every run; block and account counts do not.
+
+## Tech stack
+
+Python 3.14 · scikit-learn 1.9.1 · pandas · NumPy · PyArrow · joblib · FastAPI · Uvicorn ·
+Pydantic · React · Vite · TypeScript (strict) · Tailwind CSS · shadcn/ui · TanStack Query ·
+Recharts · Framer Motion · pywebview (WebView2) · PyInstaller · pytest · Vitest.
+
+## Limitations
+
+- **Synthetic, non-Pakistani data.** PaySim simulates a mobile-money service in an African
+  country. It is not data from Pakistani wallets, and its amounts are not rupees.
+- **A hash chain, not a distributed network.** The registry is a single-process, permissioned
+  SHA-256 hash chain with simulated, rotating validators. It shows tamper evidence and
+  auditability, not consensus, networking or performance across real institutions.
+- **Salted hashes are pseudonymous.** Anyone with the consortium salt can test whether an ID is
+  flagged, so the salt must be protected like a key and the registry treated as personal data. In
+  this demo the salt is in the source code.
+- **Fairness could not be tested.** PaySim has no demographic data.
+- **Moderate precision.** At the research threshold about half of the model's holds are genuine
+  transfers, so every hold needs a person to review it.
+- **The rules lab** re-applies the hold rule to each transfer's recorded registry status; it does
+  not re-run the registry's growth for new thresholds.
+- **A research demo, not a production system:** no authentication, no real payment integration,
+  Windows-only packaged build, not code-signed.
+
+## Citation
+
+If you use this work, please cite the research article:
+
+> Ullah, A. (2026). *Random Forest Fraud Detection with a Shared Blockchain Fraud Registry and
+> Smart-Contract Payment Holds for Mobile-Wallet Transfers in Pakistan.* MSc research article,
+> Foundations of Blockchain and Digital Transformation (MGT16503), Lahore Business School, The
+> University of Lahore.
+
+```bibtex
+@misc{ullah2026walletguard,
+  author       = {Ullah, Asad},
+  title        = {Random Forest Fraud Detection with a Shared Blockchain Fraud Registry and
+                  Smart-Contract Payment Holds for Mobile-Wallet Transfers in Pakistan},
+  year         = {2026},
+  month        = dec,
+  howpublished = {MSc research article, MGT16503, Lahore Business School, The University of Lahore},
+  note         = {Software: \url{https://github.com/AsadUllah-AI-Eng/walletguard-pk}}
+}
+```
+
+The PaySim dataset: E. A. Lopez-Rojas, A. Elmir and S. Axelsson, "PaySim: A financial mobile money
+simulator for fraud detection", *28th European Modeling and Simulation Symposium (EMSS)*, 2016.
+
+## Licence
+
+The code is released under the [MIT Licence](LICENSE). The PaySim dataset is not part of this
+repository and is distributed under its own licence on Kaggle.
+
+## Author
+
+**Asad Ullah** — MS Applied AI & Data Analytics, Lahore Business School, The University of Lahore.
+GitHub: [AsadUllah-AI-Eng](https://github.com/AsadUllah-AI-Eng).
+
+See the [changelog](CHANGELOG.md) for what is in each release.
