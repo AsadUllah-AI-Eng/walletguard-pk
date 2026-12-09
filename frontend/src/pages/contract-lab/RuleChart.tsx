@@ -19,7 +19,7 @@ export function RuleChart({ lab }: { lab: RulesLabResponse }) {
 
   return (
     <figure className="space-y-2">
-      <div className="h-[300px] w-full" role="img" aria-label="Bar chart of fraud caught and genuine customers held for each rule; the same numbers are in the table above.">
+      <div className="h-[300px] w-full" role="img" aria-label="Bar chart of fraud caught and genuine transfers held for each rule; the same numbers are in the table above.">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={rows} barGap={2} barCategoryGap="28%" margin={{ top: 8, right: 8, bottom: 0, left: 8 }}>
             <CartesianGrid vertical={false} stroke="var(--border)" />

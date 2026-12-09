@@ -10,7 +10,7 @@ function describe(comparison: RuleComparison): { fraud: string; genuine: string 
   const { extraFraudCaught: fraud, extraGenuineHeld: genuine } = comparison;
   return {
     fraud: `${formatCount(Math.abs(fraud))} ${fraud >= 0 ? "more" : "fewer"} fraud transfer${Math.abs(fraud) === 1 ? "" : "s"}`,
-    genuine: `${formatCount(Math.abs(genuine))} ${genuine >= 0 ? "more" : "fewer"} genuine customer${Math.abs(genuine) === 1 ? "" : "s"}`,
+    genuine: `${formatCount(Math.abs(genuine))} ${genuine >= 0 ? "more" : "fewer"} genuine transfer${Math.abs(genuine) === 1 ? "" : "s"}`,
   };
 }
 

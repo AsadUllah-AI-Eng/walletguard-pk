@@ -42,7 +42,7 @@ describe("replay controls", () => {
     expect(position()).toMatch(/^Start · registry seeded from the training period \(steps up to 323\)$/);
     expect(screen.getByRole("button", { name: "Play" })).toBeInTheDocument();
     expect(ruleCounter("approved", "Transfers held")).toBe("0");
-    expect(ruleCounter("refined", "Genuine customers held")).toBe("0");
+    expect(ruleCounter("refined", "Genuine transfers held")).toBe("0");
   });
 
   it("plays one hour per tick at 1x and shows the hour and PaySim step", () => {
@@ -128,7 +128,7 @@ describe("full replay against the article (CLAUDE.md section 4)", () => {
       "1,967",
     ]);
     expect(within(summary).getByText("14 extra fraud transfers")).toBeInTheDocument();
-    expect(within(summary).getByText("6,919 extra genuine customers")).toBeInTheDocument();
+    expect(within(summary).getByText("6,919 extra genuine transfers")).toBeInTheDocument();
   });
 
   it("flags a mismatch instead of claiming agreement", () => {

@@ -18,7 +18,7 @@ interface CellSpec {
 // customer is a cost (amber), a missed fraud the worst outcome (red).
 const CELLS: readonly CellSpec[] = [
   { key: "tn", actual: "Genuine", decision: "Released", meaning: "Correctly released", tone: "safe" },
-  { key: "fp", actual: "Genuine", decision: "Flagged", meaning: "Genuine customer held", tone: "review" },
+  { key: "fp", actual: "Genuine", decision: "Flagged", meaning: "Genuine transfer held", tone: "review" },
   { key: "fn", actual: "Fraud", decision: "Released", meaning: "Fraud missed", tone: "hold" },
   { key: "tp", actual: "Fraud", decision: "Flagged", meaning: "Fraud caught", tone: "safe" },
 ];

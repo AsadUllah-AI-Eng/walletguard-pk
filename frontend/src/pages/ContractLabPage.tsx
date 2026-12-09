@@ -67,7 +67,8 @@ export function ContractLabPage() {
         description="Move the contract's thresholds and re-apply the hold rules to every test-period transfer. Model risk and registry status come from the notebook simulation."
       />
 
-      <Card className="grid gap-6 p-6 lg:grid-cols-[1fr_1fr_auto] lg:items-end">
+      {/* items-start: the two hints wrap to different line counts, and items-end would shift the sliders apart. */}
+      <Card className="grid gap-6 p-6 lg:grid-cols-[1fr_1fr_auto] lg:items-start">
         <FormField
           id="risk-threshold"
           label="Risk threshold"
@@ -104,6 +105,7 @@ export function ContractLabPage() {
         </FormField>
         <Button
           variant="outline"
+          className="lg:self-center"
           disabled={atResearch}
           onClick={() => {
             setRiskThreshold(RESEARCH_RISK_THRESHOLD);
@@ -148,7 +150,7 @@ export function ContractLabPage() {
 
           <div className="grid gap-6 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
             <Card className="p-6">
-              <h2 className="mb-2 text-base font-semibold text-foreground">Fraud caught vs genuine customers held</h2>
+              <h2 className="mb-2 text-base font-semibold text-foreground">Fraud caught vs genuine transfers held</h2>
               <RuleChart lab={lab.data} />
             </Card>
             <div className="space-y-4">

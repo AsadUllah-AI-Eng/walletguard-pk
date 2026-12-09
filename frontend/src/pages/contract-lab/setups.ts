@@ -9,6 +9,19 @@ export const SETUP_NAME: Record<SetupKey, string> = {
   refined: "Refined rule",
 };
 
+/**
+ * The condition part of a backend label, e.g. "Refined rule: risk > 0.8 OR (…)" → "risk > 0.8 OR (…)",
+ * "Model only (risk > 0.8)" → "risk > 0.8". The table already shows the rule's name, so repeating it
+ * is noise; an empty string means the label is only the name.
+ */
+export function ruleCondition(label: string, name: string): string {
+  if (!label.startsWith(name)) return label;
+  const rest = label.slice(name.length).trim();
+  if (rest.startsWith(":")) return rest.slice(1).trim();
+  if (rest.startsWith("(") && rest.endsWith(")")) return rest.slice(1, -1).trim();
+  return rest;
+}
+
 // The research article's settings (CLAUDE.md section 2).
 export const RESEARCH_RISK_THRESHOLD = 0.8;
 export const RESEARCH_REGISTRY_MIN_RISK = 0.5;

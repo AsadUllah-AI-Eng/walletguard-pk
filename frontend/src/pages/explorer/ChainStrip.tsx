@@ -128,7 +128,9 @@ export function ChainStrip({ onSelect }: { onSelect: (block: BlockOut) => void }
     <Card className="min-w-0 space-y-3 p-4">
       <div className="flex items-center justify-between gap-3">
         <p className="text-xs text-muted-foreground">
+          {/* The strip holds more blocks than fit on narrow screens, so say how to reach the rest. */}
           Blocks #{blocks[0]?.index}–#{blocks[blocks.length - 1]?.index}, oldest on the left
+          {edges.atStart ? "" : " · scroll or use the arrows for older blocks"}
         </p>
         <div className="flex gap-1">
           <Button variant="outline" size="icon" className="size-8" aria-label="Scroll to older blocks" disabled={edges.atStart} onClick={() => scrollByCards(-1)}>

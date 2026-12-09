@@ -27,7 +27,13 @@ export function ExplorerPage() {
 
   return (
     <div className="space-y-10">
-      <ChainSummaryCards />
+      <div className="space-y-6">
+        <SectionHeader
+          title="Blockchain Explorer"
+          description="Browse the shared fraud registry block by block, verify the hash chain, look up an account's audit trail and see how tampering is caught."
+        />
+        <ChainSummaryCards />
+      </div>
 
       <Section
         id="chain-strip"

@@ -13,6 +13,10 @@ const CENTER_X = 100;
 const CENTER_Y = 100;
 const RADIUS = 80;
 const STROKE = 14;
+// The threshold labels sit outside the arc (up to y ≈ -3 for a 0.5 marker) and the 0 / 1 labels
+// below the ends; the view box includes both, so they never spill into the card's caption.
+const VIEW_BOX = "0 -14 200 138";
+const END_LABEL_Y = CENTER_Y + 20;
 
 const ZONE_STROKE: Record<RiskZone, string> = { safe: "stroke-safe", review: "stroke-review", hold: "stroke-hold" };
 const ZONE_TEXT: Record<RiskZone, string> = { safe: "text-safe", review: "text-review", hold: "text-hold" };
@@ -65,7 +69,7 @@ export function RiskGauge({
       data-zone={zone}
       className={cn("flex w-full max-w-xs flex-col items-center", className)}
     >
-      <svg viewBox="0 0 200 116" className="w-full overflow-visible" aria-hidden="true">
+      <svg viewBox={VIEW_BOX} className="w-full overflow-visible" aria-hidden="true">
         <path d={arcPath(0, 1)} className="stroke-muted" strokeWidth={STROKE} fill="none" strokeLinecap="round" />
         <path d={arcPath(0, reviewFrom)} className="stroke-safe opacity-20" strokeWidth={STROKE} fill="none" />
         <path d={arcPath(reviewFrom, holdFrom)} className="stroke-review opacity-20" strokeWidth={STROKE} fill="none" />
@@ -97,14 +101,14 @@ export function RiskGauge({
           );
         })}
         <circle cx={needle.x} cy={needle.y} r={6} className={cn("fill-background", ZONE_STROKE[zone])} strokeWidth={3} />
-        <text x={pointAt(0).x} y={CENTER_Y + 14} textAnchor="middle" className="fill-muted-foreground font-mono text-[9px]">
+        <text x={pointAt(0).x} y={END_LABEL_Y} textAnchor="middle" className="fill-muted-foreground font-mono text-[9px]">
           0
         </text>
-        <text x={pointAt(1).x} y={CENTER_Y + 14} textAnchor="middle" className="fill-muted-foreground font-mono text-[9px]">
+        <text x={pointAt(1).x} y={END_LABEL_Y} textAnchor="middle" className="fill-muted-foreground font-mono text-[9px]">
           1
         </text>
       </svg>
-      <div className="-mt-12 flex flex-col items-center gap-1">
+      <div className="-mt-16 flex flex-col items-center gap-1">
         <span className="font-mono text-2xl font-semibold tabular-nums text-foreground">{formatDecimal(risk)}</span>
         <span className={cn("inline-flex items-center gap-1 text-xs font-medium", ZONE_TEXT[zone])}>
           <ZoneIcon className="size-3.5" aria-hidden="true" />

@@ -5,7 +5,7 @@ import type { RulesLabResponse } from "@/api/types";
 import { formatCount, formatPercent } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
-import { SETUP_NAME, SETUP_ORDER } from "./setups";
+import { ruleCondition, SETUP_NAME, SETUP_ORDER } from "./setups";
 
 const COLUMNS = [
   "Rule",
@@ -46,6 +46,7 @@ export function RuleTable({ lab }: { lab: RulesLabResponse }) {
             const outcome = lab.setups[key];
             if (!outcome) return null;
             const highlighted = key === "refined";
+            const condition = ruleCondition(outcome.label, SETUP_NAME[key]);
             return (
               <tr
                 key={key}
@@ -63,7 +64,7 @@ export function RuleTable({ lab }: { lab: RulesLabResponse }) {
                       </span>
                     )}
                   </span>
-                  <span className="block font-mono text-[11px] text-muted-foreground">{outcome.label}</span>
+                  {condition && <span className="block font-mono text-[11px] text-muted-foreground">{condition}</span>}
                 </th>
                 <Cell>{formatCount(outcome.transfers_held)}</Cell>
                 <Cell>
