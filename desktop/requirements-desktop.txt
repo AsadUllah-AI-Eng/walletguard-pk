@@ -1,0 +1,5 @@
+# Windows desktop build only, on top of ../requirements.txt. Verified on Python 3.14.7 (Windows 10).
+# pywebview pulls in pythonnet (WebView2 through WinForms) and proxy_tools / bottle.
+pywebview==6.2.1
+pyinstaller==6.22.3
+pyinstaller-hooks-contrib==2026.11  # hooks for webview, clr, sklearn, pyarrow and uvicorn
